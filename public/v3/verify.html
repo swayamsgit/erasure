@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check an erasure receipt · Erasure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:12.5px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:#D7F2FA;background:#05060A;max-width:900px;margin:0 auto;padding:26px 26px 48px;
+       background-image:linear-gradient(to right,rgba(215,242,250,.10) 1px,transparent 1px);background-size:64px 100%}
+  a{color:#58E7FF;text-decoration:none;border-bottom:1px solid rgba(88,231,255,.4)}
+  a:hover{border-bottom-color:#58E7FF}
+  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #D7F2FA;padding-bottom:10px}
+  h1{font-family:'Silkscreen',monospace;font-size:20px;letter-spacing:.01em;line-height:1.25}
+  .sub{font-size:10.5px;color:rgba(215,242,250,.66);margin-top:5px}
+  .stamp{text-align:right;font-size:10px;color:rgba(215,242,250,.66);line-height:1.7;white-space:nowrap}
+  h2{font-family:'Silkscreen',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(215,242,250,.7);margin:22px 0 8px}
+  .lede{margin:18px 0 4px;font-size:12px;color:rgba(215,242,250,.8);max-width:72ch}
+  textarea{width:100%;height:150px;background:#080A0E;border:1px solid rgba(215,242,250,.28);color:#D7F2FA;
+           font:11.5px/1.55 'IBM Plex Mono',monospace;padding:12px;resize:vertical}
+  textarea:focus{outline:none;border-color:#58E7FF;box-shadow:0 0 0 3px rgba(88,231,255,.14)}
+  textarea.drag{border-color:#58E7FF;background:#0B1016}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{font:11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#05060A;background:#D7F2FA;
+         border:1px solid #D7F2FA;padding:9px 14px;cursor:pointer;transition:background .18s,color .18s}
+  button.ghost{background:transparent;color:#D7F2FA}
+  button:hover{background:#58E7FF;border-color:#58E7FF;color:#05060A}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .verdict{margin:20px 0 4px;padding:14px 16px;border:1px solid #D7F2FA;display:none}
+  .verdict.on{display:block}
+  .verdict.pass{border-color:#58E7FF}
+  .verdict.fail{border-color:#ff5e42;background:#120705}
+  .vt{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+  .verdict.pass .vt{color:#58E7FF}
+  .verdict.fail .vt{color:#ff8a72}
+  .vd{font-size:11.5px;color:rgba(215,242,250,.8)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid rgba(215,242,250,.14);vertical-align:top}
+  th{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(215,242,250,.7);border-bottom:1px solid #D7F2FA}
+  td.k{width:34px;font-family:'Silkscreen',monospace;font-size:10px}
+  td.k.ok{color:#58E7FF}
+  td.k.no{color:#ff8a72}
+  td.d{color:rgba(215,242,250,.7);font-size:11px}
+  .meta{display:grid;grid-template-columns:1fr;gap:0;font-size:11.5px;margin-top:12px}
+  .kv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;border-bottom:1px solid rgba(215,242,250,.14);padding:6px 0;align-items:baseline}
+  .kv span:first-child{color:rgba(215,242,250,.62)}
+  .kv span:last-child{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  code{font:11px 'IBM Plex Mono',monospace;word-break:break-all}
+  .note{margin-top:22px;border-top:1px solid rgba(215,242,250,.16);padding-top:10px;font-size:11px;color:rgba(215,242,250,.7);max-width:78ch}
+  .note b{color:#D7F2FA;font-weight:500}
+  footer{margin-top:24px;border-top:1px solid rgba(215,242,250,.16);padding-top:9px;font-size:10px;color:rgba(215,242,250,.6);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media (max-width:700px){.meta{grid-template-columns:1fr}.stamp{display:none}}
+</style></head><body>
+
+<header>
+  <div>
+    <h1>Check an erasure receipt</h1>
+    <div class="sub">DPDP Act 2023 s.12 · anyone can check this, without the operator's key</div>
+  </div>
+  <div class="stamp">
+    ledger published in full<br>
+    <a href="./ledger.json">ledger.json</a> · <a href="./receipt-sample.json">sample receipt</a>
+  </div>
+</header>
+
+<p class="lede">Paste the JSON the console exports when a run finishes, or drop the file here. The page recomputes the published ledger's hash chain in your browser and tests the receipt against it. Nothing is sent anywhere.</p>
+
+<h2>The receipt</h2>
+<textarea id="inp" spellcheck="false" placeholder='{ "receipt": { ... }, "plan": { "hash": "..." } }'></textarea>
+<div class="row">
+  <button id="check">Check it</button>
+  <button class="ghost" id="sample">Load the sample receipt</button>
+  <button class="ghost" id="clear">Clear</button>
+  <span id="hint" class="d" style="font-size:10.5px;color:rgba(215,242,250,.55)"></span>
+</div>
+
+<div class="verdict" id="verdict"><div class="vt" id="vt"></div><div class="vd" id="vd"></div></div>
+
+<div id="out" hidden>
+  <h2>What was checked</h2>
+  <table><thead><tr><th></th><th>Check</th><th>What it found</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="meta" id="meta"></div>
+</div>
+
+<p class="note"><b>What this proves.</b> The ledger is a hash chain: each entry's SHA-256 covers its own contents and the hash of the entry before it. Recomputing it shows the record has not been edited, reordered or padded since it was written, and that the receipt names an entry that is really there for the plan hash it claims.<br>
+<b>What it cannot prove.</b> Who signed. The approval is an HMAC over the plan hash with the operator's secret key, and only the operator holds that key. This page checks the record, not the signature. The engine's own <code>verifyChain()</code> and the signed manifest cover that side.</p>
+
+<footer>
+  <span>Erasure · Code Relay 5.0 · Round 1</span>
+  <span><a href="./report.html">the finished run</a> · <a href="../console.html">the console</a> · <a href="../index.html">overview</a></span>
+</footer>
+
+<script>
+(function(){
+  const $=(id)=>document.getElementById(id);
+  const enc=new TextEncoder();
+  const canonical=(v)=>{
+    if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']';
+    if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+    return JSON.stringify(v);
+  };
+  const hex=(buf)=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const sha256=async(v)=>hex(await crypto.subtle.digest('SHA-256',enc.encode(canonical(v))));
+  const entryHash=async(e)=>sha256({ts:e.ts,type:e.type,payload:e.payload,prev:e.prev});
+  const DAY=86400000, SLA=30;
+
+  let ledger=null;
+  async function loadLedger(){
+    if(ledger) return ledger;
+    const r=await fetch('./ledger.json',{cache:'no-store'});
+    if(!r.ok) throw new Error('the published ledger did not load ('+r.status+')');
+    const d=await r.json();
+    ledger=(d.entries||[]).slice().sort((a,b)=>a.seq-b.seq);
+    return ledger;
+  }
+
+  async function verifyChain(entries){
+    if(!Array.isArray(entries)||!entries.length) return {ok:false,reason:'no ledger entries were supplied',count:0};
+    let prev='GENESIS';
+    for(const row of entries){
+      if(!row||!row.type||!row.ts||!row.hash) return {ok:false,reason:'entry '+(row&&row.seq)+' is not a ledger entry',count:entries.length};
+      if(row.prev!==prev) return {ok:false,reason:'entry '+row.seq+' does not follow the one before it',brokenAt:row.seq,count:entries.length};
+      if(await entryHash(row)!==row.hash) return {ok:false,reason:'entry '+row.seq+' has been changed since it was written',brokenAt:row.seq,count:entries.length};
+      prev=row.hash;
+    }
+    return {ok:true,count:entries.length,head:prev};
+  }
+
+  async function verify(input, entries){
+    const receipt=input&&input.receipt?input.receipt:input;
+    const checks=[];
+    const add=(key,label,ok,detail)=>checks.push({key,label,ok:!!ok,detail:detail||''});
+    if(!receipt||typeof receipt!=='object'){
+      add('shape','the receipt is readable',false,'nothing was supplied, or it is not an object');
+      return {ok:false,checks,chain:null};
+    }
+    const required=['requestId','planHash','operator','executedAt','totals','verification','ledger'];
+    const missing=required.filter(k=>receipt[k]==null);
+    add('shape','the receipt carries the fields a check needs',!missing.length,missing.length?'missing: '+missing.join(', '):required.length+' fields present');
+
+    const chain=await verifyChain(entries);
+    add('chain','the published ledger is intact',chain.ok,chain.ok?chain.count+' entries, head '+String(chain.head).slice(0,16)+'…':chain.reason);
+
+    const seq=receipt.ledger&&receipt.ledger.seq;
+    const named=entries.find(e=>e&&e.seq===seq);
+    if(!named) add('entry','the receipt names an entry in the ledger',false,'no entry '+(seq==null?'(none named)':seq)+' in the published ledger');
+    else{
+      const same=named.hash===receipt.ledger.hash&&named.prev===receipt.ledger.prev;
+      add('entry','the receipt names an entry in the ledger',same,same?'entry '+seq+' matches by hash and predecessor':'entry '+seq+' differs: '+(named.hash===receipt.ledger.hash?'predecessor':'hash')+' does not match');
+    }
+
+    const executed=entries.find(e=>e&&e.type==='erasure.executed'&&e.payload&&e.payload.requestId===receipt.requestId);
+    if(!executed) add('plan','the ledger records an execution for this request',false,'no erasure.executed entry for '+receipt.requestId);
+    else{
+      const samePlan=executed.payload.planHash===receipt.planHash;
+      const sameOp=!executed.payload.operator||executed.payload.operator===receipt.operator;
+      add('plan','the ledger records an execution for this request',samePlan&&sameOp,
+        samePlan&&sameOp?'plan '+String(receipt.planHash).slice(0,12)+'… executed by '+receipt.operator:(samePlan?'operator':'plan hash')+' differs from the ledger entry');
+    }
+
+    const v=receipt.verification||{};
+    add('residual','no live copies remain for the subject',v.residual===0,'residual '+(v.residual==null?'not stated':v.residual));
+    add('retained','every retained record is still present',v.retained!=null&&v.retainedPresent===v.retained,(v.retainedPresent==null?'not stated':v.retainedPresent)+' of '+(v.retained==null?'?':v.retained)+' present');
+
+    const op=String(receipt.operator||'').trim();
+    add('operator','a named operator signed it',op.length>=3,op||'no operator named');
+
+    const d=receipt.deadline;
+    if(!d||!d.receivedAt||!d.dueAt) add('deadline','the run finished inside the 30-day clock',false,'the receipt carries no deadline');
+    else{
+      const window=Math.round((new Date(d.dueAt)-new Date(d.receivedAt))/DAY);
+      const used=Math.round((new Date(receipt.executedAt||d.receivedAt)-new Date(d.receivedAt))/DAY);
+      const ok=window===SLA&&used<=SLA&&d.overdue!==true;
+      add('deadline','the run finished inside the 30-day clock',ok,used+' day(s) from request to execution, due '+String(d.dueAt).slice(0,10));
+    }
+
+    return {ok:checks.every(c=>c.ok),checks,chain,receipt};
+  }
+
+  const esc=(s)=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  function render(out){
+    const verdict=$('verdict'), vt=$('vt'), vd=$('vd');
+    verdict.className='verdict on '+(out.ok?'pass':'fail');
+    vt.textContent=out.ok?'This receipt checks out':'This receipt does not check out';
+    vd.textContent=out.ok
+      ? 'The published ledger is intact, the receipt names a real entry for the plan it claims, nothing live remains for the subject, and the run finished inside the 30-day clock.'
+      : (()=>{const bad=out.checks.filter(c=>!c.ok);return 'It fails '+bad.length+' of '+out.checks.length+' checks: '+bad.map(c=>c.label).join('; ')+'.';})();
+    $('rows').innerHTML=out.checks.map(c=>'<tr><td class="k '+(c.ok?'ok':'no')+'">'+(c.ok?'OK':'NO')+'</td><td>'+esc(c.label)+'</td><td class="d">'+esc(c.detail)+'</td></tr>').join('');
+    const r=out.receipt||{};
+    const meta=[
+      ['request',r.requestId],['operator',r.operator],['plan hash',r.planHash],['executed',r.executedAt],
+      ['ledger entry',r.ledger&&r.ledger.seq],['chain head',out.chain&&out.chain.head],
+    ];
+    $('meta').innerHTML=meta.map(([k,v])=>'<div class="kv"><span>'+esc(k)+'</span><span>'+esc(v==null?'—':v)+'</span></div>').join('');
+    $('out').hidden=false;
+  }
+
+  function fail(msg){
+    const verdict=$('verdict'); verdict.className='verdict on fail';
+    $('vt').textContent='Nothing was checked';
+    $('vd').textContent=msg;
+    $('out').hidden=true;
+  }
+
+  async function run(){
+    const raw=$('inp').value.trim();
+    if(!raw){ fail('Paste a receipt first, or load the sample one.'); return; }
+    let parsed;
+    try{ parsed=JSON.parse(raw); }
+    catch(e){ fail('That is not JSON the page can read: '+e.message); return; }
+    $('hint').textContent='checking…';
+    try{
+      const entries=await loadLedger();
+      const out=await verify(parsed,entries);
+      render(out);
+      $('hint').textContent=out.checks.length+' checks · recomputed in your browser';
+    }catch(e){ fail(e.message||String(e)); $('hint').textContent=''; }
+  }
+
+  $('check').addEventListener('click',run);
+  $('clear').addEventListener('click',()=>{ $('inp').value=''; $('verdict').className='verdict'; $('out').hidden=true; $('hint').textContent=''; });
+  $('sample').addEventListener('click',async()=>{
+    try{
+      const r=await fetch('./receipt-sample.json',{cache:'no-store'});
+      if(!r.ok) throw new Error('sample receipt '+r.status);
+      const d=await r.json();
+      $('inp').value=JSON.stringify(d,null,2);
+      $('hint').textContent='sample loaded · the run the rest of this site shows';
+    }catch(e){ fail('The sample receipt did not load: '+e.message); }
+  });
+  const inp=$('inp');
+  ['dragenter','dragover'].forEach(ev=>inp.addEventListener(ev,e=>{e.preventDefault();inp.classList.add('drag');}));
+  ['dragleave','drop'].forEach(ev=>inp.addEventListener(ev,e=>{e.preventDefault();inp.classList.remove('drag');}));
+  inp.addEventListener('drop',(e)=>{
+    const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(!f) return;
+    const fr=new FileReader(); fr.onload=()=>{ inp.value=String(fr.result); run(); }; fr.readAsText(f);
+  });
+  // a receipt in the URL (?receipt=) or dropped in the hash lets a report link straight here
+  try{
+    const q=new URLSearchParams(location.search).get('receipt');
+    if(q){ $('inp').value=q; run(); }
+  }catch(_){}
+  loadLedger().catch(e=>{ $('hint').textContent=e.message; });
+})();
+</script>
+</body></html>

@@ -1,0 +1,200 @@
+{
+  "receipt": {
+    "requestId": "DSR-2026-3A77EB",
+    "operator": "Swayams Mohanty",
+    "planHash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
+    "executedAt": "2026-12-12T11:09:14.294Z",
+    "durationMs": 214,
+    "systems": {
+      "crm": {
+        "destroyed": 11,
+        "pseudonymized": 0,
+        "suppressed": 0,
+        "retained": 4
+      },
+      "warehouse": {
+        "destroyed": 4,
+        "pseudonymized": 380,
+        "suppressed": 0,
+        "retained": 12
+      },
+      "logs": {
+        "destroyed": 259,
+        "pseudonymized": 0,
+        "suppressed": 0,
+        "retained": 1
+      },
+      "backups": {
+        "destroyed": 1,
+        "pseudonymized": 0,
+        "suppressed": 3,
+        "retained": 0
+      }
+    },
+    "totals": {
+      "destroyed": 275,
+      "pseudonymized": 380,
+      "suppressed": 3,
+      "retained": 17
+    },
+    "errors": [],
+    "ledger": {
+      "seq": 4,
+      "ts": "2026-12-12T11:09:14.295Z",
+      "type": "erasure.executed",
+      "hash": "283795884439fa786a1856baca1ef5f552b80513bc88f66f319456eaa29bed5b",
+      "prev": "d2970fb0b573841952e8810f5b0131f4aded3f8e176444c79d95401cba97a8de"
+    },
+    "verification": {
+      "checkedAt": "2026-12-12T11:09:14.402Z",
+      "residual": 0,
+      "retained": 17,
+      "retainedPresent": 17,
+      "suppressed": 3,
+      "bySystem": {
+        "crm": {
+          "live": 0,
+          "total": 0
+        },
+        "warehouse": {
+          "live": 0,
+          "total": 0
+        },
+        "logs": {
+          "live": 0,
+          "total": 0
+        },
+        "backups": {
+          "live": 0,
+          "total": 3
+        }
+      },
+      "clean": true,
+      "method": "full re-hunt with the same identifiers, then a row check on every retained record"
+    },
+    "deadline": {
+      "receivedAt": "2026-12-12T11:09:14.060Z",
+      "dueAt": "2027-01-11T11:09:14.060Z",
+      "slaDays": 30,
+      "daysRemaining": 29,
+      "overdue": false
+    },
+    "coverage": [
+      {
+        "ruleId": "R-07",
+        "basis": "DPDP Act 2023 s.12(3): analytics purpose survives erasure; direct identifiers are replaced with a non-reversible token.",
+        "verdicts": {
+          "PSEUDONYMIZE": 380
+        },
+        "total": 380
+      },
+      {
+        "ruleId": "R-10",
+        "basis": "Operational logs: identifiers are unnecessary for the operational purpose; 180-day ceiling.",
+        "verdicts": {
+          "DESTROY": 259
+        },
+        "total": 259
+      },
+      {
+        "ruleId": "R-06",
+        "basis": "CGST Act 2017 s.36 and Companies Act 2013 s.128: invoices and books of account kept 8 years.",
+        "verdicts": {
+          "RETAIN": 11
+        },
+        "total": 11
+      },
+      {
+        "ruleId": "R-01",
+        "basis": "DPDP Act 2023 s.12(1): no purpose survives withdrawal of consent; the contact graph is not needed for any statutory duty.",
+        "verdicts": {
+          "DESTROY": 9
+        },
+        "total": 9
+      },
+      {
+        "ruleId": "R-02",
+        "basis": "DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.",
+        "verdicts": {
+          "RETAIN": 3
+        },
+        "total": 3
+      },
+      {
+        "ruleId": "R-12",
+        "basis": "WORM snapshots cannot be edited in place. A suppression marker is registered so every restore re-applies the erasure; the marker expires with the snapshot.",
+        "verdicts": {
+          "SUPPRESS": 3
+        },
+        "total": 3
+      },
+      {
+        "ruleId": "R-03",
+        "basis": "No statutory retention once a support case is resolved.",
+        "verdicts": {
+          "DESTROY": 2
+        },
+        "total": 2
+      },
+      {
+        "ruleId": "R-08",
+        "basis": "Support interactions are not a statutory record once closed.",
+        "verdicts": {
+          "DESTROY": 1,
+          "RETAIN": 1
+        },
+        "total": 2
+      },
+      {
+        "ruleId": "R-09",
+        "basis": "Segment membership is derived marketing state with no retention duty.",
+        "verdicts": {
+          "DESTROY": 2
+        },
+        "total": 2
+      },
+      {
+        "ruleId": "R-04",
+        "basis": "DPDP Act 2023 s.17(1)(e): records needed for the establishment, exercise or defence of legal claims.",
+        "verdicts": {
+          "RETAIN": 1
+        },
+        "total": 1
+      },
+      {
+        "ruleId": "R-05",
+        "basis": "The analytics identity duplicates the CRM identity and has no independent lawful basis.",
+        "verdicts": {
+          "DESTROY": 1
+        },
+        "total": 1
+      },
+      {
+        "ruleId": "R-11",
+        "basis": "DPDP Act 2023 s.17(1)(e) and an active investigation hold: retained until the hold is released.",
+        "verdicts": {
+          "RETAIN": 1
+        },
+        "total": 1
+      },
+      {
+        "ruleId": "R-13",
+        "basis": "The snapshot has passed its retention window, so the object is purged rather than suppressed.",
+        "verdicts": {
+          "DESTROY": 1
+        },
+        "total": 1
+      }
+    ]
+  },
+  "plan": {
+    "hash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
+    "counts": {
+      "DESTROY": 275,
+      "RETAIN": 17,
+      "SUPPRESS": 3,
+      "PSEUDONYMIZE": 380,
+      "ASK": 0
+    }
+  }
+}

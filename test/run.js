@@ -294,3 +294,92 @@ test('a tool dying mid-run aborts the run instead of faking a finish', async (t)
     assert.strictEqual(v.clean, false);
   });
 });
+
+test('a third party can check a receipt without the operator key', async (t) => {
+  const { verifyReceipt, verifyChain, entryHash } = require('../lib/verify');
+
+  // a self-contained chain, built with the same canonical form the engine uses
+  const build = () => {
+    const rows = [
+      ['request.opened', { requestId: 'DSR-TEST-1', subject: { name: 'Test Subject' } }],
+      ['hunt.completed', { requestId: 'DSR-TEST-1', scanned: 100, records: 4 }],
+      ['approval.minted', { requestId: 'DSR-TEST-1', operator: 'Swayams Mohanty', planHash: 'a'.repeat(64), nonce: 'n1', exp: 0 }],
+      ['erasure.executed', { requestId: 'DSR-TEST-1', operator: 'Swayams Mohanty', planHash: 'a'.repeat(64), totals: { destroyed: 2, pseudonymized: 1, retained: 1 } }],
+    ];
+    const entries = [];
+    let prev = 'GENESIS';
+    rows.forEach(([type, payload], i) => {
+      const ts = new Date(Date.UTC(2026, 11, 12, 10, 0, i)).toISOString();
+      const hash = entryHash({ ts, type, payload, prev });
+      entries.push({ seq: i + 1, ts, type, payload, prev, hash });
+      prev = hash;
+    });
+    return entries;
+  };
+
+  const entries = build();
+  const exec = entries[3];
+  const receipt = {
+    requestId: 'DSR-TEST-1',
+    operator: 'Swayams Mohanty',
+    planHash: 'a'.repeat(64),
+    executedAt: '2026-12-12T10:03:30.000Z',
+    totals: exec.payload.totals,
+    verification: { residual: 0, retained: 1, retainedPresent: 1 },
+    ledger: { seq: exec.seq, hash: exec.hash, prev: exec.prev },
+    deadline: { receivedAt: '2026-12-12T10:00:00.000Z', dueAt: '2027-01-11T10:00:00.000Z', slaDays: 30, daysRemaining: 29, overdue: false },
+  };
+
+  await t.test('the chain the engine wrote is intact', () => {
+    assert.strictEqual(verifyChain(build()).ok, true);
+    const live = gate.readLedger(500).slice().sort((a, b) => a.seq - b.seq);
+    assert.ok(live.length > 0);
+    assert.strictEqual(verifyChain(live).ok, true);
+  });
+
+  await t.test('an honest receipt passes', () => {
+    const out = verifyReceipt(receipt, entries);
+    const failed = out.checks.filter((c) => !c.ok);
+    assert.deepStrictEqual(failed, [], `unexpected failures: ${JSON.stringify(failed)}`);
+    assert.strictEqual(out.ok, true);
+    assert.strictEqual(out.chain.ok, true);
+  });
+
+  await t.test('a receipt claiming a different plan is caught', () => {
+    const out = verifyReceipt(Object.assign({}, receipt, { planHash: 'f'.repeat(64) }), entries);
+    assert.strictEqual(out.ok, false);
+    assert.strictEqual(out.checks.find((c) => c.key === 'plan').ok, false);
+  });
+
+  await t.test('a receipt with live copies left is caught', () => {
+    const out = verifyReceipt(Object.assign({}, receipt, { verification: { residual: 3, retained: 1, retainedPresent: 1 } }), entries);
+    assert.strictEqual(out.ok, false);
+    assert.strictEqual(out.checks.find((c) => c.key === 'residual').ok, false);
+  });
+
+  await t.test('a receipt naming an entry that is not there is caught', () => {
+    const out = verifyReceipt(Object.assign({}, receipt, { ledger: { seq: 99, hash: 'b'.repeat(64), prev: 'c'.repeat(64) } }), entries);
+    assert.strictEqual(out.ok, false);
+    assert.strictEqual(out.checks.find((c) => c.key === 'entry').ok, false);
+  });
+
+  await t.test('an edited ledger entry breaks the chain at that entry', () => {
+    const tampered = entries.map((e) => (e.seq === exec.seq ? Object.assign({}, e, { payload: Object.assign({}, e.payload, { totals: { destroyed: 1 } }) }) : e));
+    const chain = verifyChain(tampered);
+    assert.strictEqual(chain.ok, false);
+    assert.strictEqual(chain.brokenAt, exec.seq);
+    assert.strictEqual(verifyReceipt(receipt, tampered).ok, false);
+  });
+
+  await t.test('a missing ledger entry breaks the chain', () => {
+    const holed = entries.filter((e) => e.seq !== 3);
+    assert.strictEqual(verifyChain(holed).ok, false);
+  });
+
+  await t.test('nothing at all is refused, not crashed', () => {
+    assert.strictEqual(verifyReceipt(null, entries).ok, false);
+    assert.strictEqual(verifyReceipt({}, entries).ok, false);
+    assert.strictEqual(verifyChain([]).ok, false);
+    assert.strictEqual(verifyChain(null).ok, false);
+  });
+});

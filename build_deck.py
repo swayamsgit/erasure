@@ -95,11 +95,11 @@ box = find(s4, 'Slide guidance (replace)')
 box.width = Inches(5.9)
 set_box(box, [
     ('Deletion tools delete and keep no defensible record. GRC platforms record decisions and never touch the data. Erasure does both in one chain, and the chain can be checked afterwards.', True, 0, 0),
-    ('Every decision cites the rule that forced it: DPDP 2023 s.12, s.8(7), s.17(1)(e); CGST 2017 s.36; Companies Act 2013 s.128. "We kept it" carries a statute, not a policy.', False, 0, 10),
-    ('Destruction needs a single-use HMAC approval bound to the plan hash, signed by a named operator, valid 10 minutes. Alter one row after signing and execution refuses.', False, 0, 9),
-    ('The ledger is append-only and hash-chained; triggers block UPDATE and DELETE on it.', False, 0, 10),
-    ('After the run: 275 destroyed, 380 identifiers replaced, 17 retained, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 10),
-], size=11.5)
+    ('Every decision cites the rule that forced it: DPDP 2023 s.12, s.8(7), s.17(1)(e); CGST 2017 s.36; Companies Act 2013 s.128. "We kept it" carries a statute, not a policy. The receipt carries the 30-day deadline s.12 sets.', False, 0, 8),
+    ('Destruction needs a single-use HMAC approval bound to the plan hash, signed by a named operator, valid 10 minutes. Alter one row after signing and execution refuses; seven such refusals are recorded and listed on the page, from no approval to a replayed one.', False, 0, 8),
+    ('The ledger is append-only and hash-chained; triggers block UPDATE and DELETE.', False, 0, 8),
+    ('After the run: 275 destroyed, 380 identifiers replaced, 17 retained, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 8),
+], size=11)
 prs.slides[3].shapes.add_picture('/downloads/shots/site/gate-clip-still.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
 cap = s4.shapes.add_textbox(Inches(6.75), Inches(6.35), Inches(6.0), Inches(0.5))
 cap.text_frame.word_wrap = True
@@ -116,7 +116,7 @@ set_box(find(s5, 'Slide guidance (replace)'), [
     ('The interface is one page of plain HTML, CSS and JavaScript. No framework, no build step.', False, 0, 10),
     ('Deployment: the interface ships as a static export with one recorded run, on GitHub Pages. The full agent runs locally with npm start.', False, 0, 10),
     ('Prototype: https://swayamsgit.github.io/erasure/   ·   Source: https://github.com/swayamsgit/erasure', True, 0, 12),
-    ('27 tests, all passing. The engine, the gate and the ledger are the code this deck came from.', False, 0, 10),
+    ('41 tests, all passing, including every refusal above and a tool dying mid-run. The engine, the gate and the ledger are the code this deck came from.', False, 0, 10),
     ('TrueForge harness runs locally with five tools behind MCP. Wired and demonstrated: Tool Approval, Sub-Agents, Memory, MCP Tools and Skills. Sandboxed code execution is pending: the provider rejected our key, so we declare it rather than claim it.', False, 0, 10),
 ], size=12.5)
 
