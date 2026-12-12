@@ -36,7 +36,7 @@
    "ref": "crm:contact_emails:E-88213-1",
    "system": "crm",
    "table": "contact_emails",
-   "summary": "anwesha.rath@gmail.com",
+   "summary": "a•••@g•••.com",
    "routes": [
     {
      "route": "read it back from the live table",
@@ -65,7 +65,7 @@
    "ref": "crm:contact_emails:E-88213-2",
    "system": "crm",
    "table": "contact_emails",
-   "summary": "a.rath@northstar.co.in",
+   "summary": "a•••@n••••••••.co.in",
    "routes": [
     {
      "route": "read it back from the live table",

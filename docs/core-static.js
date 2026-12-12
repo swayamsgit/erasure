@@ -7,7 +7,7 @@ const Core = (() => {
   const fmt = (n) => Number(n || 0).toLocaleString('en-IN');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const DEFAULT_SUBJECT = {"fullName":"Anwesha Rath","emails":["anwesha.rath@gmail.com","a.rath@northstar.co.in"],"phones":["+919845021734","+919008433120"],"address":"412, 12th Main, Indiranagar, Bengaluru 560038","city":"Bengaluru","requester":"Anwesha Rath","requestRef":"web-form-8842"};
+  const DEFAULT_SUBJECT = {"fullName":"Anwesha Rath","emails":["a•••@g•••.com","a•••@n••••••••.co.in"],"phones":["+919845021734","+919008433120"],"address":"412, 12th Main, Indiranagar, Bengaluru 560038","city":"Bengaluru","requester":"Anwesha Rath","requestRef":"web-form-8842"};
   async function api() { throw new Error('this is the static export: it replays one recorded run of the engine, there is no server'); }
   async function systems() { return clone(D.systems); }
   async function hunt() { return clone(D.hunt); }
