@@ -1757,5 +1757,17 @@ body::after{background:rgba(5,6,10,.34)!important}
 .panel,.scap,.ireceipt,.rtable{padding:22px 22px 20px}
 .scap .ce,.ireceipt .ir,.rfx{text-wrap:pretty}
 .rl span:nth-child(2){text-wrap:pretty}
+
+/* the hero etch duplicated the record panel and collided with the headline: it goes */
+.hero .etch{display:none!important}
+@media(max-width:1199px){.hero .panel{display:none!important}}
+@media(min-width:1200px){
+  .hero .panel{left:auto!important;right:0!important;width:34%!important;top:96px!important;bottom:96px!important}
+  .hero .wrap{max-width:min(52%,720px)!important;margin-left:0!important;margin-right:auto!important;text-align:left}
+}
+
+/* the hero is the headline, the promise, the hunt field and the ticker: no empty box */
+.hero .panel,.hero .etch{display:none!important}
+@media(min-width:1200px){.hero .wrap{max-width:min(58%,760px)!important}}
 </style></body>
 </html>
