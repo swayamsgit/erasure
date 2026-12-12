@@ -1,0 +1,257 @@
+#!/usr/bin/env node
+'use strict';
+// MCP server over the erasure engine. Speaks MCP (JSON-RPC 2.0 over stdio) so an
+// agent harness can drive the real engine: hunt, plan, sign, execute, verify.
+// The gate and the ledger live in this process, not in the agent: an agent can
+// call sign and execute, but it cannot mint an approval or rewrite the ledger.
+
+const readline = require('node:readline');
+const { ensureSeeded } = require('../lib/seed.js');
+const agent = require('../lib/agent.js');
+const gate = require('../lib/gate.js');
+const { systemStats } = require('../lib/systems.js');
+
+const PROTOCOL = '2024-11-05';
+const hunts = new Map();
+const plans = new Map();
+
+const SUBJECT = {
+  fullName: 'Ananya Rao',
+  emails: ['ananya.rao@gmail.com', 'a.rao@northstar.co.in'],
+  phones: ['+919845021734', '+919008433120'],
+  address: '412, 12th Main, Indiranagar, Bengaluru 560038',
+  city: 'Bengaluru',
+  requester: 'Ananya Rao',
+  requestRef: 'web-form-8842',
+};
+
+const TOOLS = [
+  {
+    name: 'erasure_hunt',
+    description:
+      'Find every record belonging to one person across the four systems (CRM, analytics warehouse, log store, sealed backup catalogue). ' +
+      'Matches on email, phone or customer key; a name alone is a candidate and is rejected without a second signal. ' +
+      'Returns the request id, the counts and a page of records. Use the request id for every later step.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        fullName: { type: 'string', description: 'The data subject name, e.g. Ananya Rao' },
+        emails: { type: 'array', items: { type: 'string' }, description: 'Known email addresses' },
+        phones: { type: 'array', items: { type: 'string' }, description: 'Known phone numbers in E.164' },
+        limit: { type: 'integer', description: 'How many records to return, default 20, max 100' },
+      },
+      required: ['fullName'],
+    },
+  },
+  {
+    name: 'erasure_plan',
+    description:
+      'Weigh every record from a hunt against the 13 retention rules and build the destruction plan. Returns the plan hash and the counts. ' +
+      'Pass decisions for any record whose verdict is ASK, keyed by record ref, value KEEP or DESTROY.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        requestId: { type: 'string' },
+        decisions: { type: 'object', description: 'Map of record ref to KEEP or DESTROY', additionalProperties: { type: 'string' } },
+      },
+      required: ['requestId'],
+    },
+  },
+  {
+    name: 'erasure_sign',
+    description:
+      'Mint the single-use approval for a plan. This is the human checkpoint: it must only be called after a named operator has reviewed the plan and agreed. ' +
+      'The approval is bound to the plan hash, expires in ten minutes, and can be spent once.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        requestId: { type: 'string' },
+        planHash: { type: 'string' },
+        operator: { type: 'string', description: 'Full name of the person signing' },
+      },
+      required: ['requestId', 'planHash', 'operator'],
+    },
+  },
+  {
+    name: 'erasure_execute',
+    description:
+      'Execute a signed plan. Destroys the records marked DESTROY, replaces identifiers on PSEUDONYMIZE, marks backups SUPPRESS and leaves RETAIN untouched. ' +
+      'Refuses without a valid unspent approval for exactly this plan hash, or if the underlying rows drifted since the plan was built.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        requestId: { type: 'string' },
+        token: { type: 'string' },
+        operator: { type: 'string' },
+      },
+      required: ['requestId', 'token', 'operator'],
+    },
+  },
+  {
+    name: 'erasure_verify',
+    description:
+      'Hunt the same identifiers again and report what is left: live copies, retained records still present, suppression markers, and whether the ledger chain verifies. ' +
+      'This is the proof a human reads at the end.',
+    inputSchema: {
+      type: 'object',
+      properties: { requestId: { type: 'string' } },
+      required: ['requestId'],
+    },
+  },
+];
+
+function page(records, limit) {
+  const n = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return {
+    shown: Math.min(n, records.length),
+    of: records.length,
+    rows: records.slice(0, n).map((r) => ({
+      ref: r.ref, system: r.system, table: r.table, field: r.meta && r.meta.field,
+      verdict: r.verdict, ruleId: r.ruleId, basis: r.basis,
+    })),
+  };
+}
+
+const handlers = {
+  async erasure_hunt(args) {
+    const subject = {
+      fullName: args.fullName || SUBJECT.fullName,
+      emails: args.emails || SUBJECT.emails,
+      phones: args.phones || SUBJECT.phones,
+      city: SUBJECT.city,
+      requester: args.fullName || SUBJECT.fullName,
+      requestRef: 'mcp-' + Date.now().toString(36),
+    };
+    const hunt = agent.runHunt(subject);
+    hunts.set(hunt.requestId, hunt);
+    return {
+      requestId: hunt.requestId,
+      systems: hunt.systems,
+      counts: hunt.counts,
+      scanned: hunt.scanned,
+      rejected: hunt.rejected,
+      note:
+        hunt.rejected > 0
+          ? `${hunt.rejected} candidates shared the name but had no second identifier and were refused.`
+          : 'no name-only candidates were refused',
+      ...page(hunt.records, args.limit),
+    };
+  },
+  async erasure_plan(args) {
+    const hunt = hunts.get(args.requestId);
+    if (!hunt) throw new Error('unknown requestId; run erasure_hunt first');
+    const plan = agent.buildPlan(hunt, args.decisions || {});
+    plans.set(plan.requestId, plan);
+    return {
+      requestId: plan.requestId,
+      hash: plan.hash,
+      counts: plan.counts,
+      unresolved: plan.unresolved,
+      bySystem: plan.bySystem,
+      askRefs: plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref),
+    };
+  },
+  async erasure_sign(args) {
+    const plan = plans.get(args.requestId);
+    if (!plan) throw new Error('unknown requestId; build the plan first');
+    if (args.planHash !== plan.hash) throw new Error('plan hash mismatch: the plan changed after review');
+    if (plan.unresolved > 0) throw new Error(`${plan.unresolved} record(s) still need an operator decision`);
+    const operator = String(args.operator || '').trim();
+    if (operator.length < 3) throw new Error('a named operator is required to sign');
+    const approval = gate.mintApproval({ planHashValue: plan.hash, operator, requestId: plan.requestId });
+    return { token: approval.token, operator, planHash: plan.hash, expiresAt: new Date(approval.payload.exp).toISOString() };
+  },
+  async erasure_execute(args) {
+    const plan = plans.get(args.requestId);
+    if (!plan) throw new Error('unknown requestId; build the plan first');
+    const out = agent.executePlan({ requestId: args.requestId, plan, approvalToken: args.token, operator: args.operator });
+    if (!out.ok) throw new Error(out.error || 'execution refused');
+    plans.delete(args.requestId);
+    return {
+      receipt: {
+        totals: out.receipt.totals,
+        ledger: out.receipt.ledger,
+        operator: out.receipt.operator,
+        finishedAt: out.receipt.finishedAt,
+      },
+    };
+  },
+  async erasure_verify(args) {
+    const request = gate.getRequest(args.requestId);
+    if (!request) throw new Error('unknown requestId');
+    const plan = plans.get(args.requestId);
+    return agent.verifyErasure(args.requestId, request.subject, { items: plan ? plan.items : [] });
+  },
+};
+
+function send(msg) {
+  process.stdout.write(JSON.stringify(msg) + '\n');
+}
+
+async function handle(msg) {
+  const { id, method, params } = msg;
+  try {
+    if (method === 'initialize') {
+      return send({
+        jsonrpc: '2.0', id,
+        result: {
+          protocolVersion: PROTOCOL,
+          capabilities: { tools: {} },
+          serverInfo: { name: 'erasure-engine', version: '1.0.0' },
+        },
+      });
+    }
+    if (method === 'notifications/initialized' || method === 'initialized') return;
+    if (method === 'tools/list') return send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+    if (method === 'tools/call') {
+      const fn = handlers[params && params.name];
+      if (!fn) throw new Error('unknown tool ' + (params && params.name));
+      const result = await fn(params.arguments || {});
+      return send({
+        jsonrpc: '2.0', id,
+        result: { content: [{ type: 'text', text: JSON.stringify(result, null, 1) }] },
+      });
+    }
+    if (method === 'ping') return send({ jsonrpc: '2.0', id, result: {} });
+    send({ jsonrpc: '2.0', id, error: { code: -32601, message: 'method not found: ' + method } });
+  } catch (err) {
+    send({ jsonrpc: '2.0', id, error: { code: -32000, message: String(err && err.message || err) } });
+  }
+}
+
+ensureSeeded();
+const rl = readline.createInterface({ input: process.stdin });
+rl.on('line', (line) => {
+  const text = line.trim();
+  if (!text) return;
+  let msg;
+  try { msg = JSON.parse(text); } catch { return; }
+  if (Array.isArray(msg)) msg.forEach(handle);
+  else handle(msg);
+});
+
+// ---- optional HTTP transport (TrueForge only accepts remote MCP servers) ----
+if (process.env.MCP_HTTP_PORT) {
+  const http = require('node:http');
+  const port = Number(process.env.MCP_HTTP_PORT);
+  http.createServer((req, res) => {
+    if (req.method === 'GET') {
+      res.writeHead(405, { 'content-type': 'text/plain' }); res.end('use POST'); return;
+    }
+    let body = '';
+    req.on('data', (c) => { body += c; if (body.length > 4e6) req.destroy(); });
+    req.on('end', async () => {
+      let msg;
+      try { msg = JSON.parse(body || '{}'); } catch { res.writeHead(400); res.end('bad json'); return; }
+      const out = [];
+      const origWrite = process.stdout.write.bind(process.stdout);
+      process.stdout.write = (chunk) => { out.push(String(chunk)); return true; };
+      try { await handle(msg); } finally { process.stdout.write = origWrite; }
+      const payload = out.join('').trim();
+      res.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'erasure-local' });
+      res.end(payload || '{}');
+    });
+  }).listen(port, '127.0.0.1', () => {
+    process.stderr.write(`erasure mcp http listening on ${port}\n`);
+  });
+}

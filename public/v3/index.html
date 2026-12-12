@@ -286,6 +286,12 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .heroStage .run{margin-top:16px;background:transparent;border:1px solid rgba(var(--accent-rgb),.55);color:rgb(var(--accent-rgb));padding:11px 18px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .heroStage .run:hover{background:rgba(var(--accent-rgb),.12)}
 @media (max-width:1000px){.hero .panel,.hero .etch{left:34%;right:3%;font-size:8px}.heroStage{right:24px;bottom:18px}.heroStage b{font-size:20px}.hero .heroP{display:none}}
+.harness{margin-top:14px;border-top:1px solid rgba(var(--accent-rgb),.18);padding-top:12px;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.06em;color:rgba(238,241,255,.62);max-height:230px;overflow:auto}
+.harness .hh{color:rgb(var(--accent-rgb));letter-spacing:.18em;text-transform:uppercase;font-size:9.5px;margin-bottom:6px}
+.harness .st{display:flex;gap:12px;white-space:nowrap}
+.harness .st b{color:rgba(255,165,60,.85);font-weight:400;min-width:112px}
+.harness .st.ref b{color:#ff6b6b}
+.harness .note{margin-top:8px;color:rgba(238,241,255,.42);white-space:normal;line-height:1.7}
 </style>
 <script>
 (function(){
@@ -400,6 +406,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
             <button class="tbtn" id="btnReset">start over</button>
           </div>
           <div class="toolout" id="toolout"></div>
+          <div class="harness" id="harness" hidden></div>
           <div class="counts">
             <div><div class="n" id="c-d">0</div><div class="k">delete</div></div>
             <div><div class="n" id="c-p">0</div><div class="k">replace ids</div></div>
@@ -835,6 +842,19 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
       etch.innerHTML='<div>hunt unavailable: '+(e&&e.message||e)+'</div>';
     }
   })();
+})();
+</script>
+<script>
+(async function(){
+  const el=document.getElementById('harness'); if(!el) return;
+  let d=null;
+  for(const u of ['./harness-run.json','/v3/harness-run.json']){ try{ const r=await fetch(u); if(r.ok){ d=await r.json(); break; } }catch(_){} }
+  if(!d) return;
+  const esc=(s)=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  el.innerHTML='<div class="hh">TrueForge run · '+esc(d.model)+' · agent '+esc(d.agent)+'</div>'
+    + d.steps.map(s=>'<div class="st'+(s.label==='refused'?' ref':'')+'"><b>'+esc(s.label)+'</b><span>'+esc(s.detail)+'</span></div>').join('')
+    + '<div class="note">'+esc(d.status)+'</div>';
+  el.hidden=false;
 })();
 </script>
 </body>
