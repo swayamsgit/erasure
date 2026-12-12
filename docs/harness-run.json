@@ -20,17 +20,16 @@
    "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
   },
   {
-   "label": "refused",
-   "detail": [
-    {
-     "type": "text",
-     "text": "{\"error\":\"Tool call failed: MCP error -32000: 1 record(s) still need an operator decision\"}"
-    }
-   ]
+   "label": "erasure_sign",
+   "detail": "refused \u00b7 1 record(s) still need an operator decision"
   },
   {
    "label": "erasure_plan",
    "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
+  },
+  {
+   "label": "turn stopped",
+   "detail": "free-tier model quota (429) ended the turn here \u00b7 no execute, no verify yet"
   }
  ]
 }
