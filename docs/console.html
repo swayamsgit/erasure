@@ -500,19 +500,6 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
 /* subheadings and labels: no added tracking. display headings and the wordmark keep theirs */
 nav a,.heroMeta,.heroRight,.scrollcue,.giant .sub,.rail span,.pk,.qh,.gh,.termBar,.run,.heroStage .run,.gs,.counts .k,.paneL .tiny,.qb span,.stats .k,.mrow2 i,.subj,.fchip,.tbtn,.tiny,.qres,.toolout,.ledgerStrip .k{letter-spacing:normal!important}
 
-/* intake form: one grid, label column and value column, the button as the last row */
-.intake{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:center;max-width:880px;margin:0 auto;text-align:left}
-.intake .ifield{display:contents}
-.intake .il{font-family:var(--mono);font-size:10px;letter-spacing:normal;text-transform:uppercase;color:rgba(215,242,250,.58);white-space:nowrap;line-height:1}
-.intake input{height:46px;line-height:44px;padding:0 14px;border-radius:0;box-sizing:border-box}
-.intake .pill{grid-column:1/-1;width:100%;height:46px;border-radius:0;margin-top:6px;padding:0 22px;letter-spacing:normal}
-@media(max-width:760px){
-  .intake{grid-template-columns:1fr;row-gap:6px;column-gap:0}
-  .intake .ifield{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
-  .intake .il{margin-top:2px}
-  .intake input{height:46px;line-height:44px}
-  .intake .pill{height:46px;margin-top:10px}
-}
 </style>
 <script>
 (function(){
@@ -1824,6 +1811,19 @@ section{position:relative}
   background-image:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.6) 0 1px,transparent 1.1px 5px);
   -webkit-mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%);
   mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%)}
+/* intake form: one grid, label column and value column, the button as the last row */
+.intake{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:center;max-width:880px;margin:0 auto;text-align:left}
+.intake .ifield{display:contents}
+.intake .il{font-family:var(--mono);font-size:10px;letter-spacing:normal;text-transform:uppercase;color:rgba(215,242,250,.58);white-space:nowrap;line-height:1}
+.intake input{height:46px;line-height:44px;padding:0 14px;border-radius:0;box-sizing:border-box}
+.intake .pill{grid-column:1/-1;width:100%;height:46px;border-radius:0;margin-top:6px;padding:0 22px;letter-spacing:normal}
+@media(max-width:760px){
+  .intake{grid-template-columns:1fr;row-gap:6px;column-gap:0}
+  .intake .ifield{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .intake .il{margin-top:2px}
+  .intake input{height:46px;line-height:44px}
+  .intake .pill{height:46px;margin-top:10px}
+}
 </style>
 <script>
 
