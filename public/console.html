@@ -555,7 +555,7 @@ nav a,.heroMeta,.heroRight,.scrollcue,.giant .sub,.rail span,.pk,.qh,.gh,.termBa
   <div class="wrap">
     <p>This is how a company proves it <b>deleted</b> someone's data.</p>
     <div class="ask">
-      <input id="subj" value="a•••@g•••.com" spellcheck="false" />
+      <input id="subj" value="" spellcheck="false" />
       <button class="pill" id="askBtn">Run the hunt</button>
     </div>
   </div>
@@ -592,7 +592,7 @@ nav a,.heroMeta,.heroRight,.scrollcue,.giant .sub,.rail span,.pk,.qh,.gh,.termBa
         <div class="paneL">
           <h3>Who asked to be <b>forgotten</b>?</h3>
           <p>Type the person. Erasure searches every database, then lists each record it found and what the rules say to do with it. Nothing is deleted here.</p>
-          <div class="subj"><span>person</span><b>a•••@g•••.com</b></div>
+          <div class="subj"><span>person</span><b id="subjShow"></b></div>
           <button class="run" id="run">Search every system ↵</button>
           <div class="tiny" id="status">running the live search…</div>
         </div>
@@ -1071,8 +1071,9 @@ async function lookupIdentifier(v){
   $('termCount').textContent=t[0]+' found'; wireTry();
 }
 const subjInput=document.getElementById('subj');
-const UNMASK={'a•••@g•••.com':'anwesha.rath@gmail.com','a•••@n••••••••.co.in':'a.rath@northstar.co.in','a•••@o••••••.com':'anwesha.rath@outlook.com'};
-const realKey=v=>UNMASK[String(v||'').trim()]||String(v||'').trim();
+const maskOf=e=>{const a=String(e||'').split('@');if(a.length!==2||!a[0]||!a[1])return String(e||'');const d=a[1].split('.');return a[0][0]+'•••@'+(d[0]||'')[0]+'•••.'+(d[d.length-1]||'')};
+const subjEmails=()=>((window.Core&&Core.DEFAULT_SUBJECT&&Core.DEFAULT_SUBJECT.emails)||[]);
+const realKey=v=>{v=String(v||'').trim();const hit=subjEmails().find(e=>maskOf(e)===v);return hit||v};
 const runWithSubject=async()=>{
   const v=realKey(subjInput.value);
   document.getElementById('stage').scrollIntoView({behavior:'smooth'});
@@ -1826,6 +1827,17 @@ section{position:relative}
   .intake input{height:46px;line-height:44px}
   .intake .pill{height:46px;margin-top:10px}
 }
+
+/* one alignment rule: eyebrows, headings, paragraphs, lists and tables start at the section's left edge.
+   only the full-bleed giant statements stay centred */
+.final{text-align:left!important}
+.final h2,.final p,.final .wrap{text-align:left!important}
+.panel,.panel h4,.panel p,.panel .pk,.panel .body,.panel .mini,.paneL,.paneL h3,.paneL p,.paneR,
+.scap,.scap .cn,.scap .ce,.scap .cc,.score .ih,.score .pk,.scnote,.rules,.rl,.lwrap,.lrow2,
+.clock,.clock .pk,.clock h2,.cgrid,.impact,.impact h2,.impact p,.refuse,.refuse h2,.refuse p,
+.ledgerStrip,.ledgerStrip .pk,.sysband,.sysband h2,.rulesBand,.rulesBand h2,.marquee{text-align:left!important}
+/* the big counters are Anton; the labels under them stay as they are */
+.counts .n,.stats .n,.cgrid .cn,.heroStage b,#count,.in,.sn{font-family:'Anton',system-ui,sans-serif!important;font-weight:400;letter-spacing:0}
 </style>
 <script>
 
@@ -1848,20 +1860,35 @@ section{position:relative}
 <script>
 // the engine keeps the real lookup key; the page never prints it
 (function(){
-  const M=[['anwesha.rath@gmail.com','a•••@g•••.com'],['a.rath@northstar.co.in','a•••@n••••••••.co.in'],['anwesha.rath@outlook.com','a•••@o••••••.com']];
+  const maskOf=e=>{const a=String(e||'').split('@');if(a.length!==2||!a[0]||!a[1])return String(e||'');const d=a[1].split('.');return a[0][0]+'•••@'+(d[0]||'')[0]+'•••.'+(d[d.length-1]||'')};
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const re=new RegExp(M.map(m=>esc(m[0])).join('|'),'gi');
-  const map=new Map(M.map(([a,b])=>[a.toLowerCase(),b]));
+  let re=null,map=null;
+  function build(){
+    const S=(window.Core&&Core.DEFAULT_SUBJECT)||(window.__STATIC&&window.__STATIC.subject)||null;
+    const list=(S&&S.emails)||[];
+    if(!list.length) return false;
+    map=new Map(list.map(e=>[e.toLowerCase(),maskOf(e)]));
+    re=new RegExp(list.map(esc).join('|'),'gi');
+    return true;
+  }
   const mask=t=>t.replace(re,x=>map.get(x.toLowerCase())||x);
   function walk(n){
-    if(n.nodeType===3){ if(re.test(n.nodeValue)){ re.lastIndex=0; n.nodeValue=mask(n.nodeValue);} re.lastIndex=0; return; }
+    if(!re) return;
+    if(n.nodeType===3){ re.lastIndex=0; if(re.test(n.nodeValue)){ re.lastIndex=0; n.nodeValue=mask(n.nodeValue);} re.lastIndex=0; return; }
     if(n.nodeType!==1) return;
     if(n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
     for(let c=n.firstChild;c;c=c.nextSibling) walk(c);
   }
-  const run=()=>{ if(document.body) walk(document.body); };
-  run();
-  new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  function fill(){
+    if(!build()) return false;
+    const first=(window.Core.DEFAULT_SUBJECT.emails||[])[0];
+    const inp=document.getElementById('subj'); if(inp&&!inp.value) inp.value=maskOf(first);
+    const sh=document.getElementById('subjShow'); if(sh&&!sh.textContent) sh.textContent=maskOf(first);
+    return true;
+  }
+  let tries=0;
+  (function boot(){ if(fill()||tries++>40) { walk(document.body); start(); } else setTimeout(boot,120); })();
+  function start(){ new MutationObserver(()=>walk(document.body)).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); }
 })();
 </script>
 </body>
