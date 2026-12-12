@@ -20,38 +20,6 @@
    "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
   },
   {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
    "label": "refused",
    "detail": [
     {
@@ -59,14 +27,6 @@
      "text": "{\"error\":\"Tool call failed: MCP error -32000: 1 record(s) still need an operator decision\"}"
     }
    ]
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
   },
   {
    "label": "erasure_plan",
