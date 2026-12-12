@@ -19,12 +19,12 @@ const Core = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const DEFAULT_SUBJECT = {
-    fullName: 'Ananya Rao',
-    emails: ['ananya.rao@gmail.com', 'a.rao@northstar.co.in'],
+    fullName: 'Anwesha Rath',
+    emails: ['anwesha.rath@gmail.com', 'a.rath@northstar.co.in'],
     phones: ['+919845021734', '+919008433120'],
     address: '412, 12th Main, Indiranagar, Bengaluru 560038',
     city: 'Bengaluru',
-    requester: 'Ananya Rao',
+    requester: 'Anwesha Rath',
     requestRef: 'web-form-8842',
   };
 

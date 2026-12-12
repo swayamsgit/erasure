@@ -52,12 +52,12 @@ const plans = new Map();
 const plansByHash = new Map();
 
 const SUBJECT = {
-  fullName: 'Ananya Rao',
-  emails: ['ananya.rao@gmail.com', 'a.rao@northstar.co.in'],
+  fullName: 'Anwesha Rath',
+  emails: ['anwesha.rath@gmail.com', 'a.rath@northstar.co.in'],
   phones: ['+919845021734', '+919008433120'],
   address: '412, 12th Main, Indiranagar, Bengaluru 560038',
   city: 'Bengaluru',
-  requester: 'Ananya Rao',
+  requester: 'Anwesha Rath',
   requestRef: 'web-form-8842',
 };
 
@@ -78,7 +78,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        fullName: { type: 'string', description: 'The data subject name, e.g. Ananya Rao' },
+        fullName: { type: 'string', description: 'The data subject name, e.g. Anwesha Rath' },
         emails: { type: 'array', items: { type: 'string' }, description: 'Known email addresses' },
         phones: { type: 'array', items: { type: 'string' }, description: 'Known phone numbers in E.164' },
         limit: { type: 'integer', description: 'How many records to return, default 20, max 100' },

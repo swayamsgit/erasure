@@ -42,7 +42,7 @@ S = prs.slides
 s1 = S[0]
 find(s1, 'Idea title').text_frame.paragraphs[0].runs[0].text = 'Erasure'
 for shape_name, label, value in [
-    ('TEAM NAME (REGISTERED) field', 'TEAM NAME (REGISTERED)', '[ TEAM NAME — to fill ]'),
+    ('TEAM NAME (REGISTERED) field', 'TEAM NAME (REGISTERED)', 'Code Pe Chai'),
     ('DOMAIN field', 'DOMAIN', 'Web 2'),
     ('TRACK field', 'TRACK', 'Agentic AI & Automation'),
 ]:
@@ -98,7 +98,7 @@ set_box(box, [
     ('Every decision cites the rule that forced it: DPDP 2023 s.12, s.8(7), s.17(1)(e); CGST 2017 s.36; Companies Act 2013 s.128. "We kept it" carries a statute, not a policy. The receipt carries the 30-day deadline s.12 sets.', False, 0, 8),
     ('Destruction needs a single-use HMAC approval bound to the plan hash, signed by a named operator, valid 10 minutes. Alter one row after signing and execution refuses; seven such refusals are recorded and listed on the page, from no approval to a replayed one.', False, 0, 8),
     ('The ledger is append-only and hash-chained; triggers block UPDATE and DELETE.', False, 0, 8),
-    ('After the run: 275 destroyed, 380 identifiers replaced, 17 retained, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 8),
+    ('After the run: 276 destroyed, 380 identifiers replaced, 16 retained, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 8),
 ], size=11)
 prs.slides[3].shapes.add_picture('/downloads/shots/site/gate-clip-still.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
 cap = s4.shapes.add_textbox(Inches(6.75), Inches(6.35), Inches(6.0), Inches(0.5))
@@ -116,7 +116,7 @@ set_box(find(s5, 'Slide guidance (replace)'), [
     ('The interface is one page of plain HTML, CSS and JavaScript. No framework, no build step.', False, 0, 10),
     ('Deployment: the interface ships as a static export with one recorded run, on GitHub Pages. The full agent runs locally with npm start.', False, 0, 10),
     ('Prototype: https://swayamsgit.github.io/erasure/   ·   Source: https://github.com/swayamsgit/erasure', True, 0, 12),
-    ('41 tests, all passing, including every refusal above and a tool dying mid-run. The engine, the gate and the ledger are the code this deck came from.', False, 0, 10),
+    ('50 tests, all passing, including every refusal above and a tool dying mid-run. The engine, the gate and the ledger are the code this deck came from.', False, 0, 10),
     ('TrueForge harness runs locally with five tools behind MCP. Wired and demonstrated: Tool Approval, Sub-Agents, Memory, MCP Tools and Skills. Sandboxed code execution is pending: the provider rejected our key, so we declare it rather than claim it.', False, 0, 10),
 ], size=12.5)
 
@@ -129,7 +129,9 @@ def team(box_name, role, name, email, phone, year):
         para._p.getparent().remove(para._p)
     for r_ in list(tf.paragraphs[0].runs):
         r_._r.getparent().remove(r_._r)
-    lines = [role, f'Name: {name}', f'Email: {email}', f'Phone: {phone}     Year: {year}']
+    lines = [role, f'Name: {name}']
+    if email: lines.append(f'Email: {email}')
+    if phone: lines.append(f'Phone: {phone}     Year: {year}')
     for i, line in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         if p.runs:
@@ -138,9 +140,11 @@ def team(box_name, role, name, email, phone, year):
             r = p.add_run(); r.text = line
 
 team('TEAM LEAD details', 'TEAM LEAD', 'Swayams Mohanty', 'swayamsdeep444@gmail.com', '+91 76810 01527', '4th year, 2027 batch, B.Tech Mechanical (Robotics & AI), OUTR')
-team('MEMBER 1 details', 'MEMBER 1', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
-team('MEMBER 2 (OPTIONAL) details', 'MEMBER 2 (OPTIONAL)', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
-team('MEMBER 3 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL)', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
+team('MEMBER 1 details', 'MEMBER 1', 'Anwesha Rath', '', '', '')
+# the template carries three member slots; this team has two, so the spare ones go
+for spare in ('MEMBER 2 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL) details'):
+    box = find(s6, spare)
+    box._element.getparent().remove(box._element)
 
 # ---------- slide 7: contact, template says remove ----------
 xml_slides = prs.slides._sldIdLst

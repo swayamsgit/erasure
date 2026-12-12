@@ -13,12 +13,12 @@ const gate = require('./lib/gate.js');
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OPERATOR = 'Swayams Mohanty';
 const SUBJECT = {
-  fullName: 'Ananya Rao',
-  emails: ['ananya.rao@gmail.com', 'a.rao@northstar.co.in'],
+  fullName: 'Anwesha Rath',
+  emails: ['anwesha.rath@gmail.com', 'a.rath@northstar.co.in'],
   phones: ['+919845021734', '+919008433120'],
   address: '412, 12th Main, Indiranagar, Bengaluru 560038',
   city: 'Bengaluru',
-  requester: 'Ananya Rao',
+  requester: 'Anwesha Rath',
   requestRef: 'web-form-8842',
 };
 

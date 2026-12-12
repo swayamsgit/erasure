@@ -14,12 +14,12 @@ const { systemStats } = require('./lib/systems.js');
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DIST = path.join(ROOT, 'docs');
 const SUBJECT = {
-  fullName: 'Ananya Rao',
-  emails: ['ananya.rao@gmail.com', 'a.rao@northstar.co.in'],
+  fullName: 'Anwesha Rath',
+  emails: ['anwesha.rath@gmail.com', 'a.rath@northstar.co.in'],
   phones: ['+919845021734', '+919008433120'],
   address: '412, 12th Main, Indiranagar, Bengaluru 560038',
   city: 'Bengaluru',
-  requester: 'Ananya Rao',
+  requester: 'Anwesha Rath',
   requestRef: 'web-form-8842',
 };
 const OPERATOR = 'Swayams Mohanty';
@@ -105,13 +105,14 @@ const Core = (() => {
 `;
 fs.writeFileSync(path.join(DIST, 'core-static.js'), coreStatic);
 
-let html = fs.readFileSync(path.join(ROOT, 'public/v3/index.html'), 'utf8');
+// the landing page in docs/ is hand-built now; only generate it if it is not there
+let html = fs.existsSync(path.join(DIST, 'index.html')) ? null : fs.readFileSync(path.join(ROOT, 'public/v3/index.html'), 'utf8');
 html = html.replace('<script src="/core.js"></script>', '<script src="./static-data.js"></script>\n<script src="./core-static.js"></script>');
 html = html.replace(/\/v3\/img\//g, './img/');
 html = html.replace(/url\('\/assets\//g, "url('./assets/");
 html = html.replace(/url\("\/assets\//g, 'url("./assets/');
 html = html.replace('</body>', '<script>document.documentElement.setAttribute("data-build","static-export");</script>\n</body>');
-fs.writeFileSync(path.join(DIST, 'index.html'), html);
+if (html) fs.writeFileSync(path.join(DIST, 'index.html'), html);
 fs.copyFileSync(path.join(ROOT, 'public/v3/img/material.jpg'), path.join(DIST, 'img/material.jpg'));
 fs.cpSync(path.join(ROOT, 'public/assets'), path.join(DIST, 'assets'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'public/v3'))) {

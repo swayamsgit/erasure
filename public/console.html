@@ -438,14 +438,14 @@ h2,h3,.giant,.wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monosp
   <div class="wrap">
     <p>This is how a company proves it <b>deleted</b> someone's data.</p>
     <div class="ask">
-      <input id="subj" value="ananya.rao@gmail.com" spellcheck="false" />
+      <input id="subj" value="anwesha.rath@gmail.com" spellcheck="false" />
       <button class="pill" id="askBtn">Run the hunt</button>
     </div>
   </div>
 </section>
 
 
-<div class="marquee"><div class="mrow"><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i></div></div>
+<div class="marquee"><div class="mrow"><span>675 RECORDS FOUND</span><i>◆</i><span>39,030 ROWS EXAMINED</span><i>◆</i><span>4 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i><span>675 RECORDS FOUND</span><i>◆</i><span>39,030 ROWS EXAMINED</span><i>◆</i><span>4 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i></div></div>
 
 <section class="giant" data-accent="r1" id="hunt">
   <div>
@@ -475,7 +475,7 @@ h2,h3,.giant,.wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monosp
         <div class="paneL">
           <h3>Who asked to be <b>forgotten</b>?</h3>
           <p>Type the person. Erasure searches every database, then lists each record it found and what the rules say to do with it. Nothing is deleted here.</p>
-          <div class="subj"><span>person</span><b>ananya.rao@gmail.com</b></div>
+          <div class="subj"><span>person</span><b>anwesha.rath@gmail.com</b></div>
           <button class="run" id="run">Search every system ↵</button>
           <div class="tiny" id="status">running the live search…</div>
         </div>
@@ -647,7 +647,7 @@ h2,h3,.giant,.wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monosp
   <div class="wrap">
     <div class="pk">every step is written down, in order</div>
     <div class="lwrap">
-      <div class="lrow2"><span>1</span><b>hunt.completed</b><i>675 records · 6 refused</i><em>genesis</em></div>
+      <div class="lrow2"><span>1</span><b>hunt.completed</b><i>675 records · 4 refused</i><em>genesis</em></div>
       <div class="lrow2"><span>2</span><b>plan.built</b><i>275 / 380 / 16 / 3 / 1</i><em>hash 0e1b…</em></div>
       <div class="lrow2"><span>3</span><b>approval.minted</b><i>operator swayams · 10 min TTL</i><em>single use</em></div>
       <div class="lrow2"><span>4</span><b>erase.executed</b><i>275 destroyed · 380 replaced</i><em>9ca6…</em></div>
@@ -852,7 +852,7 @@ const runWithSubject=async()=>{
   if(v && v!==Core.DEFAULT_SUBJECT.emails[0] && Core.STATIC){
     /* the hosted page replays one recorded run; it cannot hunt a subject it never saw */
     status('this page replays one recorded run');
-    if(window.FX) FX('this page cannot hunt a new subject','The hosted console replays one recorded run of the engine, so the subject stays Ananya Rao. To hunt anyone else, run the engine itself: npm start, then open /console.html and type a subject. Nothing here pretends to have searched for '+v+'.',{label:'show the recorded run',run:function(){ $('subj').value=Core.DEFAULT_SUBJECT.emails[0]; runHunt(); }});
+    if(window.FX) FX('this page cannot hunt a new subject','The hosted console replays one recorded run of the engine, so the subject stays Anwesha Rath. To hunt anyone else, run the engine itself: npm start, then open /console.html and type a subject. Nothing here pretends to have searched for '+v+'.',{label:'show the recorded run',run:function(){ $('subj').value=Core.DEFAULT_SUBJECT.emails[0]; runHunt(); }});
     return;
   }
   if(v && v!==Core.DEFAULT_SUBJECT.emails[0]){
@@ -1229,5 +1229,44 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   });
 })();
 </script>
-</body>
+<style>
+/* the console gets the same depth cue as the landing bands: a ghost section number behind each band */
+body{counter-reset:csec}
+section{counter-increment:csec;position:relative;overflow:hidden}
+section::before{content:counter(csec,decimal-leading-zero);position:absolute;right:-1vw;top:.04em;z-index:0;pointer-events:none;
+  font-family:'Silkscreen',monospace;font-size:clamp(110px,17vw,240px);line-height:.8;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(215,242,250,.075)}
+section>.wrap,section>.stageGrid{position:relative;z-index:2}
+section.hero::before{display:none}
+</style><style>
+/* phone widths: the console stacks instead of squeezing */
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  nav{gap:10px;justify-content:flex-end;padding:12px 0}
+  nav a{display:none}
+  nav .pill{padding:9px 12px;font-size:10px}
+  .etch{display:none!important}
+  .hero .giant,.giant{font-size:clamp(30px,10vw,44px)!important}
+  .stageGrid{grid-template-columns:1fr!important;gap:16px!important;padding-top:22px}
+  .rail{display:none!important}
+  .sticky{position:static!important;border-radius:10px}
+  .paneL{padding:20px 16px}
+  .paneR{padding:16px 14px}
+  .counts{grid-template-columns:1fr 1fr!important}
+  .ih{font-size:clamp(22px,7vw,30px)!important;max-width:none}
+  .igrid{grid-template-columns:1fr 1fr!important}
+  .receiptBand{grid-template-columns:1fr!important}
+  .rbjson{font-size:10px}
+  .covr{grid-template-columns:1fr 52px!important;gap:6px}
+  .covo{grid-column:1;grid-row:2}
+  .rfx{grid-template-columns:24px minmax(0,1fr)!important;gap:6px 10px}
+  .rfx code{grid-column:2;padding-left:0;border-left:0}
+  .refuse .rfh{flex-direction:column;align-items:flex-start;gap:4px}
+  .refuse .rfm{white-space:normal}
+  .lrow2{grid-template-columns:1fr auto!important}
+  .lrow2 em{display:none}
+  .final .wrap,.statement .wrap{padding:0 16px}
+  .marquee{font-size:9px}
+}
+</style></body>
 </html>

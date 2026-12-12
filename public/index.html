@@ -455,7 +455,20 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   section.band[data-n]::before{font-size:clamp(110px,34vw,190px);right:-6vw;opacity:.8}
 }
 @media (prefers-reduced-motion: reduce){section.band[data-n]::before{will-change:auto}}
-</style></head><body>
+</style><style>
+/* the light that follows the pointer: a soft cyan glow, eased behind the real cursor */
+#glow{position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate3d(-100px,-100px,0);mix-blend-mode:screen;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(circle,rgba(88,231,255,.85) 0%,rgba(88,231,255,.28) 38%,rgba(88,231,255,0) 70%);
+  filter:blur(1px)}
+#glow.on{opacity:.95}
+#glow:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#EAFBFF;box-shadow:0 0 10px rgba(88,231,255,.95)}
+#glow.hot{width:44px;height:44px;filter:blur(2px)}
+#glow.hot:after{width:3px;height:3px}
+@media (hover:none),(pointer:coarse){#glow{display:none}}
+@media (prefers-reduced-motion: reduce){#glow{display:none}}
+</style></head><div id="glow" aria-hidden="true"></div>
+<body>
 <div class="field" aria-hidden="true">
   <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
   <div class="latticeover"></div><div class="grainover"></div><div class="scrim"></div>
@@ -472,7 +485,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
     <div class="cap">Last run · from the engine receipt</div>
     <table>
       <tr><td class="k">Records found</td><td id="f-records">675</td></tr>
-      <tr><td class="k">Rows examined</td><td id="f-scanned">39,032</td></tr>
+      <tr><td class="k">Rows examined</td><td id="f-scanned">39,030</td></tr>
       <tr><td class="k">Name-only, refused</td><td id="f-refused">6</td></tr>
       <tr><td class="k">Destroyed</td><td id="f-destroyed">276</td></tr>
       <tr><td class="k">Identifiers replaced</td><td id="f-replaced">380</td></tr>
@@ -491,14 +504,15 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
         <div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">erasure · dsr@engine</span></div>
         <div class="tlog" id="tlog" aria-live="polite">
           <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: agentic ai</div>
-          <div class="tl"><span class="tp">$</span> erasure hunt --subject "ananya rao"</div>
-          <div class="tl o">675 records · 39,032 rows examined · 6 name-only matches refused</div>
+          <div class="tl"><span class="tp">$</span> erasure hunt --subject "anwesha rath"</div>
+          <div class="tl o">675 records · 39,030 rows examined · 4 name-only matches refused</div>
           <div class="tl"><span class="tp">$</span> erasure classify --cite-law</div>
           <div class="tl o">every record decided · 16 kept, each with the rule that keeps it</div>
           <div class="tl"><span class="tp">$</span> erasure gate --sign</div>
           <div class="tl o">plan hashed · waiting for a named operator</div>
           <div class="tl"><span class="tp">$</span> erasure verify</div>
           <div class="tl o">0 live copies left · ledger chain valid</div>
+          <div class="tl cm"># built by code pe chai · swayams mohanty &amp; anwesha rath</div>
           <div class="tl st">every copy of a person, found across every system</div>
           <div class="tl st">nothing destroyed until a human signs</div>
           <div class="tl st">proof you can hand to a regulator</div>
@@ -526,7 +540,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
     <div class="snow" aria-live="polite"><span class="sd" id="snowDot"></span><span id="snowTxt">the run, step by step</span></div>
     <div class="steps" id="steps" data-state="idle">
       <div class="sprog" aria-hidden="true"><i id="sprogFill"></i></div>
-      <div class="step" data-i="0"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,032</b> rows examined</div></div>
+      <div class="step" data-i="0"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,030</b> rows examined</div></div>
       <div class="step" data-i="1"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">675</b> records decided</div></div>
       <div class="step" data-i="2"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
       <div class="step" data-i="3"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">276</b> destroyed</div></div>
@@ -667,7 +681,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   </div>
 </section>
 
-<div class="rules"><div class="rtrack"><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,032 rows examined</span><span>675 records decided</span><span>6 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,032 rows examined</span><span>675 records decided</span><span>6 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span></div></div>
+<div class="rules"><div class="rtrack"><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>675 records decided</span><span>4 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>675 records decided</span><span>4 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span></div></div>
 
 <footer><div class="wrap">ERASURE · Code Relay 5.0 · OUTR Bhubaneswar · built on TrueForge · <a href="console.html">full console</a> · <a href="v3/verify.html">check a receipt</a></div></footer>
 
@@ -874,7 +888,7 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
     },
     'ls':function(){ line('o','crm  warehouse  logs  backups'); },
     'ls systems':function(){ line('o','crm  warehouse  logs  backups   (4 systems · 4 schemas · 1 person)'); },
-    hunt:function(){ line('o','675 records · 39,032 rows examined · 6 name-only matches refused'); },
+    hunt:function(){ line('o','675 records · 39,030 rows examined · 4 name-only matches refused'); },
     classify:function(){ line('o','every record decided · 16 kept, each with the rule that keeps it'); },
     gate:function(){ line('o','plan hashed · approval single use · valid ten minutes · nothing runs unsigned'); },
     verify:function(){ line('o','0 live copies left · 17 of 17 retained records still present · ledger chain valid'); },
@@ -996,5 +1010,32 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
   var st=document.createElement('style');
   st.textContent='section.band[data-n]::before{transform:translate3d(0,var(--gy,0px),0)}';
   document.head.appendChild(st);
+})();
+</script><script>
+/* the pointer light: eases behind the real cursor and swells over anything you can press */
+(function(){
+  var g=document.getElementById('glow'); if(!g) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(window.matchMedia('(pointer: coarse)').matches) return;
+  var tx=innerWidth/2, ty=innerHeight/2, x=tx, y=ty, seen=false, raf=null;
+  addEventListener('mousemove',function(e){
+    tx=e.clientX; ty=e.clientY;
+    if(!seen){ seen=true; x=tx; y=ty; g.classList.add('on'); }
+    if(!raf) raf=requestAnimationFrame(tick);
+  },{passive:true});
+  addEventListener('mouseleave',function(){ g.classList.remove('on'); });
+  function tick(){
+    raf=null;
+    x+=(tx-x)*.22; y+=(ty-y)*.22;
+    g.style.transform='translate3d('+(x-13)+'px,'+(y-13)+'px,0)';
+    if(Math.abs(tx-x)>.4||Math.abs(ty-y)>.4) raf=requestAnimationFrame(tick);
+  }
+  var HOT='a,button,.step,.syspanel,.term,.proof>div,.harness .hstep,input,.run,.pill';
+  document.addEventListener('mouseover',function(e){
+    if(e.target.closest&&e.target.closest(HOT)) g.classList.add('hot');
+  });
+  document.addEventListener('mouseout',function(e){
+    if(e.target.closest&&e.target.closest(HOT)) g.classList.remove('hot');
+  });
 })();
 </script></body></html>

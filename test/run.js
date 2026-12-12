@@ -242,11 +242,11 @@ test('identity normalisation', async (t) => {
     assert.strictEqual(normalizePhone('098450-21734'), '9845021734');
   });
   await t.test('emails are case and space insensitive', () => {
-    assert.strictEqual(normalizeEmail('  Ananya.Rao@Gmail.com '), 'ananya.rao@gmail.com');
+    assert.strictEqual(normalizeEmail('  Anwesha.Rath@Gmail.com '), 'anwesha.rath@gmail.com');
   });
   await t.test('a name alone is never a strong match', () => {
     const id = buildIdentity(subject);
-    assert.ok(id.nameVariants.includes('ananya r.'));
+    assert.ok(id.nameVariants.includes('anwesha r.'));
   });
 });
 
