@@ -335,6 +335,34 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
   .heroStage{min-width:170px;max-width:44vw}
 }
 
+
+/* orientation and width: nothing leaves the viewport, the nav collapses cleanly,
+   the content column stays centred in portrait and landscape */
+@media(max-width:1200px){
+  .hero .etch{display:none!important}
+  .hero .panel{display:none!important}
+}
+@media(max-width:1100px){
+  header{padding:0 20px!important;height:64px!important}
+  nav{gap:12px!important;flex-wrap:nowrap}
+  nav a{display:none!important}
+  .wrap{padding:0 20px!important;max-width:100%!important}
+  .stageGrid{grid-template-columns:1fr!important}
+  .rail{display:none!important}
+  .sticky{position:relative!important;top:0!important}
+}
+@media(max-width:820px){
+  .sgrid,.igrid,.counts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .rr,.lrow2,.mrow2,.covr{grid-template-columns:minmax(0,1fr) auto!important}
+  .rr .rverd,.rr .rbasis,.mrow2 i{grid-column:2}
+  header{padding:0 14px!important}
+  .pill{padding:9px 12px!important;font-size:10px!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .hero{min-height:auto!important;padding-bottom:40px}
+  .hero .etch{display:none!important}
+}
+
 /* 01 FIND runs when it comes into view: counts climb, each row resolves */
 #p1 .mrow2{opacity:.3;transition:opacity .45s ease}
 #p1 .mrow2.live{opacity:1}
