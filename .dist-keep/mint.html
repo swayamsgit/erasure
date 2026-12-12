@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERASURE — right to be forgotten, executed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#C6F3E1;--ink:#06110E;--ink2:#0B1F19;--line:rgba(6,17,14,.16);--line2:rgba(6,17,14,.28);--acc:#C8442A;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mint);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+
+/* ---------- shared language ---------- */
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.62}
+h2{font-family:'Silkscreen',monospace;font-size:clamp(22px,3vw,38px);line-height:1.06;letter-spacing:.01em;margin:10px 0 14px;max-width:16ch}
+.lede{font-size:14px;max-width:62ch;opacity:.85}
+section.band{border-top:1px solid var(--ink);padding:54px 0 58px;position:relative}
+section.band .grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:64px 100%;opacity:.5;pointer-events:none}
+.rule{height:1px;background:var(--line2)}
+.num{font-family:'Silkscreen',monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+#top{position:relative;height:100svh;min-height:620px;overflow:hidden;border-bottom:1px solid var(--ink)}
+#top .grid{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.55}
+.cross{position:absolute;width:13px;height:13px;opacity:.5}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}
+.cross:before{left:6px;top:0;width:1px;height:13px}
+.cross:after{top:6px;left:0;height:1px;width:13px}
+.word{position:absolute;left:41%;top:42%;transform:translate(-50%,-50%);font-family:'Silkscreen',monospace;font-weight:700;
+  font-size:clamp(58px,9.2vw,140px);letter-spacing:.03em;line-height:.86;color:#07130f;white-space:nowrap;z-index:1;
+  animation:drift 18s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50.5%,-51.4%)}}
+.stage{position:absolute;right:23%;bottom:0;height:min(62vh,640px);aspect-ratio:960/812;z-index:2}
+.stage img{width:100%;height:100%;display:block;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.006)}}
+.shards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.shard{position:absolute;background-image:url(v3/img/figure.png);background-repeat:no-repeat;opacity:0}
+.chrome{position:absolute;inset:0;z-index:4;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.blk{position:absolute;left:0;top:0;width:186px;height:98px;background:var(--mint);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.blk b{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:.06em}
+.blk span{opacity:.6;font-size:9.5px;line-height:1.5}
+.tl2{position:absolute;left:206px;top:24px;line-height:1.75;opacity:.62;font-size:10.5px}
+/* left facts column: fills the field with the real run */
+.facts{position:absolute;left:26px;bottom:100px;width:336px;z-index:3}
+.facts .cap{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.facts table{width:100%;border-collapse:collapse;font-size:11px}
+.facts td{padding:4px 0;border-bottom:1px solid var(--line)}
+.facts td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.facts .k{opacity:.62}
+.gatepill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border:1px solid var(--ink);padding:5px 9px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.gatepill i{width:6px;height:6px;background:var(--acc);border-radius:50%}
+.side{position:absolute;top:0;right:0;bottom:74px;width:268px;background:var(--mint);border-left:1px solid var(--ink);padding:26px 26px 54px;display:flex;flex-direction:column;justify-content:center;text-align:right;z-index:5}
+.side .meta{position:absolute;top:22px;right:26px;left:26px;opacity:.72;line-height:1.75;font-size:11px}
+.side p{font-size:12.5px;line-height:1.65;margin-bottom:14px;opacity:.85}
+.side p:first-of-type{opacity:1}
+.side .toapp{position:absolute;left:26px;right:26px;bottom:18px;font-size:9.5px;letter-spacing:.12em;opacity:.6;text-decoration:none;text-align:right}
+.side .toapp:hover{opacity:1}
+.bot{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--mint);z-index:6}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-family:'Silkscreen',monospace;font-size:30px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.count span{font-size:10px;letter-spacing:.14em;opacity:.6}
+.run{pointer-events:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--mint);border:0;padding:15px 26px;cursor:pointer}
+.run:hover{background:#0d221c}
+.ticks{display:flex;gap:3px;align-items:center}
+.ticks i{width:3px;height:14px;background:var(--ink);opacity:.18}
+.ticks i.on{opacity:1}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);margin-top:26px}
+.step{padding:18px 16px 20px;border-right:1px solid var(--ink);min-height:190px;display:flex;flex-direction:column;gap:8px}
+.step:last-child{border-right:0}
+.step .n{font-family:'Silkscreen',monospace;font-size:11px;opacity:.55}
+.step h3{font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.step p{font-size:11.5px;opacity:.78;line-height:1.55}
+.step .v{margin-top:auto;font-size:11px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px}
+.step .v b{font-family:'Silkscreen',monospace;font-size:15px;font-weight:400}
+
+/* ---------- systems table ---------- */
+.sys{width:100%;border-collapse:collapse;margin-top:24px;font-size:12px}
+.sys th{text-align:left;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:0 10px 8px 0;border-bottom:1px solid var(--ink)}
+.sys td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sys td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:'Silkscreen',monospace;font-size:14px}
+.sys .eng{opacity:.6;font-size:10.5px;display:block;margin-top:2px}
+
+/* ---------- gate ---------- */
+.gate{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--ink);margin-top:26px}
+.gate .l{padding:24px;border-right:1px solid var(--ink)}
+.gate .r{padding:24px;background:var(--ink);color:var(--mint)}
+.gate .r .k{opacity:.6}
+.refuse{list-style:none;margin-top:14px}
+.refuse li{padding:9px 0;border-top:1px solid var(--line);font-size:11.5px;display:flex;gap:10px}
+.refuse li b{font-family:'Silkscreen',monospace;font-weight:400;font-size:10px;letter-spacing:.06em;color:var(--acc);min-width:52px}
+.hashed{font-family:'Silkscreen',monospace;font-size:12px;word-break:break-all;line-height:1.7}
+.gate .r .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(198,243,225,.22);padding:9px 0;font-size:11.5px}
+.gate .r .row:last-child{border-bottom:0}
+
+/* ---------- proof ---------- */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:24px}
+.proof div{padding:20px;border-right:1px solid var(--ink)}
+.proof div:last-child{border-right:0}
+.proof .big{font-family:'Silkscreen',monospace;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.proof .lab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.links a{border:1px solid var(--ink);padding:11px 16px;text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.links a:hover{background:var(--ink);color:var(--mint)}
+
+/* ---------- harness ---------- */
+.harness{border:1px solid var(--ink);margin-top:24px;background:var(--ink);color:var(--mint);padding:0}
+.harness .hd{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(198,243,225,.22);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.harness ol{list-style:none;padding:8px 0}
+.harness li{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:9px 16px;font-size:11.5px;border-bottom:1px solid rgba(198,243,225,.1)}
+.harness li:last-child{border-bottom:0}
+.harness li .t{opacity:.6;text-transform:uppercase;letter-spacing:.1em;font-size:9.5px}
+footer{padding:34px 0 46px;border-top:1px solid var(--ink);font-size:11px;opacity:.7}
+
+@media(max-width:1100px){
+  .facts{display:block;left:18px;bottom:20px;width:238px;font-size:9px}
+  .facts .cap{font-size:8px;margin-bottom:6px}
+  .facts table td{font-size:9px;padding:1.5px 0}
+  .stage{height:min(58vh,560px);right:6%}
+  .word{left:50%;top:30%;transform:translate(-50%,-50%);font-size:clamp(46px,11vw,96px)}
+  .side{display:none}
+  .tl2{left:20px;top:110px;font-size:9.5px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--ink)}
+  .gate,.proof{grid-template-columns:1fr}
+  .proof div{border-right:0;border-bottom:1px solid var(--ink)}
+}
+
+/* motion: a slow turn of the head and a light sweeping the gloss */
+@media (prefers-reduced-motion: no-preference){
+  .stage img{animation:turn 26s cubic-bezier(.4,0,.6,1) infinite,breathe 9s ease-in-out infinite}
+  .stage:after{content:"";position:absolute;inset:-6% -14%;z-index:3;pointer-events:none;
+    background:linear-gradient(104deg,transparent 34%,rgba(240,255,250,.20) 46%,rgba(240,255,250,.06) 53%,transparent 62%);
+    mix-blend-mode:soft-light;animation:sweep 13s ease-in-out infinite}
+}
+@keyframes turn{
+  0%,100%{transform:translateX(0) rotate(0deg) scale(1.004)}
+  35%{transform:translateX(-7px) rotate(-.55deg) scale(1.012)}
+  70%{transform:translateX(4px) rotate(.35deg) scale(1.006)}
+}
+@keyframes sweep{0%,100%{opacity:.25;transform:translateX(-9%)}50%{opacity:.75;transform:translateX(9%)}}
+@media (prefers-reduced-motion: reduce){ .stage img{animation:none} }
+
+/* ---- section headings in a legible pixel face ---- */
+h2{font-family:'Silkscreen',monospace!important;font-weight:700;letter-spacing:.01em;font-size:clamp(24px,2.6vw,36px);line-height:1.06;max-width:22ch}
+.num{font-family:'Silkscreen',monospace!important}
+
+/* ---- chromatic halftone light ---- */
+.stage img{opacity:.30;filter:brightness(1.5) contrast(1.02)}
+.stage .lit{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:1;
+  background-image:
+    radial-gradient(58% 52% at 52% 46%,rgba(6,17,14,.62),rgba(6,17,14,.18) 62%,transparent 78%),
+    linear-gradient(100deg,#8DF9FF 0%,#B9FF52 22%,#FFC63F 42%,#FF7A18 62%,#FF2D2D 80%,#8DF9FF 100%);
+  background-size:100% 100%,180% 100%;background-position:0 0,0% 50%;
+  -webkit-mask-image:url(v3/img/figure.png),repeating-radial-gradient(circle at 50% 50%,#000 0 2.1px,transparent 2.2px 6px);
+  mask-image:url(v3/img/figure.png),repeating-radial-gradient(circle at 50% 50%,#000 0 2.1px,transparent 2.2px 6px);
+  -webkit-mask-size:contain,6px 6px;mask-size:contain,6px 6px;
+  -webkit-mask-repeat:no-repeat,repeat;mask-repeat:no-repeat,repeat;
+  -webkit-mask-position:center bottom,0 0;mask-position:center bottom,0 0;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+/* the same light on the run-facts band, as a thin lit edge */
+.facts .litband{position:absolute;left:0;right:0;top:-12px;height:8px;pointer-events:none;opacity:.95;
+  background-image:linear-gradient(100deg,#8DF9FF,#B9FF52,#FFC63F,#FF7A18,#FF2D2D,#8DF9FF);
+  background-size:180% 100%;
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5.5px);
+  mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5.5px)}
+@media (prefers-reduced-motion: no-preference){
+  .stage .lit{animation:chroma 26s linear infinite}
+  .facts .litband{animation:chromaband 22s linear infinite}
+}
+@keyframes chroma{0%{background-position:0% 50%}100%{background-position:180% 50%}}
+@keyframes chromaband{0%{background-position:0% 0}100%{background-position:180% 0}}
+</style></head><body>
+
+<!-- ============ HERO ============ -->
+<section id="top">
+  <div class="grid"></div>
+  <div id="crosses"></div>
+  <div class="word">ERASURE</div>
+
+  <div class="facts" aria-hidden="false"><div class="litband"></div>
+    <div class="cap">Last run · from the engine receipt</div>
+    <table>
+      <tr><td class="k">Records found</td><td id="f-records">675</td></tr>
+      <tr><td class="k">Rows examined</td><td id="f-scanned">39,032</td></tr>
+      <tr><td class="k">Name-only, refused</td><td id="f-refused">6</td></tr>
+      <tr><td class="k">Destroyed</td><td id="f-destroyed">276</td></tr>
+      <tr><td class="k">Identifiers replaced</td><td id="f-replaced">380</td></tr>
+      <tr><td class="k">Kept, with a rule</td><td id="f-retained">16</td></tr>
+      <tr><td class="k">Live copies left</td><td id="f-residual">0</td></tr>
+    </table>
+    <div class="gatepill"><i></i> gate armed · signed by operator</div>
+  </div>
+
+  <div class="stage" id="stage"><img src="v3/img/figure.png" alt=""><div class="lit"></div><div class="shards" id="shards"></div></div>
+
+  <div class="chrome">
+    <div class="blk"><b>ERASURE</b><span>RIGHT TO BE<br>FORGOTTEN · DPDP §12</span></div>
+    <div class="tl2">DSR ENGINE<br>OPERATOR-GATED<br><span id="f-line">39,032 ROWS SCANNED</span></div>
+    <div class="side">
+      <div class="meta">CODE RELAY 5.0<br>OUTR · BHUBANESWAR<br>TRACK · AGENTIC AI</div>
+      <p>Every copy of a person, found across every system.</p>
+      <p>Nothing destroyed until a human signs.</p>
+      <p>Proof you can hand to a regulator.</p>
+      <a class="toapp" href="console.html">FULL CONSOLE · HUNT · GATE · RECEIPT</a>
+    </div>
+    <div class="bot">
+      <div class="count"><b id="n">675</b><span id="lab">live copies left</span></div>
+      <div class="ticks" id="ticks"></div>
+      <button class="run" id="run">Run the erase</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IT DOES ============ -->
+<section class="band" id="what">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">01 · What it does</div>
+    <h2>One request, five steps, no hand-waving.</h2>
+    <p class="lede">A person asks for their data to be erased. Erasure is an agent that finds every copy of them across four systems, decides each record against the retention rules, and cannot destroy anything until a named employee signs for it.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,032</b> rows examined</div></div>
+      <div class="step"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">675</b> records decided</div></div>
+      <div class="step"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
+      <div class="step"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">276</b> destroyed</div></div>
+      <div class="step"><div class="n">05</div><h3>Verify</h3><p>It hunts again and reports what is actually left, then writes a receipt a human can read and act on.</p><div class="v"><b id="s-residual">0</b> live copies left</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYSTEMS ============ -->
+<section class="band" id="systems">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">02 · Where the data actually lives</div>
+    <h2>Four systems. Four schemas. One person.</h2>
+    <p class="lede">The hard part was never deleting a row. It is that one person is spread across four systems that each keep records for a different reason, and each of those reasons is a different law.</p>
+    <table class="sys">
+      <thead><tr><th>System</th><th>What it holds</th><th style="text-align:right">Destroyed</th><th style="text-align:right">Replaced</th><th style="text-align:right">Suppressed</th><th style="text-align:right">Kept</th></tr></thead>
+      <tbody>
+        <tr><td>CRM<span class="eng">SQLite · crm_prod</span></td><td>contacts, emails, phones, notes, consent, tickets</td><td class="n" id="sys-crm-d">11</td><td class="n" id="sys-crm-p">0</td><td class="n" id="sys-crm-s">0</td><td class="n" id="sys-crm-r">4</td></tr>
+        <tr><td>Warehouse<span class="eng">SQLite · arcadia_analytics</span></td><td>dim_customer, orders, events, support, segments</td><td class="n" id="sys-warehouse-d">5</td><td class="n" id="sys-warehouse-p">380</td><td class="n" id="sys-warehouse-s">0</td><td class="n" id="sys-warehouse-r">11</td></tr>
+        <tr><td>Log store<span class="eng">SQLite · elastic-compatible</span></td><td>payloads, actor references, request traces</td><td class="n" id="sys-logs-d">259</td><td class="n" id="sys-logs-p">0</td><td class="n" id="sys-logs-s">0</td><td class="n" id="sys-logs-r">1</td></tr>
+        <tr><td>Backups<span class="eng">sealed objects on disk</span></td><td>tape and snapshot bodies, suppression register</td><td class="n" id="sys-backups-d">1</td><td class="n" id="sys-backups-p">0</td><td class="n" id="sys-backups-s">3</td><td class="n" id="sys-backups-r">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ GATE ============ -->
+<section class="band" id="gate">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">03 · The gate</div>
+    <h2>Nothing moves until a named human signs.</h2>
+    <p class="lede">The agent can plan. It cannot authorise. The signing secret lives outside it, in the operator's own terminal, so an agent that goes wrong cannot mint its own permission.</p>
+    <div class="gate">
+      <div class="l">
+        <div class="eyebrow">What the gate refuses</div>
+        <ul class="refuse">
+          <li><b>NO TOKEN</b><span>Execution without an approval for exactly this plan hash.</span></li>
+          <li><b>REPLAY</b><span>The same approval used a second time. Approvals are single use and spent at the first mutation.</span></li>
+          <li><b>DRIFT</b><span>A row that moved, appeared or changed after the plan was built.</span></li>
+          <li><b>DEATH</b><span>A system that stops answering mid-run. The run aborts, records where it stopped, and leaves the request resumable rather than replayable.</span></li>
+        </ul>
+      </div>
+      <div class="r">
+        <div class="row"><span class="k">Operator</span><span>Swayams Mohanty</span></div>
+        <div class="row"><span class="k">Approval</span><span>single use · 10 min</span></div>
+        <div class="row"><span class="k">Request</span><span id="g-req">DSR-2026-C5C01F</span></div>
+        <div class="row"><span class="k">Ledger</span><span>append-only · chain valid</span></div>
+        <div style="margin-top:16px"><div class="eyebrow" style="opacity:.55">Plan hash</div><div class="hashed" id="g-hash">7ffda44eeff28965</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band" id="proof">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">04 · The proof</div>
+    <h2>A receipt a regulator can read.</h2>
+    <p class="lede">Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained, and database triggers refuse updates and deletes on it.</p>
+    <div class="proof">
+      <div><div class="big" id="p-destroyed">276</div><div class="lab">records destroyed</div></div>
+      <div><div class="big" id="p-replaced">380</div><div class="lab">identifiers replaced</div></div>
+      <div><div class="big" id="p-retained">16</div><div class="lab">kept, each with a rule</div></div>
+      <div><div class="big" id="p-residual">0</div><div class="lab">live copies left</div></div>
+    </div>
+    <div class="links">
+      <a href="v3/report.html">Read the finished run →</a>
+      <a href="v3/report-aborted.html">Read an aborted run →</a>
+      <a href="console.html">Open the full console →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HARNESS ============ -->
+<section class="band" id="harness">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="eyebrow">05 · The agent, not a diagram</div>
+    <h2>This ran in TrueForge, and here is the trace.</h2>
+    <p class="lede">The agent drives the engine over MCP. It delegates the hunt and the classification to sub-agents, and it stops at the gate until a human answers.</p>
+    <div class="harness">
+      <div class="hd"><span id="h-engine">TrueForge v0.189.0</span><span id="h-model">google-gemini/gemini-3-1-flash-lite</span></div>
+      <ol id="h-steps"></ol>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ERASURE · Code Relay 5.0 · OUTR Bhubaneswar · built on TrueForge · <a href="console.html">full console</a></div></footer>
+
+<script>
+const field=document.getElementById('top');
+for(let i=0;i<9;i++){const c=document.createElement('div');c.className='cross';
+  c.style.left=(8+Math.random()*84)+'%';c.style.top=(10+Math.random()*78)+'%';document.getElementById('crosses').appendChild(c);}
+const ticks=document.getElementById('ticks');for(let i=0;i<24;i++)ticks.append(document.createElement('i'));
+document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));
+const stage=document.getElementById('stage'),shards=document.getElementById('shards'),nEl=document.getElementById('n'),lab=document.getElementById('lab');
+const COLS=22,ROWS=26;let built=false,blocks=[];
+function build(){if(built)return;built=true;const W=stage.clientWidth,H=stage.clientHeight;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const b=document.createElement('div');b.className='shard';
+    const bw=W/COLS,bh=H/ROWS;b.style.width=bw+1+'px';b.style.height=bh+1+'px';
+    b.style.left=(c*bw)+'px';b.style.top=(r*bh)+'px';b.style.backgroundSize=W+'px '+H+'px';
+    b.style.backgroundPosition=(-c*bw)+'px '+(-r*bh)+'px';shards.appendChild(b);blocks.push({el:b,c,r});}}
+let busy=false, start=675;
+document.getElementById('run').onclick=async()=>{
+  if(busy)return;busy=true;build();
+  const img=stage.querySelector('img');
+  img.style.transition='opacity .25s';img.style.opacity='0';
+  blocks.forEach(b=>{b.el.style.transition='none';b.el.style.opacity='1';b.el.style.transform='translate(0,0)';});
+  await new Promise(r=>setTimeout(r,60));
+  const order=blocks.map(b=>({b,k:Math.random()})).sort((a,b)=>a.k-b.k);
+  order.forEach(({b},i)=>{const e=b.el;e.style.transition='transform 1.5s cubic-bezier(.2,.7,.2,1),opacity 1.5s ease';
+    const dx=(Math.random()-.5)*140,dy=-40-Math.random()*180;
+    setTimeout(()=>{e.style.transform=`translate(${dx}px,${dy}px) scale(.92)`;e.style.opacity='0';},i*4);});
+  const t0=performance.now();
+  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/1500);
+    nEl.textContent=Math.round(start*(1-p));
+    document.querySelectorAll('.ticks i').forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
+    if(p<1)requestAnimationFrame(tick);else{lab.textContent='0 live copies · residual 0';}};
+  requestAnimationFrame(tick);
+  setTimeout(()=>{blocks.forEach(b=>{b.el.style.transition='opacity .6s';b.el.style.opacity='0';b.el.style.transform='translate(0,0)';});img.style.opacity='1';},2400);
+  setTimeout(()=>{nEl.textContent=start;lab.textContent='live copies left';
+    document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));busy=false;},4200);
+};
+
+// every number on this page comes from a real engine run
+const fmt=n=>Number(n).toLocaleString('en-IN');
+fetch('run-facts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{
+  if(!f)return;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('f-records',fmt(f.records));set('f-scanned',fmt(f.scanned));set('f-refused',f.refused);
+  set('f-destroyed',fmt(f.destroyed));set('f-replaced',fmt(f.pseudonymized));set('f-retained',f.retained);set('f-residual',f.residual);
+  set('f-line',fmt(f.scanned)+' ROWS SCANNED');
+  set('s-scanned',fmt(f.scanned));set('s-records',fmt(f.records));set('s-destroyed',fmt(f.destroyed));set('s-residual',f.residual);
+  set('p-destroyed',fmt(f.destroyed));set('p-replaced',fmt(f.pseudonymized));set('p-retained',f.retained);set('p-residual',f.residual);
+  set('g-req',f.requestId);set('g-hash',String(f.planHash).slice(0,24)+'…');
+  for(const [sys,s] of Object.entries(f.systems||{})){
+    set('sys-'+sys+'-d',fmt(s.destroyed));set('sys-'+sys+'-p',fmt(s.pseudonymized));
+    set('sys-'+sys+'-s',fmt(s.suppressed));set('sys-'+sys+'-r',fmt(s.retained));
+  }
+  start=f.records||675; nEl.textContent=start;
+}).catch(()=>{});
+
+fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{
+  if(!h)return;
+  const e=document.getElementById('h-engine'),m=document.getElementById('h-model'),ol=document.getElementById('h-steps');
+  if(e&&h.engine)e.textContent=h.engine; if(m&&h.model)m.textContent=h.model;
+  if(ol&&h.steps)ol.innerHTML=h.steps.map(s=>`<li><span class="t">${s.label}</span><span>${s.detail}</span></li>`).join('');
+}).catch(()=>{});
+</script>
+</body></html>

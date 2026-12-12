@@ -1,0 +1,145 @@
+{
+ "requestId": "DSR-2026-DF8D7E",
+ "head": "281c9c7df3a00c26a165cde630861337009cd27d08f6cb613bebaa06a3123c47",
+ "entries": [
+  {
+   "seq": 1,
+   "ts": "2026-12-12T13:56:12.225Z",
+   "type": "request.opened",
+   "payload": {
+    "requestId": "DSR-2026-DF8D7E",
+    "subject": {
+     "name": "Anwesha Rath",
+     "emails": [
+      "anwesha.rath@gmail.com",
+      "a.rath@northstar.co.in"
+     ],
+     "phones": [
+      "9845021734",
+      "9008433120"
+     ]
+    },
+    "legalBasis": "DPDP Act 2023, s.12 (right to erasure)"
+   },
+   "prev": "GENESIS",
+   "hash": "94600c54eac75cdfceb0395f7584350430d3a0eccad6f0509e758f5b8377b857"
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-12T13:56:12.361Z",
+   "type": "hunt.completed",
+   "payload": {
+    "requestId": "DSR-2026-DF8D7E",
+    "subject": {
+     "name": "Anwesha Rath",
+     "emails": [
+      "anwesha.rath@gmail.com",
+      "a.rath@northstar.co.in"
+     ],
+     "phones": [
+      "9845021734",
+      "9008433120"
+     ]
+    },
+    "systems": [
+     {
+      "id": "crm",
+      "found": 32,
+      "rejected": 2
+     },
+     {
+      "id": "warehouse",
+      "found": 935,
+      "rejected": 2
+     },
+     {
+      "id": "logs",
+      "found": 620,
+      "rejected": 0
+     },
+     {
+      "id": "backups",
+      "found": 4,
+      "rejected": 0
+     }
+    ],
+    "total": 1591
+   },
+   "prev": "94600c54eac75cdfceb0395f7584350430d3a0eccad6f0509e758f5b8377b857",
+   "hash": "9c2fa0545326fe3cd4e760db4a219f5d6fea0b3901704c552a707946e5e555c4"
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-12T13:56:12.391Z",
+   "type": "approval.minted",
+   "payload": {
+    "requestId": "DSR-2026-DF8D7E",
+    "operator": "Swayams Mohanty",
+    "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
+    "nonce": "949e6b5c-7ff0-40f1-b33c-8801b6a0f1f3",
+    "exp": 1797084372390
+   },
+   "prev": "9c2fa0545326fe3cd4e760db4a219f5d6fea0b3901704c552a707946e5e555c4",
+   "hash": "28b5e89c51af742e61de9ff284747f23a81e2ade270f747a9ae2772668fb231d"
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-12T13:56:12.790Z",
+   "type": "erasure.executed",
+   "payload": {
+    "requestId": "DSR-2026-DF8D7E",
+    "operator": "Swayams Mohanty",
+    "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
+    "totals": {
+     "destroyed": 651,
+     "pseudonymized": 900,
+     "suppressed": 3,
+     "retained": 37
+    },
+    "systems": {
+     "crm": {
+      "destroyed": 23,
+      "pseudonymized": 0,
+      "suppressed": 0,
+      "retained": 9
+     },
+     "warehouse": {
+      "destroyed": 8,
+      "pseudonymized": 900,
+      "suppressed": 0,
+      "retained": 27
+     },
+     "logs": {
+      "destroyed": 619,
+      "pseudonymized": 0,
+      "suppressed": 0,
+      "retained": 1
+     },
+     "backups": {
+      "destroyed": 1,
+      "pseudonymized": 0,
+      "suppressed": 3,
+      "retained": 0
+     }
+    },
+    "errors": 0
+   },
+   "prev": "28b5e89c51af742e61de9ff284747f23a81e2ade270f747a9ae2772668fb231d",
+   "hash": "0817cab50fe29d2fbf0705402811e2fd63dc3a1f3f511680de56ff159682f037"
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-12T13:56:12.900Z",
+   "type": "erasure.verified",
+   "payload": {
+    "requestId": "DSR-2026-DF8D7E",
+    "residual": 0,
+    "retained": 37,
+    "suppressed": 3,
+    "clean": true
+   },
+   "prev": "0817cab50fe29d2fbf0705402811e2fd63dc3a1f3f511680de56ff159682f037",
+   "hash": "281c9c7df3a00c26a165cde630861337009cd27d08f6cb613bebaa06a3123c47"
+  }
+ ]
+}

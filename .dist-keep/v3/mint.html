@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERASURE — right to be forgotten, executed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#C6F3E1;--ink:#06110E;--line:rgba(6,17,14,.16);--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--mint);color:var(--ink);font-family:var(--mono);overflow:hidden}
+.field{position:fixed;inset:0;background:var(--mint);overflow:hidden}
+.grid{position:absolute;inset:-1px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.55}
+.cross{position:absolute;width:13px;height:13px;opacity:.55}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}
+.cross:before{left:6px;top:0;width:1px;height:13px}
+.cross:after{top:6px;left:0;height:1px;width:13px}
+.word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:'Silkscreen',monospace;font-weight:700;
+  font-size:clamp(78px,12.4vw,196px);letter-spacing:.03em;line-height:.86;color:#0c1e19;opacity:1;white-space:nowrap;z-index:1;
+  animation:drift 18s ease-in-out infinite}
+
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50.5%,-51.4%)}}
+.stage{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);height:min(88vh,940px);aspect-ratio:960/812;z-index:2}
+.stage img{width:100%;height:100%;display:block;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.006)}}
+.shards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.shard{position:absolute;background-image:url(img/figure.png);background-repeat:no-repeat;opacity:0}
+.chrome{position:absolute;inset:0;z-index:4;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.blk{position:absolute;left:0;top:0;width:176px;height:96px;background:var(--mint);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.blk b{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:.06em}
+.blk span{opacity:.6;font-size:9.5px;line-height:1.5}
+.tr{position:absolute;right:22px;top:22px;text-align:right;line-height:1.7;opacity:.72}
+.tl2{position:absolute;left:198px;top:24px;line-height:1.7;opacity:.62}
+.side{position:absolute;right:0;top:50%;transform:translateY(-50%);width:250px;text-align:right;line-height:1.75;font-size:11px;background:var(--mint);padding:18px 22px 18px 26px;border-left:1px solid var(--ink)}
+.side p{margin-bottom:14px;opacity:.8}
+.side p:first-child{opacity:1}
+.bot{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--mint)}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-family:'Silkscreen',monospace;font-size:30px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.count span{font-size:10px;letter-spacing:.14em;opacity:.6}
+.run{pointer-events:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--mint);border:0;padding:15px 26px;cursor:pointer}
+.run:hover{background:#0d221c}
+.ticks{display:flex;gap:3px;align-items:center}
+.ticks i{width:3px;height:14px;background:var(--ink);opacity:.18}
+.ticks i.on{opacity:1}
+@media(max-width:900px){.side{display:none}.blk{width:140px;height:80px}}
+
+.word{color:#081713 !important;opacity:1 !important}
+
+.side{background:var(--mint) !important;right:0 !important;padding:18px 24px 18px 30px !important;border-left:1px solid var(--ink) !important;width:252px !important;z-index:5 !important}
+.word{font-size:clamp(64px,9.8vw,152px) !important;left:41% !important;color:#07130f !important;opacity:1 !important}
+.side p{margin:0 0 13px !important}
+
+.stage{left:auto !important;right:16.5% !important;transform:none !important;height:min(64vh,660px) !important;aspect-ratio:960/812 !important}
+.word{left:41% !important;font-size:clamp(58px,9.2vw,140px) !important;top:44% !important;color:#07130f !important}
+
+.stage{left:auto !important;right:16.5% !important;transform:none !important;height:min(64vh,660px) !important;aspect-ratio:960/812 !important}
+.word{left:41% !important;font-size:clamp(58px,9.2vw,140px) !important;top:44% !important;color:#07130f !important}
+.side{position:absolute !important;top:0 !important;right:0 !important;bottom:74px !important;left:auto !important;width:252px !important;
+  transform:none !important;background:var(--mint) !important;border-left:1px solid var(--ink) !important;padding:26px 24px !important;
+  display:flex !important;flex-direction:column !important;justify-content:center !important;text-align:right !important;z-index:5 !important}
+.side .meta{position:absolute;top:22px;right:24px;left:24px;opacity:.72;line-height:1.7}
+.side p{opacity:.82 !important}
+@media(max-width:1100px){
+  .stage{height:min(56vh,560px) !important;right:0 !important}
+  .word{left:26% !important;font-size:clamp(42px,8.4vw,104px) !important}
+  .side{display:none !important}
+  .tl2{left:170px !important}
+}
+</style></head><body>
+<div class="field">
+  <div class="grid"></div>
+  <div id="crosses"></div>
+  <div class="word">ERASURE</div>
+  <div class="stage" id="stage"><img src="img/figure.png" alt=""><div class="shards" id="shards"></div></div>
+  <div class="chrome">
+    <div class="blk"><b>ERASURE</b><span>RIGHT TO BE<br>FORGOTTEN · DPDP §12</span></div>
+    <div class="tl2">DSR ENGINE<br>OPERATOR-GATED</div>
+    <div class="side">
+      <div class="meta">CODE RELAY 5.0<br>OUTR · BHUBANESWAR<br>TRACK · AGENTIC AI</div>
+      <p>Every copy of a person, found across every system.</p>
+      <p>Nothing destroyed until a human signs.</p>
+      <p>Proof you can hand to a regulator.</p>
+    </div>
+    <div class="bot">
+      <div class="count"><b id="n">675</b><span id="lab">live copies left</span></div>
+      <div class="ticks" id="ticks"></div>
+      <button class="run" id="run">Run the erase</button>
+    </div>
+  </div>
+</div>
+<script>
+const field=document.querySelector('.field');
+for(let i=0;i<9;i++){const c=document.createElement('div');c.className='cross';
+  c.style.left=(8+Math.random()*84)+'%';c.style.top=(10+Math.random()*78)+'%';document.getElementById('crosses').appendChild(c);}
+const ticks=document.getElementById('ticks');for(let i=0;i<24;i++)ticks.append(document.createElement('i'));
+const stage=document.getElementById('stage'),shards=document.getElementById('shards'),nEl=document.getElementById('n'),lab=document.getElementById('lab');
+const COLS=22,ROWS=26;let built=false,blocks=[];
+function build(){
+  if(built)return;built=true;
+  const W=stage.clientWidth,H=stage.clientHeight;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const b=document.createElement('div');b.className='shard';
+    const bw=W/COLS,bh=H/ROWS;
+    b.style.width=bw+1+'px';b.style.height=bh+1+'px';
+    b.style.left=(c*bw)+'px';b.style.top=(r*bh)+'px';
+    b.style.backgroundSize=W+'px '+H+'px';
+    b.style.backgroundPosition=(-c*bw)+'px '+(-r*bh)+'px';
+    shards.appendChild(b);blocks.push({el:b,c,r});
+  }
+}
+let busy=false;
+document.getElementById('run').onclick=async()=>{
+  if(busy)return;busy=true;build();
+  const img=stage.querySelector('img');
+  img.style.transition='opacity .25s';img.style.opacity='0';
+  blocks.forEach(b=>{b.el.style.transition='none';b.el.style.opacity='1';
+    b.el.style.transform='translate(0,0)';});
+  await new Promise(r=>setTimeout(r,60));
+  const order=blocks.map(b=>({b,k:Math.random()})).sort((a,b)=>a.k-b.k);
+  let shown=675;
+  order.forEach(({b},i)=>{
+    const e=b.el;e.style.transition='transform 1.5s cubic-bezier(.2,.7,.2,1),opacity 1.5s ease';
+    const dx=(Math.random()-.5)*140,dy=-40-Math.random()*180;
+    setTimeout(()=>{e.style.transform=`translate(${dx}px,${dy}px) scale(.92)`;e.style.opacity='0';},i*4);
+  });
+  const t0=performance.now();
+  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/1500);
+    nEl.textContent=Math.round(675*(1-p));
+    document.querySelectorAll('.ticks i').forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
+    if(p<1)requestAnimationFrame(tick);else{lab.textContent='0 live copies · residual 0';}
+  };requestAnimationFrame(tick);
+  setTimeout(()=>{blocks.forEach(b=>{b.el.style.transition='opacity .6s';b.el.style.opacity='0';b.el.style.transform='translate(0,0)';
+    });img.style.opacity='1';},2400);
+  setTimeout(()=>{nEl.textContent='675';lab.textContent='live copies left';
+    document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));busy=false;},4200);
+};
+document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));
+</script></body></html>
