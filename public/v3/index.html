@@ -265,6 +265,29 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 @media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.lrow2{grid-template-columns:30px 1fr}}
 @media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
 @media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
+/* ---- hero: material slab, etched records, amber seam ---- */
+.hero{background:#05040a}
+.hero .slab{position:absolute;inset:0;z-index:0;background:url(/v3/img/material.jpg) center 46%/cover no-repeat;filter:grayscale(1) contrast(1.28) brightness(.62)}
+.hero .slab::after{content:'';position:absolute;inset:0;background:radial-gradient(58% 70% at 72% 34%,rgba(var(--accent-rgb),.30),transparent 60%),radial-gradient(40% 50% at 20% 82%,rgba(255,165,60,.14),transparent 65%),linear-gradient(100deg,rgba(5,4,10,.99) 0%,rgba(5,4,10,.94) 34%,rgba(5,4,10,.42) 60%,rgba(5,4,10,.12) 100%)}
+.hero .panel{position:absolute;top:9%;bottom:9%;left:42%;right:3%;z-index:1;border:1px solid rgba(226,214,255,.13);border-radius:4px;pointer-events:none;box-shadow:inset 0 0 150px 20px rgba(4,3,10,.85),0 40px 110px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,0) 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.hero .panel::after{content:'';position:absolute;left:6%;right:6%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.hero .etch{position:absolute;top:9%;bottom:9%;left:42%;right:3%;z-index:2;overflow:hidden;font-family:var(--mono);font-size:10px;line-height:1.85;letter-spacing:.05em;white-space:pre;color:rgba(216,190,255,.62);text-shadow:0 1px 0 rgba(255,255,255,.10),0 -1px 0 rgba(0,0,0,.85),0 0 14px rgba(var(--accent-rgb),.55);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 92%,transparent 100%)}
+.hero .etch div{padding-left:26px}
+.hero .etch b{color:rgba(255,165,60,.6);font-weight:400}
+.hero .seam{position:absolute;top:0;bottom:0;width:2px;left:-4%;z-index:3;background:linear-gradient(180deg,transparent,rgba(255,190,110,.95) 18%,#fff 50%,rgba(255,190,110,.95) 82%,transparent);box-shadow:0 0 22px 6px rgba(255,165,60,.55),0 0 90px 24px rgba(var(--accent-rgb),.45);opacity:0;transition:opacity .3s}
+.hero .seam.on{opacity:1}
+.hero .cut{position:absolute;top:0;bottom:0;left:0;width:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 40%);pointer-events:none}
+.hero .grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='.5'/></svg>")}
+.hero .vig{position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 240px 70px rgba(3,2,7,.95)}
+.hero .wrap{z-index:5;max-width:640px;margin:0;padding-left:40px}
+.hero h1{font-size:clamp(28px,3.6vw,54px);line-height:1.04}
+.hero .heroP{margin-top:20px;max-width:430px;font-family:var(--mono);font-size:10.5px;line-height:2;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,241,255,.5)}
+.hero .heroMeta{z-index:5}
+.heroStage{position:absolute;right:40px;bottom:96px;z-index:6;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,241,255,.45)}
+.heroStage b{display:block;font-size:26px;letter-spacing:-.02em;color:rgb(var(--accent-rgb));font-family:var(--sans);margin-top:6px}
+.heroStage .run{margin-top:16px;background:transparent;border:1px solid rgba(var(--accent-rgb),.55);color:rgb(var(--accent-rgb));padding:11px 18px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.heroStage .run:hover{background:rgba(var(--accent-rgb),.12)}
+@media (max-width:1000px){.hero .panel,.hero .etch{left:34%;right:3%;font-size:8px}.heroStage{right:24px;bottom:18px}.heroStage b{font-size:20px}.hero .heroP{display:none}}
 </style>
 <script>
 (function(){
@@ -281,7 +304,6 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 </head>
 <body>
 <canvas id="field"></canvas>
-<canvas id="hero3d"></canvas>
 <div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
 
 <header>
@@ -293,16 +315,27 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 </header>
 
 <section class="hero">
-  <div class="heroArt"></div>
+  <div class="slab"></div>
+  <div class="panel"></div>
+  <div class="etch" id="etch"></div>
+  <div class="cut" id="cut"></div>
+  <div class="seam" id="seam"></div>
+  <div class="grain"></div>
+  <div class="vig"></div>
   <div class="heroMeta">
     <span>INDIA'S DATA LAW <b>§12</b></span>
     <span>THE RIGHT TO BE FORGOTTEN</span>
     <span>4 DATABASES <b>LIVE</b></span>
     <span>13 RULES <b>APPLIED</b></span>
   </div>
-  <div class="heroRight">A person asks a company to delete their data. Erasure finds every copy of them across four separate databases, checks each record against India's retention rules, and refuses to delete anything until a named employee signs off. Then it proves the data is gone.</div>
   <div class="wrap">
     <h1><span class="l1">Delete a person's data.</span><br/><b>Prove it is gone.</b></h1>
+    <p class="heroP">One person's records, cut out of four databases and checked against India's retention rules, until nothing of them is left to find.</p>
+  </div>
+  <div class="heroStage">
+    <span id="statelabel">records etched</span>
+    <b id="count">675</b>
+    <button class="run" id="runErase">Run the erase</button>
   </div>
 </section>
 
@@ -546,155 +579,6 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 })();
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function hero3d(){
-  const cv=document.getElementById('hero3d');
-  if(!window.THREE||!cv) return;
-  let renderer,scene,camera,clock,body,floor,orbit=[],parts=[],mouse={x:0,y:0},scanRing;
-  const AMBER=0xf58220, AMBER_L=0xffa53c, VIO=0x5b21b6, VIO_D=0x380d76, EDGE=0xffa53c;
-  const smat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,metalness:0.18,roughness:0.52},o||{}));
-  function addPart(geo,color,pos,rot,kind,opts){
-    opts=opts||{};
-    const m=new THREE.Mesh(geo,smat(color,opts.mat));
-    m.position.set(pos[0],pos[1],pos[2]);
-    if(rot) m.rotation.set(rot[0],rot[1],rot[2]);
-    m.castShadow=true;m.receiveShadow=true;
-    body.add(m);
-    const eg=new THREE.LineSegments(new THREE.EdgesGeometry(geo,18),new THREE.LineBasicMaterial({color:EDGE,transparent:true,opacity:0.5}));
-    m.add(eg);
-    const p={m:m,edge:eg,kind:kind,home:m.position.clone(),rot0:m.rotation.clone(),vy:0,vx:0,vz:0,spin:0,alive:true,grow:1,seed:Math.random()*9};
-    parts.push(p);return p;
-  }
-  function init(){
-    renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));
-    renderer.outputEncoding=THREE.sRGBEncoding;
-    renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    scene=new THREE.Scene();
-    camera=new THREE.PerspectiveCamera(38,1,0.1,80);
-    camera.position.set(0.72,3.32,7.3);
-    camera.lookAt(0.72,3.20,0);
-    scene.add(new THREE.AmbientLight(0x2a1a4a,0.45));
-    const key=new THREE.DirectionalLight(0xffa53c,1.45);
-    key.position.set(-4.5,7,6); key.castShadow=true;
-    key.shadow.mapSize.set(1024,1024);
-    key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=6;key.shadow.camera.bottom=-1;
-    key.shadow.camera.near=0.5;key.shadow.camera.far=24;key.shadow.bias=-0.0012;
-    scene.add(key);
-    const rim=new THREE.DirectionalLight(0x7c3aed,1.9); rim.position.set(5,4,-4.5); scene.add(rim);
-    const fill=new THREE.PointLight(0x5b21b6,0.85,16); fill.position.set(-0.4,2.4,3.2); scene.add(fill);
-    const foot=new THREE.PointLight(0xff8c1a,0.55,9); foot.position.set(0.7,0.25,1.6); scene.add(foot);
-
-    body=new THREE.Group(); body.position.x=0.72; scene.add(body);
-
-    const CYL=(rt,rb,h,seg)=>new THREE.CylinderGeometry(rt,rb,h,seg||8,1);
-    const BOX=(w,h,d)=>new THREE.BoxGeometry(w,h,d,1,1,1);
-    const ico=new THREE.IcosahedronGeometry(0.30,1);
-
-    addPart(BOX(0.58,0.34,0.34),VIO,[0,1.94,0],null,'d');                                     // pelvis
-    addPart(CYL(0.26,0.28,0.34,8),AMBER,[0,2.22,0],null,'d');                                 // waist
-    addPart(CYL(0.35,0.27,0.62,8),AMBER,[0,2.62,0],null,'d',{mat:{color:AMBER}});             // ribcage
-    addPart(ico,AMBER,[0,3.20,0],[0,0,0],'k',{mat:{color:AMBER}});           // head
-    const hd=parts[parts.length-1].m; hd.scale.set(1,1.16,0.98);
-    addPart(CYL(0.10,0.13,0.20,8),AMBER,[0,2.92,0],null,'k');                // neck
-    addPart(new THREE.SphereGeometry(0.215,12,10),VIO,[-0.375,2.72,0],null,'d');// shoulder L
-    addPart(new THREE.SphereGeometry(0.215,12,10),VIO,[0.375,2.72,0],null,'d'); // shoulder R
-    addPart(CYL(0.128,0.100,0.66,8),VIO,[-0.395,2.40,0],[0,0,0.055],'d');     // arm L
-    addPart(CYL(0.100,0.084,0.60,8),VIO,[-0.44,1.78,0],[0,0,0.05],'d');      // forearm L
-    addPart(BOX(0.13,0.21,0.10),VIO_D,[-0.46,1.44,0],null,'d');              // hand L
-    addPart(CYL(0.128,0.100,0.66,8),VIO,[0.395,2.40,0],[0,0,-0.055],'d');     // arm R
-    addPart(CYL(0.100,0.084,0.60,8),VIO,[0.44,1.78,0],[0,0,-0.05],'d');      // forearm R
-    addPart(BOX(0.13,0.21,0.10),VIO_D,[0.46,1.44,0],null,'d');               // hand R
-    addPart(CYL(0.165,0.135,0.84,8),VIO,[-0.18,1.40,0],null,'d');            // thigh L
-    addPart(CYL(0.125,0.095,0.82,8),VIO,[-0.19,0.58,0],null,'d');            // shin L
-    addPart(BOX(0.21,0.13,0.40),VIO_D,[-0.19,0.07,0.07],null,'d');           // foot L
-    addPart(CYL(0.165,0.135,0.84,8),VIO,[0.18,1.40,0],null,'d');             // thigh R
-    addPart(CYL(0.125,0.095,0.82,8),VIO,[0.19,0.58,0],null,'d');             // shin R
-    addPart(BOX(0.21,0.13,0.40),VIO_D,[0.19,0.07,0.07],null,'d');            // foot R
-
-    addPart(BOX(0.17,0.17,0.17),AMBER,[0,2.60,0.02],null,'k',{mat:{color:AMBER,emissive:0x7a3a00,emissiveIntensity:1.1}}); // retained core
-
-    // the records the persona is built from: small blocks orbiting the body
-    const orbGeo=new THREE.BoxGeometry(0.075,0.075,0.075);
-    for(let i=0;i<110;i++){
-      const k=i%3===0;
-      const m=new THREE.Mesh(orbGeo,new THREE.MeshStandardMaterial({color:k?AMBER_L:VIO,emissive:k?0x5c2a00:0x22084f,emissiveIntensity:0.55,flatShading:true,metalness:0.5,roughness:0.4}));
-      const a=Math.random()*Math.PI*2, r=0.95+Math.random()*1.05, y=0.25+Math.random()*3.2;
-      m.position.set(Math.cos(a)*r,y,Math.sin(a)*r*0.7);
-      m.userData={a:a,r:r,y:y,sp:0.12+Math.random()*0.35,kind:k?'d':'k',alive:true,vy:0};
-      m.castShadow=true;
-      body.add(m); orbit.push(m);
-    }
-
-    // floor + soft pool
-    const fmat=new THREE.MeshStandardMaterial({color:0x08060f,roughness:0.98,metalness:0.0,transparent:true,opacity:1});
-    floor=new THREE.Mesh(new THREE.CircleGeometry(9,48),fmat);
-    floor.rotation.x=-Math.PI/2; floor.position.y=-0.02; floor.receiveShadow=true; scene.add(floor);
-    const c=document.createElement('canvas'); c.width=c.height=256;
-    const g=c.getContext('2d').createRadialGradient(128,128,4,128,128,124);
-    g.addColorStop(0,'rgba(140,80,255,0.30)'); g.addColorStop(0.42,'rgba(90,40,180,0.08)'); g.addColorStop(1,'rgba(0,0,0,0)');
-    const cx=c.getContext('2d'); cx.fillStyle=g; cx.fillRect(0,0,256,256);
-    const pool=new THREE.Mesh(new THREE.PlaneGeometry(7.5,7.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0.85}));
-    pool.rotation.x=-Math.PI/2; pool.position.set(0.72,0.005,0); scene.add(pool);
-
-    scanRing=new THREE.Mesh(new THREE.RingGeometry(0.55,0.60,64),new THREE.MeshBasicMaterial({color:AMBER,transparent:true,opacity:0.18,side:THREE.DoubleSide}));
-    scanRing.rotation.x=-Math.PI/2; scene.add(scanRing);
-
-    clock=new THREE.Clock(); resize(); animate();
-    cv.classList.add('on');
-    const fade=()=>{const y=window.scrollY||0; cv.style.opacity=Math.max(0,0.96*(1-y/(window.innerHeight*0.85))).toFixed(3);};
-    addEventListener('scroll',fade,{passive:true}); fade();
-    addEventListener('mousemove',e=>{mouse.x=e.clientX/window.innerWidth-0.5; mouse.y=e.clientY/window.innerHeight-0.5;});
-  }
-  function resize(){
-    const w=cv.clientWidth||window.innerWidth*0.56, h=cv.clientHeight||window.innerHeight;
-    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
-  }
-  addEventListener('resize',resize);
-  function animate(){
-    requestAnimationFrame(animate);
-    const dt=Math.min(0.05,clock.getDelta()); const t=clock.elapsedTime;
-    camera.position.x += (0.72 + mouse.x*0.55 - camera.position.x)*0.03;
-    camera.position.y += (3.32 - mouse.y*0.22 - camera.position.y)*0.03;
-    camera.lookAt(0.72,3.20,0);
-    body.rotation.y = Math.sin(t*0.22)*0.20 + mouse.x*0.12;
-    body.position.y = Math.sin(t*0.9)*0.012;
-    for(const p of parts){
-      if(!p.alive) continue;
-      if(p.grow<1){ p.grow=Math.min(1,p.grow+dt*2.2); const e=1-Math.pow(1-p.grow,3); p.m.scale.setScalar(0.25+0.75*e); p.m.position.copy(p.home).multiplyScalar(0.55+0.45*e); }
-      if(p.fall){
-        p.vy-=0.028; p.m.position.y+=p.vy; p.m.position.x+=p.vx; p.m.position.z+=p.vz;
-        p.m.rotation.x+=p.spin; p.m.rotation.z+=p.spin*0.7;
-        p.m.material.opacity=Math.max(0,1-p.fallT); p.m.material.transparent=true;
-        p.edge.material.opacity=Math.max(0,0.5*(1-p.fallT));
-        p.fallT+=dt*0.55; if(p.fallT>=1){p.alive=false;p.m.visible=false;}
-      }
-    }
-    for(const m of orbit){
-      if(!m.userData.alive) continue;
-      const u=m.userData;
-      if(u.fall){ m.position.y+=u.vy; u.vy-=0.02; m.position.x+=u.vx||0; m.position.z+=u.vz||0; m.material.opacity=Math.max(0,m.material.opacity-0.02); m.material.transparent=true; if(m.material.opacity<=0)u.alive=false; continue; }
-      u.a+=dt*u.sp*0.5; m.position.x=Math.cos(u.a)*u.r; m.position.z=Math.sin(u.a)*u.r*0.7; m.position.y=u.y+Math.sin(t*0.8+u.a)*0.05;
-      m.rotation.y+=dt*0.6; m.rotation.x+=dt*0.3;
-    }
-    scanRing.position.y=0.02+((t*0.55)%3.4);
-    scanRing.material.opacity=0.10+0.10*Math.sin(t*2.2);
-    renderer.render(scene,camera);
-  }
-  window.__hero3d={
-    ignite(){ parts.forEach(p=>{p.grow=0;}); },
-    pulse(){ parts.forEach(p=>{p.m.material.emissive.setHex(0x3a1a00); p.m.material.emissiveIntensity=1.4; setTimeout(()=>{p.m.material.emissiveIntensity=0;},900);}); },
-    reset(){ parts.forEach(p=>{p.alive=true;p.m.visible=true;p.m.material.opacity=1;p.m.material.transparent=false;p.fall=false;p.fallT=0;p.vy=0;p.m.position.copy(p.home);p.m.rotation.copy(p.rot0);p.m.scale.setScalar(1);p.grow=1;});
-      orbit.forEach(m=>{m.userData.alive=true;m.material.opacity=1;m.userData.fall=false;m.material.transparent=false;}); },
-    erase(){ parts.forEach(p=>{ if(p.kind==='k'&&p.m.material){ p.m.material.emissive=new THREE.Color(0xffa53c); p.m.material.emissiveIntensity=1.5; } });
-      parts.forEach((p,i)=>{ if(p.kind==='d') setTimeout(()=>{ p.fall=true; p.fallT=0; p.vy=0.012; p.vx=(Math.random()-0.5)*0.01; p.vz=(Math.random()-0.5)*0.01; p.spin=(Math.random()-0.5)*0.05; }, i*90); });
-      orbit.forEach((m,i)=>{ if(m.userData.kind==='d') setTimeout(()=>{ m.userData.fall=true; m.userData.vy=0.01; m.userData.vx=(Math.random()-0.5)*0.02; m.userData.vz=(Math.random()-0.5)*0.02; }, i*20); }); }
-  };
-  try{ init(); }catch(e){ window.__heroErr=e.message+' @ '+(e.stack||'').split('\n')[1]; cv.style.display='none'; }
-})();
-</script>
 
 <script src="/core.js"></script>
 <script>
@@ -729,7 +613,7 @@ async function runHunt(){
     renderRows();
     if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
     $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
-    if(window.__hero3d){ if(!window.__heroBuilt){ window.__heroBuilt=true; window.__hero3d.pulse(); } else { window.__hero3d.reset(); window.__hero3d.ignite(1); } }
+    if(window.__hero&&window.__hero.renderFrom){ window.__hero.reset(); window.__hero.renderFrom(); }
     await buildPlan();
   }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
 }
@@ -809,7 +693,7 @@ async function executePlan(){
     $('btnReceipt').disabled=false;
     $('p5checks').closest('.panel').setAttribute('data-accent','r5');
     status(`done · ${r.totals.destroyed} records deleted · ${r.totals.pseudonymized} identifiers replaced · 0 copies left`);
-    if(window.__hero3d) window.__hero3d.erase();
+    if(window.__hero) window.__hero.erase();
     toolOut(`executed · ledger entry ${r.ledger.seq} · ${r.ledger.hash.slice(0,24)}…`);
     document.querySelectorAll('.r').forEach((n,i)=>{ if(n.querySelector('.v')&&n.querySelector('.v').textContent.trim()==='destroy') setTimeout(()=>n.style.opacity=.25,i*8); });
     refreshGate();
@@ -898,6 +782,55 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2000);
   window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
 })();}
+</script>
+<script>
+(function heroB(){
+  const $i=(id)=>document.getElementById(id);
+  const etch=$i('etch'), seam=$i('seam'), cut=$i('cut'), countEl=$i('count'), labelEl=$i('statelabel'), runBtn=$i('runErase');
+  let state='idle', total=0, ready=false;
+  const PAD=(s,n)=>{s=String(s==null?'':s); return (s.length>n?s.slice(0,n):s+' '.repeat(n-s.length));};
+  function render(recs){
+    total=recs.length;
+    etch.innerHTML=recs.slice(0,64).map(r=>{
+      const sys=((r.system||'')+'.'+(r.table||'')).replace(/^\./,'');
+      return '<div>'+PAD(r.ref||r.pk,13)+PAD(sys,26)+'<b>'+PAD(r.verdict,14)+'</b>'+PAD(r.ruleId||'',9)+'</div>';
+    }).join('');
+    countEl.textContent=total;
+  }
+  function erase(){
+    if(state==='cut'||!ready) return; state='cut';
+    labelEl.textContent='live copies left';
+    seam.classList.add('on');
+    const t0=performance.now(), dur=2600;
+    (function step(){
+      const e=Math.min(1,(performance.now()-t0)/dur), x=(e*112)-6;
+      seam.style.left=x+'%';
+      cut.style.width=Math.max(0,x)+'%';
+      const m='linear-gradient(90deg,transparent 0%,transparent '+Math.max(0,x-1)+'%,#000 '+Math.min(100,x+4)+'%,#000 100%)';
+      etch.style.maskImage=m; etch.style.webkitMaskImage=m;
+      countEl.textContent=Math.max(0,Math.round(total*(1-e)));
+      if(e<1) requestAnimationFrame(step); else seam.classList.remove('on');
+    })();
+  }
+  function reset(){
+    state='idle'; countEl.textContent=total||675; labelEl.textContent='records etched';
+    seam.classList.remove('on'); seam.style.left='-4%'; cut.style.width='0';
+    etch.style.maskImage=''; etch.style.webkitMaskImage='';
+  }
+  function renderFrom(){ try{ if(S&&S.records&&S.records.length){ render(S.records); ready=true; window.__heroEraseReady=true; } }catch(_){} }
+  window.__hero={erase:erase,reset:reset,renderFrom:renderFrom};
+  runBtn.addEventListener('click',()=>{ if(state==='cut'){ reset(); setTimeout(erase,260); } else erase(); });
+  (async function(){
+    try{
+      const h=await Core.hunt(Core.DEFAULT_SUBJECT);
+      render(h.records||[]); ready=true; window.__heroEraseReady=true;
+      try{ S.hunt=h; S.records=h.records||[]; }catch(_){}
+      setTimeout(erase,9000);
+    }catch(e){
+      etch.innerHTML='<div>hunt unavailable: '+(e&&e.message||e)+'</div>';
+    }
+  })();
+})();
 </script>
 </body>
 </html>
