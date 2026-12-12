@@ -479,11 +479,11 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   .tlog{max-height:150px;font-size:9.5px}
   .tlog .tl:nth-child(-n+4){display:none}
   .tl.st{font-size:10.5px}
-  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important;
+  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important;z-index:7!important;
         text-shadow:0 0 14px #05060A,0 0 26px #05060A,0 0 46px #05060A,0 0 70px rgba(5,6,10,.95)!important}
   .word:before{content:"";position:absolute;left:-18px;top:-14px;right:-40px;bottom:-14px;z-index:-1;
         background:radial-gradient(120% 140% at 20% 50%,rgba(5,6,10,.92),rgba(5,6,10,.55) 55%,rgba(5,6,10,0) 78%)}
-  .stage{opacity:.42!important}
+  .stage{opacity:.55!important}
   /* the receipt table is part of the page, so it stays on a phone: same table,
      moved into the empty space under the wordmark and set smaller */
   .facts{display:block!important;left:16px!important;top:132px!important;bottom:auto!important;width:206px!important}
@@ -820,7 +820,13 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
       return;
     }
     const ir=img.naturalWidth/img.naturalHeight;
-    dh=H; dw=Math.round(H*ir); const rail=W>820?Math.round(268+26):14; ox=Math.round(Math.max(0,W-dw-rail)); oy=0;
+    if(W<620){
+      // a phone is narrower than the art is wide, so fitting by height would crop the
+      // figure to a strip. Fit by width instead and stand the whole figure at the back.
+      dw=Math.round(W*0.98); dh=Math.round(dw/ir); ox=Math.round((W-dw)/2); oy=Math.round((H-dh)*0.66);
+    } else {
+      dh=H; dw=Math.round(H*ir); const rail=W>820?Math.round(268+26):14; ox=Math.round(Math.max(0,W-dw-rail)); oy=0;
+    }
     const s=document.createElement('canvas'); s.width=Math.round(dw); s.height=Math.round(dh);
     const sc=s.getContext('2d'); sc.drawImage(img,0,0,s.width,s.height);
     // key the near-black ground out so the art sits on true black, not a grey panel
