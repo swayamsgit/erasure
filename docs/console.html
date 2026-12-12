@@ -1145,7 +1145,7 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
 (function heroB(){
   const $i=(id)=>document.getElementById(id);
   const etch=$i('etch'), seam=$i('seam'), cut=$i('cut'), countEl=$i('count'), labelEl=$i('statelabel'), runBtn=$i('runErase');
-  let state='idle', total=0, ready=false;
+  let state='idle', total=0, ready=false, runId=0;
   const PAD=(s,n)=>{s=String(s==null?'':s); return (s.length>n?s.slice(0,n):s+' '.repeat(n-s.length));};
   const h32=(s)=>{let x=2166136261; for(let i=0;i<s.length;i++){x^=s.charCodeAt(i); x=Math.imul(x,16777619);} return (x>>>0).toString(16).padStart(8,'0');};
   function render(recs){
@@ -1164,21 +1164,27 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   }
   function erase(){
     if(state==='cut'||!ready) return; state='cut';
+    const my=++runId;
     labelEl.textContent='live copies left';
     seam.classList.add('on');
     const t0=performance.now(), dur=2600;
+    // the run ends on zero and stays there: a background tab throttles frames, so the
+    // end state is set by a timer as well as by the last frame
+    const finish=()=>{ if(my!==runId) return; countEl.textContent='0'; seam.style.left='100%'; cut.style.width='100%'; seam.classList.remove('on'); };
     (function step(){
+      if(my!==runId) return;
       const e=Math.min(1,(performance.now()-t0)/dur), x=(e*112)-6;
       seam.style.left=x+'%';
       cut.style.width=Math.max(0,x)+'%';
       const m='linear-gradient(90deg,transparent 0%,transparent '+Math.max(0,x-1)+'%,#000 '+Math.min(100,x+4)+'%,#000 100%)';
       etch.style.maskImage=m; etch.style.webkitMaskImage=m;
       countEl.textContent=Math.max(0,Math.round(total*(1-e)));
-      if(e<1) requestAnimationFrame(step); else seam.classList.remove('on');
+      if(e<1) requestAnimationFrame(step); else finish();
     })();
+    setTimeout(finish,dur+140);
   }
   function reset(){
-    state='idle'; countEl.textContent=total||1591; labelEl.textContent='records etched';
+    runId++; state='idle'; countEl.textContent=total||1591; labelEl.textContent='records etched';
     seam.classList.remove('on'); seam.style.left='-4%'; cut.style.width='0';
     etch.style.maskImage=''; etch.style.webkitMaskImage='';
   }
@@ -1889,14 +1895,22 @@ h1,h2,h3,h4,.giant h2,.giant .w,.final h2,.final h2 b,.ih,.panel h4,.statement .
 // the engine keeps the real lookup key; the page never prints it
 (function(){
   const maskOf=e=>{const a=String(e||'').split('@');if(a.length!==2||!a[0]||!a[1])return String(e||'');const d=a[1].split('.');return a[0][0]+'•••@'+(d[0]||'')[0]+'•••.'+(d[d.length-1]||'')};
+  // a phone is redacted the same way an email is: the country code and the last two
+  // digits stay, so a reader can see it is a number without being able to dial it
+  const maskPhone=p=>{const d=String(p||'').replace(/\D/g,'');if(d.length<6)return String(p||'');
+    return '••••••••'+d.slice(-2);};
   const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   let re=null,map=null;
   function build(){
     let S=null;try{S=(typeof Core!=='undefined'&&Core&&Core.DEFAULT_SUBJECT)||null}catch(e){} if(!S&&window.__STATIC&&window.__STATIC.subject)S=window.__STATIC.subject;
-    const list=(S&&S.emails)||[];
-    if(!list.length) return false;
-    map=new Map(list.map(e=>[e.toLowerCase(),maskOf(e)]));
-    re=new RegExp(list.map(esc).join('|'),'gi');
+    const emails=(S&&S.emails)||[], phones=(S&&S.phones)||[];
+    const pairs=[];
+    emails.forEach(e=>pairs.push([e,maskOf(e)]));
+    phones.forEach(p=>{const d=String(p).replace(/\D/g,'');if(d.length<6)return;const m=maskPhone(p);pairs.push([d,m]);pairs.push(['+91'+d,m]);pairs.push(['+91 '+d,m]);});
+    if(!pairs.length) return false;
+    pairs.sort((a,b)=>b[0].length-a[0].length);
+    map=new Map(pairs.map(([k,v])=>[k.toLowerCase(),v]));
+    re=new RegExp(pairs.map(([k])=>esc(k)).join('|'),'gi');
     return true;
   }
   const mask=t=>t.replace(re,x=>map.get(x.toLowerCase())||x);
