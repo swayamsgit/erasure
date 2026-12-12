@@ -58,6 +58,7 @@ h1 b{color:#58E7FF;font-weight:500}
 
 /* statement */
 .statement{padding:190px 0 120px;text-align:center;position:relative;z-index:3}
+.statement h2,.statement p,.statement .big{line-height:1.14!important;max-width:18ch;margin-left:auto!important;margin-right:auto!important}
 .statement p{font-size:clamp(26px,3.4vw,48px);line-height:1.18;letter-spacing:-.02em;max-width:22ch;margin:0 auto}
 .statement p b{color:var(--mint);font-weight:500}
 .ask{max-width:640px;margin:56px auto 0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;background:rgba(10,14,20,.7);backdrop-filter:blur(6px)}
@@ -66,7 +67,7 @@ h1 b{color:#58E7FF;font-weight:500}
 
 /* giant statements */
 .giant{position:relative;z-index:3;min-height:64vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(150,225,255,.07)}
-.giant h2{font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
+.giant h2{font-size:clamp(28px,6.6vw,104px);line-height:1.12;letter-spacing:.028em;font-weight:400;text-transform:uppercase;max-width:15ch;margin:0 auto}
 .giant .w{color:rgba(215,242,250,.2);transition:color .5s ease;display:inline-block}
 .giant .w.acc{color:rgba(var(--accent-rgb),.22)}
 .giant .w.on{color:rgba(215,242,250,.95)}
@@ -414,7 +415,7 @@ h1,h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacin
 .heroStage{right:26px!important}
 h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
 .wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monospace!important}
-.giant .w{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
+.giant .w{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400;line-height:1.12}
 
 /* flow fixes */
 .heroMeta{position:static!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px 26px!important;margin:0 0 22px 40px!important;top:auto!important}
