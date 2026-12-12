@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: erasure
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: echo "no build step"
+    startCommand: node --experimental-sqlite server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22.11.0"
