@@ -508,7 +508,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
       </div>
     </div>
     <div class="bot">
-      <div class="count"><b id="n">675</b><span id="lab">live copies left</span></div>
+      <div class="count"><b id="n">675</b><span id="lab">records found</span></div>
       <div class="ticks" id="ticks"></div>
       <button class="run" id="run">Run the erase</button>
     </div>
@@ -697,12 +697,13 @@ document.getElementById('run').onclick=async()=>{
     setTimeout(()=>{e.style.transform=`translate(${dx}px,${dy}px) scale(.92)`;e.style.opacity='0';},i*4);});
   const t0=performance.now();
   const tick=()=>{const p=Math.min(1,(performance.now()-t0)/1500);
+    lab.textContent='records left in the run';
     nEl.textContent=Math.round(start*(1-p));
     document.querySelectorAll('.ticks i').forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
-    if(p<1)requestAnimationFrame(tick);else{lab.textContent='0 live copies · residual 0';}};
+    if(p<1)requestAnimationFrame(tick);else{lab.textContent='0 left in the run · 0 live copies';}};
   requestAnimationFrame(tick);
   setTimeout(()=>{blocks.forEach(b=>{b.el.style.transition='opacity .6s';b.el.style.opacity='0';b.el.style.transform='translate(0,0)';});img.style.opacity='1';},2400);
-  setTimeout(()=>{nEl.textContent=start;lab.textContent='live copies left';
+  setTimeout(()=>{nEl.textContent=start;lab.textContent='records found';
     document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));busy=false;},4200);
 };
 
@@ -722,7 +723,7 @@ fetch('run-facts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{
     set('sys-'+sys+'-d',fmt(s.destroyed));set('sys-'+sys+'-p',fmt(s.pseudonymized));
     set('sys-'+sys+'-s',fmt(s.suppressed));set('sys-'+sys+'-r',fmt(s.retained));
   }
-  start=f.records||675; nEl.textContent=start;
+  start=f.records||675; nEl.textContent=start; if(lab) lab.textContent='records found';
 }).catch(()=>{});
 
 fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{

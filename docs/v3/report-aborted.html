@@ -30,7 +30,28 @@
   .sig{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .sig div{border-top:1px solid #D7F2FA;padding-top:6px;font-size:10.5px;color:rgba(215,242,250,.7)}
   footer{margin-top:20px;border-top:1px solid rgba(215,242,250,.16);padding-top:8px;font-size:10px;color:rgba(215,242,250,.7)}
+  /* depth: the report reads as a filed document, not a web page */
+  body{border-top:2px solid #58E7FF}
+  body{counter-reset:sec}
+  h2{counter-increment:sec;display:flex;align-items:baseline;gap:9px;border-top:1px solid rgba(215,242,250,.22);padding-top:11px}
+  h2:before{content:counter(sec,decimal-leading-zero);font-family:'Silkscreen',monospace;color:#58E7FF;opacity:.75;letter-spacing:.04em}
+  table tbody tr{transition:background .18s}
+  table tbody tr:hover{background:rgba(88,231,255,.06)}
+  .band{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #D7F2FA;margin:16px 0 6px}
+  .band div{padding:11px 12px;border-right:1px solid rgba(215,242,250,.22)}
+  .band div:last-child{border-right:0}
+  .band b{display:block;font-family:'Silkscreen',monospace;font-size:22px;font-weight:400;line-height:1;margin-bottom:6px}
+  .band span{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:rgba(215,242,250,.7)}
+  .spine{display:none}
+  @media screen and (min-width:1180px){
+    .spine{display:block;position:fixed;left:14px;top:0;bottom:0;width:22px;pointer-events:none}
+    .spine span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;
+      font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:rgba(215,242,250,.35)}
+    .spine:before{content:"";position:absolute;left:50%;top:26px;bottom:26px;width:1px;background:linear-gradient(180deg,transparent,rgba(88,231,255,.35),transparent)}
+  }
+  @media print{.band{border-color:#000}.spine{display:none}body{border-top:0}}
 </style></head><body>
+<div class="spine" aria-hidden="true"><span>erasure · right to be forgotten · DPDP Act 2023 s.12 · append-only ledger</span></div>
 <header>
   <div>
     <h1>Right-to-be-forgotten report</h1>
