@@ -1,11 +1,11 @@
 {
   "receipt": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "operator": "Swayams Mohanty",
-    "planHash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
+    "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
     "deadline": {
-      "receivedAt": "2026-12-12T13:40:52.944Z",
-      "dueAt": "2027-01-11T13:40:52.944Z",
+      "receivedAt": "2026-12-12T13:56:12.224Z",
+      "dueAt": "2027-01-11T13:56:12.224Z",
       "slaDays": 30,
       "daysRemaining": 29,
       "overdue": false
@@ -15,41 +15,58 @@
         "ruleId": "R-07",
         "basis": "DPDP Act 2023 s.12(3): analytics purpose survives erasure; direct identifiers are replaced with a non-reversible token.",
         "verdicts": {
-          "PSEUDONYMIZE": 380
+          "PSEUDONYMIZE": 900
         },
-        "total": 380
+        "total": 900
       },
       {
         "ruleId": "R-10",
         "basis": "Operational logs: identifiers are unnecessary for the operational purpose; 180-day ceiling.",
         "verdicts": {
-          "DESTROY": 259
+          "DESTROY": 619
         },
-        "total": 259
+        "total": 619
       },
       {
         "ruleId": "R-06",
         "basis": "CGST Act 2017 s.36 and Companies Act 2013 s.128: invoices and books of account kept 8 years.",
         "verdicts": {
-          "RETAIN": 11
+          "RETAIN": 26
         },
-        "total": 11
+        "total": 26
       },
       {
         "ruleId": "R-01",
         "basis": "DPDP Act 2023 s.12(1): no purpose survives withdrawal of consent; the contact graph is not needed for any statutory duty.",
         "verdicts": {
-          "DESTROY": 9
+          "DESTROY": 15
         },
-        "total": 9
+        "total": 15
       },
       {
         "ruleId": "R-02",
         "basis": "DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.",
         "verdicts": {
-          "RETAIN": 3
+          "RETAIN": 8
         },
-        "total": 3
+        "total": 8
+      },
+      {
+        "ruleId": "R-03",
+        "basis": "No statutory retention once a support case is resolved.",
+        "verdicts": {
+          "DESTROY": 8
+        },
+        "total": 8
+      },
+      {
+        "ruleId": "R-08",
+        "basis": "Support interactions are not a statutory record once closed.",
+        "verdicts": {
+          "DESTROY": 5,
+          "RETAIN": 1
+        },
+        "total": 6
       },
       {
         "ruleId": "R-12",
@@ -58,23 +75,6 @@
           "SUPPRESS": 3
         },
         "total": 3
-      },
-      {
-        "ruleId": "R-03",
-        "basis": "No statutory retention once a support case is resolved.",
-        "verdicts": {
-          "DESTROY": 2
-        },
-        "total": 2
-      },
-      {
-        "ruleId": "R-08",
-        "basis": "Support interactions are not a statutory record once closed.",
-        "verdicts": {
-          "DESTROY": 1,
-          "RETAIN": 1
-        },
-        "total": 2
       },
       {
         "ruleId": "R-09",
@@ -117,23 +117,23 @@
         "total": 1
       }
     ],
-    "executedAt": "2026-12-12T13:40:53.247Z",
-    "durationMs": 176,
+    "executedAt": "2026-12-12T13:56:12.789Z",
+    "durationMs": 395,
     "systems": {
       "crm": {
-        "destroyed": 11,
+        "destroyed": 23,
         "pseudonymized": 0,
         "suppressed": 0,
-        "retained": 4
+        "retained": 9
       },
       "warehouse": {
-        "destroyed": 4,
-        "pseudonymized": 380,
+        "destroyed": 8,
+        "pseudonymized": 900,
         "suppressed": 0,
-        "retained": 12
+        "retained": 27
       },
       "logs": {
-        "destroyed": 259,
+        "destroyed": 619,
         "pseudonymized": 0,
         "suppressed": 0,
         "retained": 1
@@ -146,26 +146,26 @@
       }
     },
     "totals": {
-      "destroyed": 275,
-      "pseudonymized": 380,
+      "destroyed": 651,
+      "pseudonymized": 900,
       "suppressed": 3,
-      "retained": 17
+      "retained": 37
     },
     "errors": [],
     "aborted": null,
     "status": "completed",
     "ledger": {
       "seq": 4,
-      "ts": "2026-12-12T13:40:53.247Z",
+      "ts": "2026-12-12T13:56:12.790Z",
       "type": "erasure.executed",
-      "hash": "9eb70ff4ec966c2fcbb0aa6e9cb1d54fbfbb994fcf1c5863ca5f43976c0466b2",
-      "prev": "eb7b85ee7c19e8c7bbe47bdfa9a58dfdb13cc81050af90c48b7ccdeb8747882e"
+      "hash": "0817cab50fe29d2fbf0705402811e2fd63dc3a1f3f511680de56ff159682f037",
+      "prev": "28b5e89c51af742e61de9ff284747f23a81e2ade270f747a9ae2772668fb231d"
     },
     "verification": {
-      "checkedAt": "2026-12-12T13:40:53.326Z",
+      "checkedAt": "2026-12-12T13:56:12.900Z",
       "residual": 0,
-      "retained": 17,
-      "retainedPresent": 17,
+      "retained": 37,
+      "retainedPresent": 37,
       "suppressed": 3,
       "bySystem": {
         "crm": {
@@ -190,12 +190,12 @@
     }
   },
   "plan": {
-    "hash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
+    "hash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
     "counts": {
-      "DESTROY": 275,
-      "RETAIN": 17,
+      "DESTROY": 651,
+      "RETAIN": 37,
       "SUPPRESS": 3,
-      "PSEUDONYMIZE": 380,
+      "PSEUDONYMIZE": 900,
       "ASK": 0
     }
   }

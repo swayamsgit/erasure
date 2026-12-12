@@ -1,13 +1,13 @@
 {
- "requestId": "DSR-2026-3B3B3D",
- "head": "c3630dd5bb399f20145a8a41ab78f919178f01594e84f5bf36d18e4178b5dcd5",
+ "requestId": "DSR-2026-DF8D7E",
+ "head": "281c9c7df3a00c26a165cde630861337009cd27d08f6cb613bebaa06a3123c47",
  "entries": [
   {
    "seq": 1,
-   "ts": "2026-12-12T13:40:52.945Z",
+   "ts": "2026-12-12T13:56:12.225Z",
    "type": "request.opened",
    "payload": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "subject": {
      "name": "Anwesha Rath",
      "emails": [
@@ -22,14 +22,14 @@
     "legalBasis": "DPDP Act 2023, s.12 (right to erasure)"
    },
    "prev": "GENESIS",
-   "hash": "56c9170b7d0a19b0ed253990a3e95bb397877bf5ecea38e4aa9eb850d5e60ead"
+   "hash": "94600c54eac75cdfceb0395f7584350430d3a0eccad6f0509e758f5b8377b857"
   },
   {
    "seq": 2,
-   "ts": "2026-12-12T13:40:53.054Z",
+   "ts": "2026-12-12T13:56:12.361Z",
    "type": "hunt.completed",
    "payload": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "subject": {
      "name": "Anwesha Rath",
      "emails": [
@@ -44,17 +44,17 @@
     "systems": [
      {
       "id": "crm",
-      "found": 15,
+      "found": 32,
       "rejected": 2
      },
      {
       "id": "warehouse",
-      "found": 396,
+      "found": 935,
       "rejected": 2
      },
      {
       "id": "logs",
-      "found": 260,
+      "found": 620,
       "rejected": 0
      },
      {
@@ -63,54 +63,54 @@
       "rejected": 0
      }
     ],
-    "total": 675
+    "total": 1591
    },
-   "prev": "56c9170b7d0a19b0ed253990a3e95bb397877bf5ecea38e4aa9eb850d5e60ead",
-   "hash": "9e52b32273d98ec3c9b371febc181ae32666a029e2118e87457f8f0358ed5459"
+   "prev": "94600c54eac75cdfceb0395f7584350430d3a0eccad6f0509e758f5b8377b857",
+   "hash": "9c2fa0545326fe3cd4e760db4a219f5d6fea0b3901704c552a707946e5e555c4"
   },
   {
    "seq": 3,
-   "ts": "2026-12-12T13:40:53.068Z",
+   "ts": "2026-12-12T13:56:12.391Z",
    "type": "approval.minted",
    "payload": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "operator": "Swayams Mohanty",
-    "planHash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
-    "nonce": "e96a2054-8865-4d6c-ba8f-872fc638dcd3",
-    "exp": 1797083453066
+    "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
+    "nonce": "949e6b5c-7ff0-40f1-b33c-8801b6a0f1f3",
+    "exp": 1797084372390
    },
-   "prev": "9e52b32273d98ec3c9b371febc181ae32666a029e2118e87457f8f0358ed5459",
-   "hash": "eb7b85ee7c19e8c7bbe47bdfa9a58dfdb13cc81050af90c48b7ccdeb8747882e"
+   "prev": "9c2fa0545326fe3cd4e760db4a219f5d6fea0b3901704c552a707946e5e555c4",
+   "hash": "28b5e89c51af742e61de9ff284747f23a81e2ade270f747a9ae2772668fb231d"
   },
   {
    "seq": 4,
-   "ts": "2026-12-12T13:40:53.247Z",
+   "ts": "2026-12-12T13:56:12.790Z",
    "type": "erasure.executed",
    "payload": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "operator": "Swayams Mohanty",
-    "planHash": "65bb79978d22f9c0d1312df2af8c292044430b22e0391c63237f0a0854b430f6",
+    "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
     "totals": {
-     "destroyed": 275,
-     "pseudonymized": 380,
+     "destroyed": 651,
+     "pseudonymized": 900,
      "suppressed": 3,
-     "retained": 17
+     "retained": 37
     },
     "systems": {
      "crm": {
-      "destroyed": 11,
+      "destroyed": 23,
       "pseudonymized": 0,
       "suppressed": 0,
-      "retained": 4
+      "retained": 9
      },
      "warehouse": {
-      "destroyed": 4,
-      "pseudonymized": 380,
+      "destroyed": 8,
+      "pseudonymized": 900,
       "suppressed": 0,
-      "retained": 12
+      "retained": 27
      },
      "logs": {
-      "destroyed": 259,
+      "destroyed": 619,
       "pseudonymized": 0,
       "suppressed": 0,
       "retained": 1
@@ -124,22 +124,22 @@
     },
     "errors": 0
    },
-   "prev": "eb7b85ee7c19e8c7bbe47bdfa9a58dfdb13cc81050af90c48b7ccdeb8747882e",
-   "hash": "9eb70ff4ec966c2fcbb0aa6e9cb1d54fbfbb994fcf1c5863ca5f43976c0466b2"
+   "prev": "28b5e89c51af742e61de9ff284747f23a81e2ade270f747a9ae2772668fb231d",
+   "hash": "0817cab50fe29d2fbf0705402811e2fd63dc3a1f3f511680de56ff159682f037"
   },
   {
    "seq": 5,
-   "ts": "2026-12-12T13:40:53.327Z",
+   "ts": "2026-12-12T13:56:12.900Z",
    "type": "erasure.verified",
    "payload": {
-    "requestId": "DSR-2026-3B3B3D",
+    "requestId": "DSR-2026-DF8D7E",
     "residual": 0,
-    "retained": 17,
+    "retained": 37,
     "suppressed": 3,
     "clean": true
    },
-   "prev": "9eb70ff4ec966c2fcbb0aa6e9cb1d54fbfbb994fcf1c5863ca5f43976c0466b2",
-   "hash": "c3630dd5bb399f20145a8a41ab78f919178f01594e84f5bf36d18e4178b5dcd5"
+   "prev": "0817cab50fe29d2fbf0705402811e2fd63dc3a1f3f511680de56ff159682f037",
+   "hash": "281c9c7df3a00c26a165cde630861337009cd27d08f6cb613bebaa06a3123c47"
   }
  ]
 }

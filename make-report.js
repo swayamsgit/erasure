@@ -8,7 +8,9 @@ const os = require('node:os');
 const OUT_DIR = process.argv[2] || path.join(__dirname, 'docs', 'v3');
 
 function runOnce(fault, file) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'erasure-report-'));
+  // by default each report run gets its own throwaway store; REPORT_DATA_DIR points both
+  // runs at one already-seeded store, so the site's replay and these reports agree to the record
+  const dir = process.env.REPORT_DATA_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'erasure-report-'));
   process.env.DATA_DIR = dir;
   if (fault) process.env.ERASURE_FAULT = fault; else delete process.env.ERASURE_FAULT;
   for (const k of Object.keys(require.cache)) delete require.cache[k];
@@ -21,7 +23,7 @@ function runOnce(fault, file) {
   const subject = { fullName: SUBJECT.fullName, emails: SUBJECT.emails, phones: SUBJECT.phones, city: SUBJECT.city, address: SUBJECT.address, requester: SUBJECT.fullName };
   const hunt = agent.runHunt(subject);
   const decisions = {};
-  for (const r of hunt.records) if (r.verdict === 'ASK') decisions[r.ref] = 'DESTROY';
+  for (const r of hunt.records) if (r.verdict === 'ASK') decisions[r.ref] = 'KEEP';
   const plan = agent.buildPlan(hunt, decisions);
   const approval = gate.mintApproval({ planHashValue: plan.hash, operator: 'Swayams Mohanty', requestId: hunt.requestId });
   const out = agent.executePlan({ requestId: hunt.requestId, plan, approvalToken: approval.token, operator: 'Swayams Mohanty' });

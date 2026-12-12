@@ -70,6 +70,7 @@ const payload = {
 // The export owns only the files it writes. Everything else in docs/ (the console, the
 // report pages, the app, the recorded refusal set) is hand-built and must survive a rebuild,
 // so take a copy first and put back anything the build did not regenerate.
+const hadIndex = fs.existsSync(path.join(DIST, 'index.html'));
 const KEEP = path.join(ROOT, '.dist-keep');
 fs.rmSync(KEEP, { recursive: true, force: true });
 if (fs.existsSync(DIST)) fs.cpSync(DIST, KEEP, { recursive: true });
@@ -106,7 +107,7 @@ const Core = (() => {
 fs.writeFileSync(path.join(DIST, 'core-static.js'), coreStatic);
 
 // the landing page in docs/ is hand-built now; only generate it if it is not there
-let html = fs.existsSync(path.join(DIST, 'index.html')) ? null : fs.readFileSync(path.join(ROOT, 'public/v3/index.html'), 'utf8');
+let html = hadIndex ? null : fs.readFileSync(path.join(ROOT, 'public/v3/index.html'), 'utf8');
 html = html.replace('<script src="/core.js"></script>', '<script src="./static-data.js"></script>\n<script src="./core-static.js"></script>');
 html = html.replace(/\/v3\/img\//g, './img/');
 html = html.replace(/url\('\/assets\//g, "url('./assets/");

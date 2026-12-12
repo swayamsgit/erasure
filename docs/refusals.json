@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-12T13:41:06.108Z",
+  "builtAt": "2026-12-12T13:58:32.935Z",
   "engine": "lib/gate.js + lib/agent.js",
   "note": "Every sentence below is the engine's own error string, recorded by running the refusal.",
   "cases": [

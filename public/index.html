@@ -521,11 +521,11 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   <div class="facts" aria-hidden="false">
     <div class="cap">Last run · from the engine receipt</div>
     <table>
-      <tr><td class="k">Records found</td><td id="f-records">675</td></tr>
+      <tr><td class="k">Records found</td><td id="f-records">1591</td></tr>
       <tr><td class="k">Rows examined</td><td id="f-scanned">39,030</td></tr>
       <tr><td class="k">Name-only, refused</td><td id="f-refused">6</td></tr>
-      <tr><td class="k">Destroyed</td><td id="f-destroyed">276</td></tr>
-      <tr><td class="k">Identifiers replaced</td><td id="f-replaced">380</td></tr>
+      <tr><td class="k">Destroyed</td><td id="f-destroyed">651</td></tr>
+      <tr><td class="k">Identifiers replaced</td><td id="f-replaced">900</td></tr>
       <tr><td class="k">Kept, with a rule</td><td id="f-retained">16</td></tr>
       <tr><td class="k">Live copies left</td><td id="f-residual">0</td></tr>
     </table>
@@ -542,9 +542,9 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
         <div class="tlog" id="tlog" aria-live="polite">
           <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: agentic ai</div>
           <div class="tl"><span class="tp">$</span> erasure hunt --subject "anwesha rath"</div>
-          <div class="tl o">675 records · 39,030 rows examined · 4 name-only matches refused</div>
+          <div class="tl o">1,591 records · 54,390 rows examined · 4 name-only matches refused</div>
           <div class="tl"><span class="tp">$</span> erasure classify --cite-law</div>
-          <div class="tl o">every record decided · 16 kept, each with the rule that keeps it</div>
+          <div class="tl o">every record decided · 37 kept, each with the rule that keeps it</div>
           <div class="tl"><span class="tp">$</span> erasure gate --sign</div>
           <div class="tl o">plan hashed · waiting for a named operator</div>
           <div class="tl"><span class="tp">$</span> erasure verify</div>
@@ -559,7 +559,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
       </div>
     </div>
     <div class="bot">
-      <div class="count"><b id="n">675</b><span id="lab">records found</span></div>
+      <div class="count"><b id="n">1591</b><span id="lab">records found</span></div>
       <div class="ticks" id="ticks"></div>
       <button class="run" id="run">Run the erase</button>
     </div>
@@ -578,9 +578,9 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
     <div class="steps" id="steps" data-state="idle">
       <div class="sprog" aria-hidden="true"><i id="sprogFill"></i></div>
       <div class="step" data-i="0"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,030</b> rows examined</div></div>
-      <div class="step" data-i="1"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">675</b> records decided</div></div>
+      <div class="step" data-i="1"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">1591</b> records decided</div></div>
       <div class="step" data-i="2"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
-      <div class="step" data-i="3"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">276</b> destroyed</div></div>
+      <div class="step" data-i="3"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">651</b> destroyed</div></div>
       <div class="step" data-i="4"><div class="n">05</div><h3>Verify</h3><p>It hunts again and reports what is actually left, then writes a receipt a human can read and act on.</p><div class="v"><b id="s-residual">0</b> live copies left</div></div>
     </div>
   </div>
@@ -663,7 +663,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
         <div class="row"><span class="k">Approval</span><span>single use · 10 min</span></div>
         <div class="row"><span class="k">Request</span><span id="g-req">DSR-2026-C5C01F</span></div>
         <div class="row"><span class="k">Ledger</span><span>append-only · chain valid</span></div>
-        <div class="row"><span class="k">Records in plan</span><span id="g-records">675</span></div>
+        <div class="row"><span class="k">Records in plan</span><span id="g-records">1591</span></div>
         <div class="row"><span class="k">Systems in scope</span><span>4</span></div>
       </div>
     </div>
@@ -679,8 +679,8 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
     <h2>A receipt a regulator can read.</h2>
     <p class="lede">Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained, and database triggers refuse updates and deletes on it.</p>
     <div class="proof">
-      <div><div class="big" id="p-destroyed">276</div><div class="lab">records destroyed</div></div>
-      <div><div class="big" id="p-replaced">380</div><div class="lab">identifiers replaced</div></div>
+      <div><div class="big" id="p-destroyed">651</div><div class="lab">records destroyed</div></div>
+      <div><div class="big" id="p-replaced">900</div><div class="lab">identifiers replaced</div></div>
       <div><div class="big" id="p-retained">16</div><div class="lab">kept, each with a rule</div></div>
       <div><div class="big" id="p-residual">0</div><div class="lab">live copies left</div></div>
     </div>
@@ -690,7 +690,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
         <div class="node"><b>01</b><span>request raised</span><em id="sp-req">DSR-2026-C5C01F</em></div>
         <div class="node"><b>02</b><span>plan hashed</span><em id="sp-hash">7ffda44eeff28965…</em></div>
         <div class="node"><b>03</b><span>signed by operator</span><em>Swayams Mohanty · single use · 10 min</em></div>
-        <div class="node"><b>04</b><span>run complete</span><em id="sp-run">276 destroyed · 0 live copies left</em></div>
+        <div class="node"><b>04</b><span>run complete</span><em id="sp-run">651 destroyed · 0 live copies left</em></div>
         <div class="node"><b>05</b><span>statutory deadline</span><em id="sp-due">2027-01-11 · 29 days of 30</em></div>
       </div>
       <a class="sla" href="v3/report.html">Open the live receipt →</a>
@@ -718,7 +718,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   </div>
 </section>
 
-<div class="rules"><div class="rtrack"><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>675 records decided</span><span>4 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>675 records decided</span><span>4 refused on name alone</span><span>276 destroyed</span><span>380 identifiers replaced</span><span>16 kept, each with a rule</span><span>0 live copies left</span></div></div>
+<div class="rules"><div class="rtrack"><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>1,591 records decided</span><span>4 refused on name alone</span><span>651 destroyed</span><span>900 identifiers replaced</span><span>37 kept, each with a rule</span><span>0 live copies left</span><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>39,030 rows examined</span><span>1,591 records decided</span><span>4 refused on name alone</span><span>651 destroyed</span><span>900 identifiers replaced</span><span>37 kept, each with a rule</span><span>0 live copies left</span></div></div>
 
 <footer><div class="wrap">ERASURE · Code Relay 5.0 · OUTR Bhubaneswar · built on TrueForge · <a href="console.html">full console</a> · <a href="v3/verify.html">check a receipt</a></div></footer>
 
@@ -925,8 +925,8 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
     },
     'ls':function(){ line('o','crm  warehouse  logs  backups'); },
     'ls systems':function(){ line('o','crm  warehouse  logs  backups   (4 systems · 4 schemas · 1 person)'); },
-    hunt:function(){ line('o','675 records · 39,030 rows examined · 4 name-only matches refused'); },
-    classify:function(){ line('o','every record decided · 16 kept, each with the rule that keeps it'); },
+    hunt:function(){ line('o','1,591 records · 54,390 rows examined · 4 name-only matches refused'); },
+    classify:function(){ line('o','every record decided · 37 kept, each with the rule that keeps it'); },
     gate:function(){ line('o','plan hashed · approval single use · valid ten minutes · nothing runs unsigned'); },
     verify:function(){ line('o','0 live copies left · 17 of 17 retained records still present · ledger chain valid'); },
     'cat receipt':function(){ line('o','DSR-2026-3A77EB · operator Swayams Mohanty · 275 destroyed · 380 replaced · 0 left'); },
