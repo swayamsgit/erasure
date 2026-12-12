@@ -39,6 +39,7 @@ const receipt = out.receipt;
 const verification = agent.verifyErasure(plan.requestId, hunt.identity || SUBJECT, { items: plan.items });
 const ledger = { entries: gate.readLedger(200), chain: gate.verifyChain() };
 const restore = agent.restorePreview();
+const resurrection = agent.resurrectionAttempt(plan.items, { requestId: plan.requestId, limit: 3 });
 const systems = systemStats();
 
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => k in o).map((k) => [k, o[k]]));
@@ -64,6 +65,7 @@ const payload = {
   verification,
   ledger,
   restore,
+  resurrection,
   systems,
 };
 

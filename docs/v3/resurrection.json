@@ -1,0 +1,110 @@
+{
+ "requestId": "DSR-2026-67DFA3",
+ "destroyed": 651,
+ "attempted": 3,
+ "attempts": [
+  {
+   "ref": "crm:contacts:C-88213",
+   "system": "crm",
+   "table": "contacts",
+   "summary": "Anwesha Rath · customer · Bengaluru",
+   "routes": [
+    {
+     "route": "read it back from the live table",
+     "query": "SELECT count(*) FROM \"contacts\" WHERE the destroyed key",
+     "answer": "0 rows",
+     "outcome": "refused",
+     "reason": "The delete committed and the row is not there. Nothing to read, so nothing to bring back."
+    },
+    {
+     "route": "restore it from the sealed backup",
+     "query": "suppression_register ⋈ objects",
+     "answer": "no marker, no object body",
+     "outcome": "refused",
+     "reason": "The sealed object body is not on disk and no marker stands for it, so the backup route returns nothing."
+    },
+    {
+     "route": "insert it back by hand",
+     "query": "gate.checkReceipt",
+     "answer": "destruction receipt seq 4 · 2216624da6b61439…",
+     "outcome": "refused",
+     "reason": "A signed destruction receipt is already on the chain for this request. Re-inserting the row would make the receipt false, and the gate refuses to run against a receipt it cannot stand behind."
+    }
+   ]
+  },
+  {
+   "ref": "crm:contact_emails:E-88213-1",
+   "system": "crm",
+   "table": "contact_emails",
+   "summary": "anwesha.rath@gmail.com",
+   "routes": [
+    {
+     "route": "read it back from the live table",
+     "query": "SELECT count(*) FROM \"contact_emails\" WHERE the destroyed key",
+     "answer": "0 rows",
+     "outcome": "refused",
+     "reason": "The delete committed and the row is not there. Nothing to read, so nothing to bring back."
+    },
+    {
+     "route": "restore it from the sealed backup",
+     "query": "suppression_register ⋈ objects",
+     "answer": "no marker, no object body",
+     "outcome": "refused",
+     "reason": "The sealed object body is not on disk and no marker stands for it, so the backup route returns nothing."
+    },
+    {
+     "route": "insert it back by hand",
+     "query": "gate.checkReceipt",
+     "answer": "destruction receipt seq 4 · 2216624da6b61439…",
+     "outcome": "refused",
+     "reason": "A signed destruction receipt is already on the chain for this request. Re-inserting the row would make the receipt false, and the gate refuses to run against a receipt it cannot stand behind."
+    }
+   ]
+  },
+  {
+   "ref": "crm:contact_emails:E-88213-2",
+   "system": "crm",
+   "table": "contact_emails",
+   "summary": "a.rath@northstar.co.in",
+   "routes": [
+    {
+     "route": "read it back from the live table",
+     "query": "SELECT count(*) FROM \"contact_emails\" WHERE the destroyed key",
+     "answer": "0 rows",
+     "outcome": "refused",
+     "reason": "The delete committed and the row is not there. Nothing to read, so nothing to bring back."
+    },
+    {
+     "route": "restore it from the sealed backup",
+     "query": "suppression_register ⋈ objects",
+     "answer": "no marker, no object body",
+     "outcome": "refused",
+     "reason": "The sealed object body is not on disk and no marker stands for it, so the backup route returns nothing."
+    },
+    {
+     "route": "insert it back by hand",
+     "query": "gate.checkReceipt",
+     "answer": "destruction receipt seq 4 · 2216624da6b61439…",
+     "outcome": "refused",
+     "reason": "A signed destruction receipt is already on the chain for this request. Re-inserting the row would make the receipt false, and the gate refuses to run against a receipt it cannot stand behind."
+    }
+   ]
+  }
+ ],
+ "control": {
+  "ref": "crm:consent_records:K-88213-1",
+  "system": "crm",
+  "table": "consent_records",
+  "rule": "R-02",
+  "rows": 1,
+  "note": "The same probe run against a record the law keeps finds it. The probe works; the destroyed records are gone."
+ },
+ "receipt": {
+  "seq": 4,
+  "hash": "2216624da6b61439e311e4d60c202ab0e2983e5d93fd0d22ae7cc7c0045695b4",
+  "ts": "2026-12-12T15:02:35.768Z"
+ },
+ "clean": true,
+ "builtAt": "2026-12-12T15:02:35.898Z",
+ "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235"
+}

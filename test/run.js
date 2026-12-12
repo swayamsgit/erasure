@@ -469,3 +469,35 @@ test('input at the boundary is validated in one place, with codes', async (t) =>
     assert.strictEqual(v.validateOperator('Swayams Mohanty').value, 'Swayams Mohanty');
   });
 });
+
+test('a destroyed record cannot be brought back, and the probe proves it can find one', async (t) => {
+  freshWorld();
+  const hunt = agent.runHunt(subject);
+  let plan = agent.buildPlan(hunt, {});
+  const decisions = {};
+  for (const it of plan.items) if (it.verdict === 'ASK') decisions[it.ref] = 'KEEP';
+  plan = agent.buildPlan(hunt, decisions);
+  const approval = gate.mintApproval({ planHashValue: plan.hash, operator: 'Swayams Mohanty', requestId: hunt.requestId });
+  const out = agent.executePlan({ requestId: hunt.requestId, plan, approvalToken: approval.token, operator: 'Swayams Mohanty' });
+  assert.strictEqual(out.ok, true, 'the erase itself has to succeed first');
+
+  const probe = agent.resurrectionAttempt(plan.items, { requestId: hunt.requestId, limit: 3 });
+
+  await t.test('every route back is refused, with a reason on each', () => {
+    assert.ok(probe.attempted >= 1, 'at least one destroyed record is probed');
+    assert.strictEqual(probe.clean, true);
+    for (const a of probe.attempts) {
+      assert.strictEqual(a.routes.length, 3, 'live table, sealed backup, re-insert');
+      for (const r of a.routes) {
+        assert.strictEqual(r.outcome, 'refused');
+        assert.ok(r.reason && r.reason.length > 30, 'each refusal explains itself');
+      }
+      assert.strictEqual(a.routes[0].answer, '0 rows', 'the row is really not in the live table');
+    }
+  });
+
+  await t.test('the same probe finds a record the law keeps', () => {
+    assert.ok(probe.control, 'a retained record is probed as the control');
+    assert.ok(probe.control.rows >= 1, 'the probe can find data when data is there');
+  });
+});

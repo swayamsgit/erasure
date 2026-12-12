@@ -317,6 +317,20 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
 .harness .st.ref b{color:#FF7B93}
 .harness .note{margin-top:8px;color:rgba(215,242,250,.42);white-space:normal;line-height:1.7}
 
+
+/* 06 — the resurrection attempt */
+#resBody .ra{padding:10px 0;border-bottom:1px solid rgba(150,225,255,.14)}
+#resBody .ra:last-child{border-bottom:0}
+#resBody .rh{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:rgba(215,242,250,.78);padding-bottom:6px}
+#resBody .rh b{font-weight:400;color:#58E7FF;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+#resBody .rr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 66px;gap:12px;padding:6px 0;border-top:1px solid rgba(150,225,255,.07);font-family:var(--mono);font-size:11px;color:rgba(215,242,250,.62);align-items:baseline}
+#resBody .rr .rt{color:rgba(215,242,250,.86)}
+#resBody .rr .rw{opacity:.7}
+#resBody .rr .ro{text-align:right;text-transform:uppercase;font-size:9.5px;letter-spacing:.12em;color:#58E7FF}
+#resBody .rwhy{grid-column:1/-1;font-size:10.5px;line-height:1.6;color:rgba(215,242,250,.45);padding:2px 0 6px}
+#resBody .rctl{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(150,225,255,.14);font-family:var(--mono);font-size:10.5px;color:rgba(215,242,250,.7)}
+#resBody .rctl b{font-weight:400;color:#58E7FF}
+
 /* mint ground, same system as the landing page */
 body{
   background-color:var(--bg);
@@ -597,6 +611,13 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:400}
         </div>
         <button class="tbtn" id="btnReceipt" style="margin-top:16px" disabled>download the receipt json</button>
         <a class="tbtn tbtn-link" href="./v3/verify.html" style="margin-top:16px;margin-left:10px;display:inline-block;text-decoration:none">check a receipt</a>
+      </div>
+      <div class="panel" data-accent="r2" id="p6">
+        <div class="pk">06 — the resurrection attempt</div>
+        <h4>Try to bring one <b>back.</b></h4>
+        <p class="body">A deleted record is probed three ways: read back out of the live table, restored out of the sealed backup, and put back by hand. Every route is refused and says why. The same probe is run against a record the law keeps, so a probe that could never find anything is ruled out.</p>
+        <div class="mini" id="resBody"><div class="mrow2"><span>loading the recorded probe</span><span>three routes per record</span><b>—</b><i>pending</i></div></div>
+        <div class="gnote" id="resNote" style="margin-top:12px">the probe runs in the engine, not in this page</div>
       </div>
     </div>
   </div>
@@ -1329,6 +1350,26 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   }).catch(function(e){
     box.innerHTML='<div class="rloading">the refusal record did not load · '+String(e.message||e).replace(/[<>&]/g,'')+'</div>';
   });
+})();
+
+// 06 — the resurrection attempt, read from the probe the engine recorded
+(async function(){
+  const box=document.getElementById('resBody'); if(!box) return;
+  const note=document.getElementById('resNote');
+  try{
+    const r=await fetch('./v3/resurrection.json?v=1',{cache:'no-store'});
+    if(!r.ok) throw new Error('probe not found');
+    const d=await r.json();
+    const esc=Core.esc;
+    box.innerHTML=d.attempts.map(a=>`
+      <div class="ra">
+        <div class="rh"><span>${esc(a.system)} · ${esc(a.table)}</span><b>${a.routes.length} routes refused</b></div>
+        ${a.routes.map(rt=>`<div class="rr"><span class="rt">${esc(rt.route)}</span><span class="rw">${esc(rt.answer)}</span><span class="ro">${esc(rt.outcome)}</span><span class="rwhy">${esc(rt.reason)}</span></div>`).join('')}
+      </div>`).join('') + (d.control?`<div class="rctl"><span>control · same probe on a record the law keeps (${esc(d.control.rule||'retained')})</span><b>${d.control.rows} row found</b></div>`:'');
+    if(note) note.textContent=`${d.attempted} records probed · ${d.attempted*3} routes tried · all refused · destruction receipt ${String(d.receipt&&d.receipt.hash||'').slice(0,16)}… · request ${d.requestId}`;
+  }catch(e){
+    box.innerHTML='<div class="mrow2"><span>the probe did not load</span><span>'+String(e.message||e).replace(/[<>&]/g,'')+'</span><b>—</b><i>error</i></div>';
+  }
 })();
 </script>
 <style>
