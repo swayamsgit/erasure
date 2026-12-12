@@ -1196,6 +1196,22 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   el.hidden=false;
 })();
 </script>
+<script>
+// nothing empty gets a border: a panel with no words in it is hidden, not left as a dead rectangle
+(function(){
+  const SEL='.panel,.paneL,.paneR,.detail,.rows,.harness,.rtable,.scap,.ireceipt';
+  function sweep(){
+    document.querySelectorAll(SEL).forEach(el=>{
+      if(el.hidden) return;
+      const txt=(el.innerText||'').replace(/\s+/g,'');
+      const media=el.querySelector('canvas,img,svg,table,pre,code,input,button');
+      if(!txt && !media) el.style.display='none';
+    });
+  }
+  const go=()=>{sweep();setTimeout(sweep,900);setTimeout(sweep,2600);};
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+})();
+</script>
 <script>document.documentElement.setAttribute("data-build","static-export");</script>
 <style id="motion-layer">
 @keyframes m-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
