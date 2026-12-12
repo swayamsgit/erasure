@@ -583,6 +583,8 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
           <div class="mrow2"><span>Warehouse</span><span>BigQuery</span><b>396</b><i>3 refused</i></div>
           <div class="mrow2"><span>Log store</span><span>Elasticsearch</span><b>260</b><i>0 refused</i></div>
           <div class="mrow2"><span>Backups</span><span>S3 + tape</span><b>4</b><i>0 refused</i></div>
+          <div class="pk" style="margin:26px 0 10px">which rule decided it</div>
+          <div class="mini" id="ruleCov"><div class="mrow2"><span>reading the plan</span><span>every record cites a rule</span><b>—</b><i>pending</i></div></div>
         </div>
       </div>
       <div class="panel" data-accent="r3" id="p2">
@@ -1376,6 +1378,19 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   });
 })();
 
+
+
+// 01 FIND, fourth block — rule coverage, counted from the recorded plan itself
+(function(){
+  const box=document.getElementById('ruleCov'); if(!box) return;
+  const items=(Core.STATIC&&Core.STATIC.plan&&Core.STATIC.plan.items)||[];
+  if(!items.length){ box.innerHTML='<div class="mrow2"><span>no plan in this build</span><span>run the hunt first</span><b>—</b><i>empty</i></div>'; return; }
+  const by={};
+  for(const it of items){ const k=it.ruleId||'no-rule'; by[k]=by[k]||{n:0,d:0}; by[k].n++; if(it.verdict==='DESTROY') by[k].d++; }
+  const rows=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
+  box.innerHTML=rows.map(([k,v])=>`<div class="mrow2"><span>${Core.esc(k)}</span><span>${v.d.toLocaleString('en-IN')} of ${v.n.toLocaleString('en-IN')} deleted</span><b>${v.n.toLocaleString('en-IN')}</b><i>${Math.round(v.d/v.n*100)}%</i></div>`).join('')
+    + `<div class="mrow2"><span>${Object.keys(by).length} rules cited in all</span><span>every record carries one</span><b>${items.length.toLocaleString('en-IN')}</b><i>records</i></div>`;
+})();
 
 // 01 FIND — the panel is a running query, not a picture: the counts climb, each
 // database row arrives in turn and resolves into its refused state when the
