@@ -333,6 +333,13 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
   .heroStage{min-width:170px;max-width:44vw}
 }
 
+/* 01 FIND runs when it comes into view: counts climb, each row resolves */
+#p1 .mrow2{opacity:.3;transition:opacity .45s ease}
+#p1 .mrow2.live{opacity:1}
+#p1 .mrow2 b{font-variant-numeric:tabular-nums;transition:color .35s ease}
+#p1 .mrow2 i{transition:color .35s ease}
+#p1 .mrow2.res b{color:#58E7FF}
+#p1 .mrow2.res i{color:#FF8A80}
 @media(max-width:700px){.r .rtag{display:none}.r{grid-template-columns:minmax(0,1fr) 58px 58px}}
 /* 06 — the resurrection attempt */
 #resBody .ra{padding:10px 0;border-bottom:1px solid rgba(150,225,255,.14)}
@@ -1367,6 +1374,31 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   }).catch(function(e){
     box.innerHTML='<div class="rloading">the refusal record did not load · '+String(e.message||e).replace(/[<>&]/g,'')+'</div>';
   });
+})();
+
+
+// 01 FIND — the panel is a running query, not a picture: the counts climb, each
+// database row arrives in turn and resolves into its refused state when the
+// section comes into view. Runs once.
+(function(){
+  const panel=document.getElementById('p1'); if(!panel) return;
+  const rows=[...panel.querySelectorAll('.mrow2')];
+  if(!rows.length) return;
+  const t=rows.map(r=>({r,b:r.querySelector('b'),i:r.querySelector('i'),n:Number(((r.querySelector('b')||{}).textContent||'0').replace(/[^0-9]/g,''))||0,final:((r.querySelector('i')||{}).textContent||'').trim()}));
+  const ease=x=>1-Math.pow(1-x,3);
+  const run=()=>{
+    t.forEach((x,k)=>setTimeout(()=>{
+      x.r.classList.add('live');
+      const dur=700, st=performance.now();
+      const step=now=>{const p=Math.min(1,(now-st)/dur); if(x.b) x.b.textContent=Math.round(ease(p)*x.n).toLocaleString('en-IN'); if(p<1) requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+      setTimeout(()=>{ if(x.i) x.i.textContent=x.final; x.r.classList.add('res'); }, 460);
+    },k*240));
+  };
+  t.forEach(x=>{ if(x.i) x.i.textContent='querying…'; if(x.b) x.b.textContent='0'; });
+  if(!('IntersectionObserver' in window)){ run(); return; }
+  const io=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ io.disconnect(); run(); } },{threshold:.35});
+  io.observe(panel);
 })();
 
 // 06 — the resurrection attempt, read from the probe the engine recorded
