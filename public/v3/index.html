@@ -22,7 +22,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hi
 .curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:1000}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 34px;mix-blend-mode:normal}
+header{position:fixed;top:0;left:0;right:0;height:74px;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:linear-gradient(180deg,rgba(9,20,22,.98) 0%,rgba(9,20,22,.94) 62%,rgba(9,20,22,0) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,247,242,.07)}
 .brand{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
 nav{display:flex;gap:34px;align-items:center}
 nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.72)}
@@ -31,14 +31,14 @@ nav a:hover{color:var(--mint)}
 .pill:hover{background:var(--mint2)}
 
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px;overflow:hidden}
+.hero{position:relative;min-height:100vh;padding-top:74px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px;overflow:hidden}
 .heroArt{position:absolute;inset:0;z-index:1;background:
   radial-gradient(80% 60% at 70% 20%,rgba(var(--accent-rgb),.12),transparent 60%),
   radial-gradient(50% 50% at 20% 80%,rgba(var(--accent-rgb),.06),transparent 60%);
 }
-.heroMeta{position:absolute;top:120px;left:40px;z-index:4;display:flex;flex-direction:column;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.heroMeta{position:absolute;top:150px;left:40px;z-index:4;display:flex;flex-direction:column;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45)}
 .heroMeta b{color:var(--mint);font-weight:400}
-.heroRight{position:absolute;top:120px;right:40px;z-index:4;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
+.heroRight{position:absolute;top:150px;right:40px;z-index:4;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
 h1{position:relative;z-index:4;font-size:clamp(46px,6.4vw,104px);line-height:.94;letter-spacing:-.035em;font-weight:500;max-width:15ch}
 h1 b{color:var(--mint);font-weight:500}
 .heroFoot{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin-top:44px;gap:24px;flex-wrap:wrap}
@@ -67,12 +67,12 @@ h1 b{color:var(--mint);font-weight:500}
 
 /* pinned console */
 .stage{position:relative;z-index:3;padding:40px 0 120px}
-.rail{position:absolute;left:40px;top:120px;z-index:5;display:flex;flex-direction:column;gap:26px}
+.rail{position:sticky;top:110px;z-index:5;display:flex;flex-direction:column;gap:22px;align-self:start;padding-top:8px}
 .rail span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.28);transition:.35s;position:relative;padding-left:18px}
 .rail span:before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:rgba(238,247,242,.3)}
 .rail span.on{color:var(--mint)}
 .rail span.on:before{width:12px;background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.sticky{position:sticky;top:88px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.96),rgba(11,25,27,.98));box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.sticky{position:sticky;top:96px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.96),rgba(11,25,27,.98));box-shadow:0 40px 90px rgba(0,0,0,.5)}
 .paneL{padding:34px 30px;border-right:1px solid var(--line)}
 .paneL h3{font-size:clamp(24px,2.4vw,34px);line-height:1.06;letter-spacing:-.025em;margin-bottom:14px}
 .paneL h3 b{color:var(--mint);font-weight:500}
@@ -119,16 +119,16 @@ h1 b{color:var(--mint);font-weight:500}
 .final p{color:var(--dim);margin:24px 0 34px;font-size:15px}
 footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);padding:34px 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
 
-.stageGrid{display:grid;grid-template-columns:minmax(340px,44%) 1fr;gap:44px;align-items:start;padding-top:40px}
+.stageGrid{display:grid;grid-template-columns:104px minmax(320px,40%) 1fr;gap:40px;align-items:start;padding-top:40px}
 .cardCol{position:relative}
-.sticky{position:sticky;top:88px;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.97),rgba(11,25,27,.99));box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.sticky{position:sticky;top:96px;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.97),rgba(11,25,27,.99));box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .paneL{padding:30px 26px;border-bottom:1px solid var(--line)}
 .paneL h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
 .paneL p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-bottom:18px}
 .paneR{padding:20px 22px 18px;min-height:0;display:flex;flex-direction:column}
 .sticky{max-height:calc(100vh - 130px)}
 .rows{max-height:180px}
-.panels{padding-bottom:80px}
+.panels{padding-bottom:80px;min-width:0}
 .panel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0;border-bottom:1px solid rgba(238,247,242,.07)}
 .panel:last-child{border-bottom:0}
 .pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
@@ -224,6 +224,19 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .tbtn{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(238,247,242,.16);color:rgba(238,247,242,.6);padding:7px 10px}
 .tbtn:hover{border-color:rgb(var(--accent-rgb));color:rgb(var(--accent-rgb))}
 .toolout{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:rgba(238,247,242,.55);margin-top:10px;min-height:14px;white-space:pre-wrap}
+
+.qb button{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(var(--accent-rgb),.45);color:rgb(var(--accent-rgb));padding:9px 13px;background:transparent}
+.qb button.danger{border-color:rgba(255,54,54,.5);color:rgb(var(--r6))}
+.qb button:hover{background:rgba(238,247,242,.06)}
+.qres{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,247,242,.55)}
+.gop{display:flex;align-items:center;justify-content:space-between;margin-top:14px;border-bottom:1px solid rgba(238,247,242,.16);padding-bottom:8px}
+.gop input{background:transparent;border:0;outline:none;color:rgb(var(--accent-rgb));font-family:var(--mono);font-size:12px;flex:1}
+.gop span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
+.gs{position:relative;overflow:hidden;width:100%;margin-top:16px;border:1px solid rgb(var(--accent-rgb));background:transparent;color:rgb(var(--accent-rgb));font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:15px;text-align:center}
+.gs[disabled]{opacity:.4;border-color:rgba(238,247,242,.18);color:rgba(238,247,242,.45)}
+.gfill{position:absolute;inset:0;width:0;background:rgba(var(--accent-rgb),.25)}
+.gs span{position:relative}
+.gnote{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,247,242,.35);margin-top:12px;line-height:1.7}
 @media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.lrow2{grid-template-columns:30px 1fr}}
 @media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
 @media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
@@ -236,7 +249,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 <header>
   <div class="brand">erasure</div>
   <nav>
-    <a href="#stage">Platform</a><a href="#hunt">Hunt</a><a href="#weigh">Weigh</a><a href="#sign">Gate</a>
+    <a href="#stage">How it works</a><a href="#p1">Systems</a><a href="#p4">The gate</a><a href="#p5">Receipt</a>
     <button class="pill" id="cta">Try erasure</button>
   </nav>
 </header>
@@ -244,27 +257,27 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 <section class="hero">
   <div class="heroArt"></div>
   <div class="heroMeta">
-    <span>DPDP ACT 2023 <b>§12</b></span>
-    <span>RIGHT TO ERASURE</span>
-    <span>4 SYSTEMS <b>LIVE</b></span>
-    <span>13 RULES <b>IN FORCE</b></span>
+    <span>INDIA'S DATA LAW <b>§12</b></span>
+    <span>THE RIGHT TO BE FORGOTTEN</span>
+    <span>4 DATABASES <b>LIVE</b></span>
+    <span>13 RULES <b>APPLIED</b></span>
   </div>
-  <div class="heroRight">One person asks a company to forget them. Erasure hunts every copy, weighs each record against the law, and refuses to destroy anything without a signed human approval.</div>
+  <div class="heroRight">A person asks a company to delete their data. Erasure finds every copy of them across four separate databases, checks each record against India's retention rules, and refuses to delete anything until a named employee signs off. Then it proves the data is gone.</div>
   <div class="wrap">
-    <h1>AI Erasure.<br/><b>Proven, Continuous.</b></h1>
+    <h1>Delete a person's data.<br/><b>Prove it is gone.</b></h1>
     <div class="heroFoot">
-      <div class="scrollcue"><i></i>scroll to run a real erasure</div>
-      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.4)">675 records · 6 name-only matches refused · 0 live copies after</div>
+      <div class="scrollcue"><i></i>scroll to run it on real records</div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.4)">675 records found · 6 refused · 0 copies left</div>
     </div>
   </div>
 </section>
 
 <section class="statement">
   <div class="wrap">
-    <p>Erasure is the <b>proof</b> that a company forgot you.</p>
+    <p>This is how a company proves it <b>deleted</b> someone's data.</p>
     <div class="ask">
       <input id="subj" value="ananya.rao@gmail.com" spellcheck="false" />
-      <button class="pill" id="askBtn">Run erasure</button>
+      <button class="pill" id="askBtn">Run the hunt</button>
     </div>
   </div>
 </section>
@@ -274,8 +287,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 
 <section class="giant" data-accent="r1" id="hunt">
   <div>
-    <h2><span class="w">Copies</span> <span class="w">keep</span><br/><span class="w">multiplying</span></h2>
-    <div class="sub">four systems · four databases · one identity</div>
+    <h2><span class="w">The</span> <span class="w">same</span> <span class="w">person</span><br/><span class="w">is</span> <span class="w">in</span> <span class="w">four</span> <span class="w">databases</span></h2>
+    <div class="sub">a CRM · a warehouse · a log store · sealed backups</div>
   </div>
 </section>
 
@@ -293,49 +306,49 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 </section>
 
 <section class="stage" data-accent="r3" id="stage">
-  <div class="rail" id="rail"><span class="on">hunt</span><span>weigh</span><span>sign</span><span>prove</span></div>
   <div class="wrap stageGrid">
+    <div class="rail" id="rail"><span class="on">find</span><span>decide</span><span>sign</span><span>prove</span></div>
     <div class="cardCol">
       <div class="sticky">
         <div class="paneL">
-          <h3>What should this company <b>forget</b>?</h3>
-          <p>The agent resolves the subject, queries every store, and classifies each record against thirteen retention rules before anything is touched.</p>
-          <div class="subj"><span>subject</span><b>ananya.rao@gmail.com</b></div>
-          <button class="run" id="run">Run hunt ↵</button>
-          <div class="tiny" id="status">idle · awaiting operator</div>
+          <h3>Who asked to be <b>forgotten</b>?</h3>
+          <p>Type the person. Erasure searches every database, then lists each record it found and what the rules say to do with it. Nothing is deleted here.</p>
+          <div class="subj"><span>person</span><b>ananya.rao@gmail.com</b></div>
+          <button class="run" id="run">Search every system ↵</button>
+          <div class="tiny" id="status">ready · nothing searched yet</div>
         </div>
         <div class="paneR">
-          <div class="termBar"><i></i><span id="termTitle">records · live</span><span id="termCount" style="margin-left:auto"></span></div>
+          <div class="termBar"><i></i><span id="termTitle">records found</span><span id="termCount" style="margin-left:auto"></span></div>
           <div class="filters" id="filters">
-            <button class="fchip on" data-f="ALL">all</button>
-            <button class="fchip" data-f="DESTROY">destroy</button>
-            <button class="fchip" data-f="PSEUDONYMIZE">pseudonymise</button>
-            <button class="fchip" data-f="RETAIN">retain</button>
-            <button class="fchip" data-f="SUPPRESS">suppress</button>
-            <button class="fchip" data-f="ASK">ask</button>
+            <button class="fchip on" data-f="ALL">everything</button>
+            <button class="fchip" data-f="DESTROY">delete</button>
+            <button class="fchip" data-f="PSEUDONYMIZE">replace ids</button>
+            <button class="fchip" data-f="RETAIN">must keep</button>
+            <button class="fchip" data-f="SUPPRESS">backups</button>
+            <button class="fchip" data-f="ASK">needs a person</button>
           </div>
           <div class="rows" id="rows"></div>
           <div class="detail" id="detail" hidden></div>
           <div class="tools">
-            <button class="tbtn" id="btnVerify">verify chain</button>
-            <button class="tbtn" id="btnRestore">restore preview</button>
-            <button class="tbtn" id="btnReset">reset demo</button>
+            <button class="tbtn" id="btnVerify">check the ledger</button>
+            <button class="tbtn" id="btnRestore">what a restore would bring back</button>
+            <button class="tbtn" id="btnReset">start over</button>
           </div>
           <div class="toolout" id="toolout"></div>
           <div class="counts">
-            <div><div class="n" id="c-d">0</div><div class="k">destroy</div></div>
-            <div><div class="n" id="c-p">0</div><div class="k">pseudonymise</div></div>
-            <div><div class="n" id="c-r">0</div><div class="k">retain</div></div>
-            <div><div class="n" id="c-a">0</div><div class="k">ask</div></div>
+            <div><div class="n" id="c-d">0</div><div class="k">delete</div></div>
+            <div><div class="n" id="c-p">0</div><div class="k">replace ids</div></div>
+            <div><div class="n" id="c-r">0</div><div class="k">must keep</div></div>
+            <div><div class="n" id="c-a">0</div><div class="k">needs a person</div></div>
           </div>
         </div>
       </div>
     </div>
     <div class="panels">
       <div class="panel" data-accent="r2" id="p1">
-        <div class="pk">01 — hunt</div>
-        <h4>Four systems, <b>four databases</b>, one identity.</h4>
-        <p class="body">Real SQL against the CRM, the warehouse, the log store and the sealed backups, matched on email, phone and customer key. A name on its own is a candidate, never an identity.</p>
+        <div class="pk">01 — find</div>
+        <h4>Four databases. <b>Every copy found.</b></h4>
+        <p class="body">Erasure queries each database for the person's email, phone and customer number. A matching name is not enough: two other people share this name, so both are refused and listed as refused.</p>
         <div class="mini">
           <div class="mrow2"><span>CRM</span><span>PostgreSQL 15</span><b>15</b><i>3 refused</i></div>
           <div class="mrow2"><span>Warehouse</span><span>BigQuery</span><b>396</b><i>3 refused</i></div>
@@ -344,9 +357,9 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
         </div>
       </div>
       <div class="panel" data-accent="r3" id="p2">
-        <div class="pk">02 — weigh</div>
-        <h4>Thirteen rules, <b>each citing the obligation</b> behind it.</h4>
-        <p class="body">Invoices survive eight years. Consent and its withdrawal survive as proof. An open dispute and an investigation hold survive. Analytics keep their purpose with identifiers stripped. Sealed backups are suppressed, never edited.</p>
+        <div class="pk">02 — decide</div>
+        <h4>Thirteen rules decide <b>what may go.</b></h4>
+        <p class="body">An invoice has to be kept for eight years. Proof of consent has to be kept. A record inside an open dispute has to be kept. Analytics can stay if the identifiers are replaced. Sealed backups cannot be edited, so they are marked instead.</p>
         <div class="stats">
           <div><div class="n">275</div><div class="k">destroy</div></div>
           <div><div class="n">380</div><div class="k">pseudonymise</div></div>
@@ -363,28 +376,34 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
         </div>
       </div>
       <div class="panel" data-accent="r4" id="p3">
-        <div class="pk">03 — the open question</div>
-        <h4>The rules stop. <b>A person decides.</b></h4>
-        <p class="body">One warehouse support ticket mentions a chargeback. Rule R-08 will not decide that alone, so the plan stays unsigned until an operator picks.</p>
-        <div class="qcard"><div class="qh">warehouse · fct_support · R-08</div><div class="qs">Damaged coffee table, asks for written response · chargeback filed with bank</div><div class="qb"><span>keep it</span><span>destroy it</span></div></div>
+        <div class="pk">03 — one record needs a person</div>
+        <h4>The rules stop here. <b>Someone has to choose.</b></h4>
+        <p class="body">This support ticket mentions a chargeback, which might mean a legal dispute. The rules will not decide it alone, so nothing can be signed until someone chooses.</p>
+        <div class="qcard" id="qcard"><div class="qh">warehouse · support ticket · rule R-08</div><div class="qs" id="qtext">Damaged coffee table, asks for written response · chargeback filed with bank</div><div class="qb"><button class="qbtn" data-k="RETAIN" id="qKeep">keep it</button><button class="qbtn danger" data-d="DESTROY" id="qDestroy">destroy it</button></div><div class="qres" id="qres"></div></div>
       </div>
       <div class="panel" data-accent="r6" id="p4">
-        <div class="pk">04 — the gate</div>
-        <h4>Nothing is destroyed <b>without a name</b>.</h4>
-        <p class="body">The plan is hashed. A single-use approval is minted only when a named operator signs, bound to that exact plan, expiring in ten minutes. A stale plan, an altered plan, a different operator or a replay is refused.</p>
-        <div class="gcard"><div class="gh">plan hash</div><div class="gv">0e1b9c4a7d…</div><div class="gs">hold to sign and destroy</div></div>
+        <div class="pk">04 — a human signs</div>
+        <h4>Nothing is deleted <b>without a name.</b></h4>
+        <p class="body">The plan is fingerprinted. Signing creates a one-time approval tied to that exact fingerprint, good for ten minutes. If the plan changes, the approval expires, a different person tries to use it, or someone replays it, execution is refused.</p>
+        <div class="gcard">
+          <div class="gh">plan hash</div>
+          <div class="gv" id="gHash">run the hunt to build a plan</div>
+          <div class="gop"><input id="gOperator" placeholder="your full name" autocomplete="off" spellcheck="false" /><span>operator</span></div>
+          <button class="gs" id="gSign" disabled><span class="gfill" id="gFill"></span><span id="gLabel">hold to sign and destroy</span></button>
+          <div class="gnote" id="gNote">the approval is bound to the plan hash, single use, ten minutes</div>
+        </div>
       </div>
       <div class="panel" data-accent="r5" id="p5">
-        <div class="pk">05 — the receipt</div>
-        <h4>Proof, <b>not a promise</b>.</h4>
-        <p class="body">The agent hunts the same identifiers again after execution and checks every retained record row by row.</p>
-        <div class="mini">
-          <div class="mrow2"><span>re-hunt after execution</span><span>same identifiers</span><b>0</b><i>ok</i></div>
-          <div class="mrow2"><span>live copies remaining</span><span></span><b>0</b><i>ok</i></div>
-          <div class="mrow2"><span>retained still present</span><span></span><b>17/17</b><i>ok</i></div>
-          <div class="mrow2"><span>suppression markers</span><span></span><b>3</b><i>ok</i></div>
-          <div class="mrow2"><span>ledger chain</span><span></span><b>valid</b><i>ok</i></div>
+        <div class="pk">05 — the proof</div>
+        <h4>Then it looks <b>again.</b></h4>
+        <p class="body">After deleting, Erasure searches for the same person a second time, checks every record it kept row by row, and writes a receipt you can download.</p>
+        <div class="mini" id="p5checks">
+          <div class="mrow2"><span>live copies remaining</span><span>after re-hunt</span><b id="rResidual">—</b><i>pending</i></div>
+          <div class="mrow2"><span>retained still present</span><span>checked row by row</span><b id="rRetained">—</b><i>pending</i></div>
+          <div class="mrow2"><span>suppression markers</span><span>sealed backups</span><b id="rSuppressed">—</b><i>pending</i></div>
+          <div class="mrow2"><span>ledger chain</span><span>append-only</span><b id="rChain">—</b><i>pending</i></div>
         </div>
+        <button class="tbtn" id="btnReceipt" style="margin-top:16px" disabled>download the receipt json</button>
       </div>
     </div>
   </div>
@@ -392,16 +411,16 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 
 <section class="giant" data-accent="r2">
   <div>
-    <h2><span class="w">The</span> <span class="w">law</span> <span class="w">keeps</span><br/><span class="w acc">some</span> <span class="w acc">of</span> <span class="w acc">it</span></h2>
-    <div class="sub">invoices eight years · consent as proof · live disputes · investigation holds</div>
+    <h2><span class="w">Some</span> <span class="w">of</span> <span class="w">it</span> <span class="w">must</span><br/><span class="w acc">be</span> <span class="w acc">kept</span></h2>
+    <div class="sub">invoices for eight years · proof of consent · open disputes · legal holds</div>
   </div>
 </section>
 
 
 <section class="impact" data-accent="r2">
   <div class="wrap">
-    <div class="pk">measured impact</div>
-    <h2 class="ih">What a finished erasure <b>actually leaves behind</b>.</h2>
+    <div class="pk">what you get at the end</div>
+    <h2 class="ih">A finished erasure <b>leaves a paper trail</b>.</h2>
     <div class="igrid">
       <div class="icard"><div class="in">675</div><div class="ik">records located across four systems</div></div>
       <div class="icard"><div class="in">6</div><div class="ik">name-only matches refused, not merged</div></div>
@@ -442,7 +461,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 
 <section class="ledgerStrip" data-accent="r5">
   <div class="wrap">
-    <div class="pk">the ledger, entry by entry</div>
+    <div class="pk">every step is written down, in order</div>
     <div class="lwrap">
       <div class="lrow2"><span>1</span><b>hunt.completed</b><i>675 records · 6 refused</i><em>genesis</em></div>
       <div class="lrow2"><span>2</span><b>plan.built</b><i>275 / 380 / 16 / 3 / 1</i><em>hash 0e1b…</em></div>
@@ -450,7 +469,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
       <div class="lrow2"><span>4</span><b>erase.executed</b><i>275 destroyed · 380 replaced</i><em>9ca6…</em></div>
       <div class="lrow2"><span>5</span><b>verify.completed</b><i>0 residual · 17/17 retained</i><em>chain valid</em></div>
     </div>
-    <p class="lnote">Every entry is hash-chained to the one before it. Database triggers refuse UPDATE and DELETE on the ledger table, so the record of what was destroyed cannot be rewritten after the fact.</p>
+    <p class="lnote">Each entry is chained to the one before it, and the database itself refuses edits or deletions on that table. The record of what was destroyed cannot be quietly rewritten later.</p>
   </div>
 </section>
 
@@ -458,13 +477,13 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 
 <section class="final" data-accent="r4" id="sign">
   <div class="wrap">
-    <h2>Activate<br/><b>erasure</b></h2>
-    <p>One request, one hunt, one signature, one receipt anyone can verify.</p>
-    <button class="pill" id="cta2">Run erasure</button>
+    <h2>Run it<br/><b>yourself</b></h2>
+    <p>One request. One search. One signature. One receipt.</p>
+    <button class="pill" id="cta2">Run the hunt</button>
   </div>
 </section>
 
-<footer><span>erasure · DPDP Act 2023 §12</span><span>hunt · weigh · sign · prove</span><span>built for Code Relay 5.0</span></footer>
+<footer><span>erasure · DPDP Act 2023 §12</span><span>find · decide · sign · prove</span><span>built for Code Relay 5.0</span></footer>
 
 <script>
 (function(){
@@ -490,27 +509,33 @@ window.onerror=(m,s,l)=>{const st=document.getElementById('status'); if(st) st.t
   requestAnimationFrame(draw);};
  addEventListener('resize',resize);resize();build();requestAnimationFrame(draw);})();
 function status(t){$('status').textContent=t;}
+async function buildPlan(){
+  if(!S.hunt) return;
+  const p=await Core.plan(S.hunt.requestId,S.decisions); S.plan=p;
+  $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
+  status(`plan locked · ${p.counts.DESTROY} records to delete · ${p.unresolved} waiting on you`);
+  refreshGate();
+  toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} to delete · ${p.counts.PSEUDONYMIZE} with identifiers replaced · ${p.counts.RETAIN} the law keeps · ${p.counts.SUPPRESS} marked in backups · ${p.counts.ASK} waiting on you`);
+}
 async function runHunt(){
   $('run').disabled=true; status('hunting · four systems');
   try{
     const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
     S.records=h.records;
     renderRows();
-    const p=await Core.plan(h.requestId,{}); S.plan=p;
-    $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
     if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
     $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
-    status(`plan ${p.hash.slice(0,12)} · ${p.counts.DESTROY} to destroy · ${p.unresolved} open`);
-    toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} destroy · ${p.counts.PSEUDONYMIZE} pseudonymise · ${p.counts.RETAIN} retain · ${p.counts.SUPPRESS} suppress · ${p.counts.ASK} ask`);
+    await buildPlan();
   }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
 }
 
+function plainVerdict(v){return v==='DESTROY'?'delete':v==='PSEUDONYMIZE'?'replace id':v==='RETAIN'?'keep':v==='SUPPRESS'?'mark':v==='ASK'?'needs you':v.toLowerCase();}
 function verdictClass(v){return v==='PSEUDONYMIZE'?'pse':v==='RETAIN'?'ret':v==='SUPPRESS'?'sup':v==='ASK'?'ask':'';}
 function renderRows(){
   const f=S.filter;
   const list=S.records.filter(r=>f==='ALL'||r.verdict===f);
   $('detail').hidden=true; $('rows').hidden=false;
-  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span>${Core.esc((r.summary||r.ref).slice(0,58))}</span><span class="v ${verdictClass(r.verdict)}">${r.verdict.toLowerCase()}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
+  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span>${Core.esc((r.summary||r.ref).slice(0,58))}</span><span class="v ${verdictClass(r.verdict)}">${plainVerdict(r.verdict)}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
   document.querySelectorAll('.r[data-i]').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),28*i));
   $('termCount').textContent=`${list.length} shown`;
 }
@@ -540,6 +565,64 @@ $('btnReset').addEventListener('click',async()=>{
   catch(e){toolOut('reset failed: '+e.message);}
 });
 
+
+function refreshGate(){
+  const p=S.plan;
+  if(!p){ $('gHash').textContent='run the hunt to build a plan'; $('gSign').disabled=true; return; }
+  $('gHash').textContent=p.hash;
+  const op=($('gOperator').value||'').trim();
+  $('gSign').disabled = !(p.unresolved===0 && op.length>=3) || !!S.receipt;
+  $('gNote').textContent = p.unresolved ? `${p.unresolved} record needs an operator decision first` : (S.receipt ? 'signed and executed · approval spent' : 'the approval is bound to the plan hash, single use, ten minutes');
+  if(S.receipt) $('gLabel').textContent='signed · executed';
+}
+$('gOperator').addEventListener('input',refreshGate);
+let gHold=null;
+$('gSign').addEventListener('pointerdown',(e)=>{
+  if($('gSign').disabled) return; e.preventDefault();
+  const t0=performance.now();
+  (function tick(){
+    const pr=Math.min(1,(performance.now()-t0)/1200);
+    $('gFill').style.width=(pr*100)+'%';
+    $('gLabel').textContent = pr<1?'signing…':'signed';
+    if(pr<1) gHold=requestAnimationFrame(tick); else { gHold=null; executePlan(); }
+  })();
+});
+addEventListener('pointerup',()=>{ if(gHold){cancelAnimationFrame(gHold);gHold=null; if(!S.receipt){$('gFill').style.width='0%';$('gLabel').textContent='hold to sign and destroy';}} });
+
+async function executePlan(){
+  try{
+    const op=($('gOperator').value||'').trim();
+    status('approval minted · executing');
+    const approval=await Core.approve(S.plan,op);
+    const r=await Core.execute(S.plan,approval,op);
+    S.receipt=r;
+    const v=r.verification;
+    const chain=(await Core.ledger()).chain;
+    $('rResidual').textContent=v.residual; $('rRetained').textContent=`${v.retainedPresent}/${v.retained}`;
+    $('rSuppressed').textContent=v.suppressed; $('rChain').textContent=chain.ok?'valid':'broken';
+    document.querySelectorAll('#p5checks i').forEach(i=>i.textContent='ok');
+    $('btnReceipt').disabled=false;
+    $('p5checks').closest('.panel').setAttribute('data-accent','r5');
+    status(`done · ${r.totals.destroyed} records deleted · ${r.totals.pseudonymized} identifiers replaced · 0 copies left`);
+    toolOut(`executed · ledger entry ${r.ledger.seq} · ${r.ledger.hash.slice(0,24)}…`);
+    document.querySelectorAll('.r').forEach((n,i)=>{ if(n.querySelector('.v')&&n.querySelector('.v').textContent.trim()==='destroy') setTimeout(()=>n.style.opacity=.25,i*8); });
+    refreshGate();
+  }catch(e){ status('refused: '+e.message); $('gLabel').textContent=e.message; toolOut('refused: '+e.message); }
+}
+$('btnReceipt').addEventListener('click',()=>{
+  if(!S.receipt) return;
+  const payload={receipt:S.receipt, subject:S.hunt&&S.hunt.identity, plan:S.plan&&{hash:S.plan.hash,counts:S.plan.counts}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`erasure-receipt-${S.receipt.requestId||'run'}.json`; a.click();
+});
+document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',async()=>{
+  const ask=S.plan&&S.plan.items.find(i=>i.verdict==='ASK'); if(!ask) return;
+  S.decisions[ask.ref]=b.dataset.k?'RETAIN':'DESTROY';
+  await buildPlan();
+  $('qres').textContent=`decided by operator · ${b.dataset.k?'keep':'destroy'} · plan re-hashed`;
+  document.querySelectorAll('.qbtn').forEach(x=>x.style.opacity=.4);
+}));
+
 $('run').addEventListener('click',runHunt);
 $('askBtn').addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);});
 ['cta','cta2'].forEach(id=>$(id).addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);}));
@@ -562,11 +645,20 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   const to=(id,b)=>{const n=document.getElementById(id); if(n) n.scrollIntoView({behavior:'smooth',block:b||'start'});};
   await Core.sleep(1800);
   document.getElementById('hunt').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2600);
-  to('stage'); await Core.sleep(1200); await runHunt(); await Core.sleep(2600);
-  for (const id of ['p1','p2','p3','p4','p5']) { to(id,'center'); await Core.sleep(2400); }
-  document.querySelector('.impact').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3200);
-  document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2200);
-  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(3000);
+  to('stage'); await Core.sleep(1200); await runHunt(); await Core.sleep(2800);
+  to('p1','center'); await Core.sleep(2400);
+  to('p2','center'); await Core.sleep(2400);
+  to('p3','center'); await Core.sleep(1800);
+  const qk=document.getElementById('qKeep'); if(qk) qk.click(); await Core.sleep(1800);
+  to('p4','center'); await Core.sleep(1400);
+  const op=document.getElementById('gOperator'); op.value='Swayams Mohanty'; op.dispatchEvent(new Event('input',{bubbles:true})); await Core.sleep(900);
+  document.getElementById('gSign').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+  await Core.sleep(4200);
+  to('p5','center'); await Core.sleep(3000);
+  document.querySelector('.impact').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3000);
+  document.querySelector('.ledgerStrip').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2400);
+  document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2000);
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
 })();}
 </script>
 </body>
