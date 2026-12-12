@@ -8,7 +8,7 @@
 @import url('./assets/fonts.css');
 :root{
   --bg:#05060A;--bg2:#0A0E14;--accent-rgb:88,231,255;--mint:rgb(var(--accent-rgb));--mint2:rgba(var(--accent-rgb),.65);
-  --r1:88,231,255;--r2:88,231,255;--r3:176,58,34;--r4:150,48,28;--r5:158,58,32;--r6:158,58,32;
+  --r1:88,231,255;--r2:88,231,255;--r3:255,138,128;--r4:255,122,112;--r5:255,145,135;--r6:255,110,100;
   --amber:88,231,255;--red:#58E7FF;--ice:88,231,255;--violet:88,231,255;--mintc:88,231,255;--ink:#D7F2FA;
   --dim:rgba(215,242,250,.6);--line:rgba(150,225,255,.16);
   --mono:'IBM Plex Mono',monospace;--disp:'IBM Plex Mono',monospace;--sans:'IBM Plex Mono',monospace;
@@ -112,7 +112,7 @@ h1 b{color:#58E7FF;font-weight:500}
 
 /* panels behind the card */
 .panel{min-height:64vh;display:flex;align-items:center;padding:80px 0 80px 220px;position:relative;z-index:2}
-.panel h4{font-family:'Anton',system-ui,sans-serif!important;font-size:clamp(28px,3.2vw,50px);line-height:1.02;letter-spacing:.002em;font-weight:400;max-width:24ch;text-transform:uppercase}
+.panel h4{font-family:'Anton',system-ui,sans-serif!important;font-size:clamp(28px,3.2vw,50px);line-height:1.04;letter-spacing:.026em;font-weight:400;max-width:24ch;text-transform:uppercase}
 .panel h4 b{color:var(--mint);font-weight:500}
 .panel .body{max-width:44ch;margin-top:20px;color:var(--dim);font-size:14.5px;line-height:1.65}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;font-family:var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -314,9 +314,23 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
 .harness .st{display:flex;gap:12px;align-items:flex-start}
 .harness .st span{white-space:normal;flex:1}
 .harness .st b{color:rgba(88,231,255,.85);font-weight:400;min-width:112px}
-.harness .st.ref b{color:#FF7B93}
+.harness .st.ref b{color:#FF8A80}
 .harness .note{margin-top:8px;color:rgba(215,242,250,.42);white-space:normal;line-height:1.7}
 
+
+
+/* hero: every block holds its own boundary at laptop widths */
+.hero{overflow:hidden}
+.hero .etch{max-width:100%;overflow:hidden}
+.heroStage{min-width:210px;max-width:min(34vw,280px);box-sizing:border-box}
+.heroStage b{display:block;white-space:nowrap;overflow:visible;font-size:clamp(20px,2.5vw,40px);line-height:1.05}
+@media(max-width:1400px){
+  .hero .etch{left:38%!important;right:310px!important;width:auto!important;padding-left:14px;border-left:1px solid rgba(150,225,255,.16)}
+}
+@media(max-width:1100px){
+  .hero .etch{left:34%!important;right:220px!important;width:auto!important;font-size:9px}
+  .heroStage{min-width:170px;max-width:44vw}
+}
 
 /* 06 — the resurrection attempt */
 #resBody .ra{padding:10px 0;border-bottom:1px solid rgba(150,225,255,.14)}
@@ -339,7 +353,7 @@ body{
   background-position:0 0;
 }
 #field{display:none!important}
-h1,h2,h3,.giant .big{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.005em;font-weight:400}
+h1,h2,h3,.giant .big{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
 .stat,.in,.sn{font-family:'Silkscreen',monospace!important;letter-spacing:.01em}
 h2,h3{text-transform:uppercase}
 img{filter:none}
@@ -362,7 +376,7 @@ header{background:rgba(5,6,10,.96)!important;border-bottom:1px solid rgba(150,22
 .etch{color:rgba(215,242,250,.62)!important;-webkit-mask-image:none!important;mask-image:none!important;padding:14px 0!important}
 .etch .l1,.etch .l2{color:inherit}
 .seam{display:none!important}
-h1,h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:400}
+h1,h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
 .wordmark,.in,.sn,.stat,.num{font-family:'Silkscreen',monospace!important}
 .tbtn,input,select,button{background:transparent!important;color:#D7F2FA!important;border:1px solid rgba(150,225,255,.28)!important;border-radius:0!important}
 .tbtn:hover{background:#D7F2FA!important;color:#05060A!important}
@@ -371,9 +385,9 @@ h1,h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:4
 .hero .slab,.hero .vig,.hero .grain,.hero .cut,.hero .seam{display:none!important}
 .hero{padding-bottom:80px!important;min-height:86vh!important}
 .hero .panel{border-color:rgba(215,242,250,.14)!important;left:52%!important;right:3%!important;top:8%!important;bottom:12%!important}
-.hero .etch{left:52%!important;right:3%!important;top:8%!important;bottom:12%!important;font-size:9.5px!important;line-height:1.9!important}
+.hero .etch{left:38%!important;right:320px!important;top:8%!important;bottom:12%!important;font-size:9.5px!important;line-height:1.9!important}
 .hero .wrap{max-width:46%!important}
-.hero h1{text-transform:uppercase;font-family:'Anton',system-ui,sans-serif!important;font-weight:400;font-size:clamp(26px,3.5vw,46px)!important;line-height:1.12!important;letter-spacing:.01em!important;color:#D7F2FA!important;margin:0!important}
+.hero h1{text-transform:uppercase;font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.03em;font-weight:400;font-size:clamp(26px,3.5vw,46px)!important;line-height:1.12!important;letter-spacing:.01em!important;color:#D7F2FA!important;margin:0!important}
 .hero h1 .l1{color:#D7F2FA!important;font-weight:400!important}
 .hero h1 b{color:#58E7FF!important;font-weight:700!important}
 .heroP{color:rgba(215,242,250,.72)!important;max-width:420px!important}
@@ -388,16 +402,16 @@ h1,h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:4
 .hero{min-height:auto!important;padding-top:132px!important;padding-bottom:64px!important}
 .hero .panel,.hero .etch{top:112px!important;bottom:56px!important}
 .heroStage{right:26px!important}
-h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:400}
+h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
 .wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monospace!important}
-.giant .w{font-family:'Silkscreen',monospace!important}
+.giant .w{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.028em;font-weight:400}
 
 /* flow fixes */
 .heroMeta{position:static!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px 26px!important;margin:0 0 22px 40px!important;top:auto!important}
 .hero{justify-content:center!important;padding-top:120px!important}
 .hero .panel,.hero .etch{top:120px!important;bottom:60px!important}
 *{-webkit-text-fill-color:currentColor!important}
-.statement h2,.statement .big,.statement p,.statement h2 *{text-transform:uppercase;font-family:'Anton',system-ui,sans-serif!important;font-weight:400;color:#D7F2FA!important;background:none!important}
+.statement h2,.statement .big,.statement p,.statement h2 *{text-transform:uppercase;font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.03em;font-weight:400;color:#D7F2FA!important;background:none!important}
 .statement h2 em,.statement h2 i,.statement h2 span,.statement em{color:#58E7FF!important}
 .qb,.qcard,.qcard input,.qb input,input,textarea{background:#0A0E14!important;border:1px solid rgba(150,225,255,.22)!important;color:#D7F2FA!important;border-radius:0!important;box-shadow:none!important}
 .qbtn,.qcard button{background:#D7F2FA!important;color:#05060A!important;border:0!important;border-radius:0!important}
@@ -722,14 +736,15 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;font-weight:400}
 <script>
 (function(){
   const PALS={
+    console:{a:'88,231,255',r:['88,231,255','88,231,255','255,138,128','255,122,112','255,145,135','255,110,100']},
     violet:{a:'88,231,255',r:['214,180,255','88,231,255','154,92,240','124,58,237','96,44,196','64,26,140']},
     amber:{a:'255,193,77',r:['255,214,92','255,193,77','255,162,62','255,126,54','255,94,66','255,54,54']},
     indigo:{a:'129,140,248',r:['199,210,254','165,180,252','129,140,248','99,102,241','67,56,202','49,46,129']},
     magenta:{a:'244,114,182',r:['251,207,232','244,114,182','236,72,153','219,39,119','190,24,93','131,24,67']},
     teal:{a:'94,234,212',r:['204,251,241','153,246,228','94,234,212','45,212,191','13,148,136','17,94,89']}
   };
-  const key=(new URLSearchParams(location.search).get('pal')||'violet').toLowerCase();
-  const p=PALS[key]||PALS.violet;
+  const key=(new URLSearchParams(location.search).get('pal')||'console').toLowerCase();
+  const p=PALS[key]||PALS.console;
   const st=document.documentElement.style;
   p.r.forEach((c,i)=>st.setProperty('--r'+(i+1),c));
   st.setProperty('--accent-rgb',p.a);
