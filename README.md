@@ -26,6 +26,13 @@ Built for Code Relay 5.0, Round 1 — Web2 / Agentic AI & Automation (TrueFoundr
    what is left: 0 live copies, retained records checked row by row, suppression
    markers in place, ledger chain valid. The receipt is downloadable as JSON.
 
+## The interface
+
+The UI is a node graph in the Blender editor language: the data subject as an input
+node, the four systems as nodes with sockets and live counts, classify and the
+approval gate as nodes in the chain, and the receipt as the output node. Click a
+node to inspect it in the side panel.
+
 ## Run it
 
 ```bash
@@ -56,7 +63,8 @@ lib/systems.js     four adapters: real queries, real records
 lib/policy.js      the retention rulebook and the signed manifest
 lib/gate.js        manifest signing, plan hash, approval tokens, ledger
 lib/agent.js       hunt, classify, plan, execute, verify
-public/            the interface
+public/nodes/      the node editor interface (served at /)
+public/            earlier interface directions, kept for reference
 ```
 
 Synthetic data only. No real person is represented. Everything runs locally with
