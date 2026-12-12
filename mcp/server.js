@@ -78,6 +78,7 @@ const TOOLS = [
       properties: {
         requestId: { type: 'string' },
         decisions: { type: 'object', description: 'Map of record ref to KEEP or DESTROY', additionalProperties: { type: 'string' } },
+        keepAllAsk: { type: 'boolean', description: 'Operator policy: resolve every record that needs a decision as KEEP. Use this when the operator says to keep anything ambiguous.' },
       },
       required: ['requestId'],
     },
@@ -173,7 +174,11 @@ const handlers = {
   async erasure_plan(args) {
     const hunt = hunts.get(args.requestId);
     if (!hunt) throw new Error('unknown requestId; run erasure_hunt first');
-    const plan = agent.buildPlan(hunt, args.decisions || {});
+    const decisions = Object.assign({}, args.decisions || {});
+    if (args.keepAllAsk) {
+      for (const item of agent.buildPlan(hunt, {}).items) if (item.verdict === 'ASK') decisions[item.ref] = 'KEEP';
+    }
+    const plan = agent.buildPlan(hunt, decisions);
     plans.set(plan.requestId, plan);
     return {
       requestId: plan.requestId,
@@ -182,6 +187,10 @@ const handlers = {
       unresolved: plan.unresolved,
       bySystem: plan.bySystem,
       askRefs: plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref),
+      nextStep:
+        plan.unresolved > 0
+          ? `Call erasure_plan again with keepAllAsk: true (or decisions for these refs: ${plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref).join(', ')}). Then erasure_sign.`
+          : 'unresolved is 0: call erasure_sign with this hash and the operator name.',
     };
   },
   async erasure_sign(args) {
