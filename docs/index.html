@@ -331,6 +331,8 @@ section.band{counter-increment:sec}
   .sysgrid{grid-template-columns:1fr 1fr}
   .syspanel{border-bottom:1px solid var(--ink)}
   .spec .chain{grid-template-columns:1fr 1fr;gap:14px 0}
+  /* the chain breaks across rows here, so a rail would run into empty space */
+  .spec .node::after{display:none}
   .hold{flex-wrap:wrap;gap:8px}
   .hold .hrule{min-width:60px}
 }
