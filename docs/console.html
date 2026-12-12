@@ -516,7 +516,7 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
 <div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
 
 <header>
-  <a class="brand" href="#top" id="brandTop">erasure</a>
+  <a class="brand" href="./" id="brandTop" title="back to the main page">erasure</a>
   <nav>
     <a href="#stage">How it works</a><a href="#p1">Systems</a><a href="#p4">The gate</a><a href="#p5">Receipt</a><a href="./v3/verify.html">Verify</a>
     <button class="pill" id="cta">Try erasure</button>
@@ -1469,11 +1469,7 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
 
 
 
-// the wordmark belongs to the console: it goes to the top of this page, never home
-(function(){
-  const b=document.getElementById('brandTop'); if(!b) return;
-  b.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
-})();
+// the wordmark goes to the main page now, not to the top of this one
 
 
 // the thirteen rules, filled from the recorded plan instead of a fetch that never lands
