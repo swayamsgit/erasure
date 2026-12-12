@@ -236,7 +236,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(215,242,250,.1);pad
 .lkSys .nm{color:rgba(215,242,250,.6);text-transform:uppercase;letter-spacing:.12em;font-size:9.5px}
 .lkBar{display:flex;height:6px;gap:2px;background:rgba(215,242,250,.06)}
 .lkBar i{display:block;height:100%}
-.lkBar .d{background:rgb(var(--r6))}.lkBar .p{background:rgb(var(--r3))}.lkBar .r{background:rgb(var(--r1))}.lkBar .s{background:rgb(var(--r5))}.lkBar .a{background:rgb(var(--r4))}
+.lkBar .d{background:#58E7FF}.lkBar .p{background:rgba(88,231,255,.62)}.lkBar .r{background:rgba(215,242,250,.6)}.lkBar .s{background:rgba(88,231,255,.34)}.lkBar .a{background:rgba(215,242,250,.9)}
 .lkSys .ct{text-align:right;color:var(--ink)}
 .lkSys.zero .nm,.lkSys.zero .ct{color:rgba(215,242,250,.3)}
 .lkFoot{color:rgba(215,242,250,.55);margin-top:8px}
@@ -738,7 +738,7 @@ async function buildPlan(){
 }
 async function runHunt(){
   S.mode='hunt'; const lk=$('lk'); if(lk) lk.hidden=true; $('rows').hidden=false;
-  $('filters').hidden=false; const cc0=document.querySelector('.counts'); if(cc0) cc0.hidden=false;
+  $('filters').style.display=''; const cc0=document.querySelector('.counts'); if(cc0) cc0.style.display='';
   $('run').disabled=true; status('hunting · four systems');
   try{
     const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
@@ -888,11 +888,13 @@ function lkBar(a){
   return '<div class="lkBar">'+part(1,'d')+part(2,'p')+part(3,'r')+part(4,'s')+part(5,'a')+'</div>';
 }
 function lkTry(data){
+  const keys=Object.keys(data.index);
+  const keyOf=(i)=>keys.find(k=>data.index[k]===i);
   const picks=[];
-  const all=data.entries.find(e=>e[2].crm[0]&&e[2].warehouse[0]&&e[2].logs[0]&&e[2].backups[0]);
-  const one=data.entries.find(e=>e[2].warehouse[0]&&!e[2].logs[0]);
-  if(all) picks.push([data.index[all[0][0]]!=null?Object.keys(data.index).find(k=>data.index[k]===data.entries.indexOf(all)):null,'in all four']);
-  if(one) picks.push([Object.keys(data.index).find(k=>data.index[k]===data.entries.indexOf(one)),'warehouse only']);
+  const ai=data.entries.findIndex(e=>e[2].crm[0]&&e[2].warehouse[0]&&e[2].logs[0]&&e[2].backups[0]);
+  const wi=data.entries.findIndex(e=>e[2].warehouse[0]&&!e[2].logs[0]);
+  if(ai>=0) picks.push([keyOf(ai),'in all four']);
+  if(wi>=0) picks.push([keyOf(wi),'warehouse only']);
   const btns=picks.filter(x=>x[0]).map(([id,label])=>'<button data-try="'+Core.esc(id)+'">'+Core.esc(id)+' · '+label+'</button>').join('');
   return btns?'<div class="lkTry">'+btns+'</div>':'';
 }
@@ -905,7 +907,7 @@ async function lookupIdentifier(v){
   S.mode='lookup'; S.records=[];
   $('rows').hidden=true; $('detail').hidden=true;
   const lk=$('lk'); lk.hidden=false;
-  $('filters').hidden=true; const cc=document.querySelector('.counts'); if(cc) cc.hidden=true;
+  $('filters').style.display='none'; const cc=document.querySelector('.counts'); if(cc) cc.style.display='none';
   $('termTitle').textContent='lookup · '+v; $('termCount').textContent='';
   let data;
   try{ data=await loadLookup(); }
