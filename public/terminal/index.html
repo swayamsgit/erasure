@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>erasure — terminal</title>
+<style>
+:root{
+  --bg:#040705; --bg2:#06100A; --fg:#5CFF9D; --fg-dim:#2E9E5E; --fg-dimmer:#1B5C39;
+  --amber:#FFB020; --red:#FF4433; --line:#0E2A1B;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;text-shadow:0 0 6px rgba(92,255,157,.22)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:80;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 1px,transparent 1px 3px);opacity:.55}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:81;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.75))}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 28px 90px;position:relative;z-index:2}
+.bar{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--fg-dim);font-size:11px;letter-spacing:.06em}
+.bar b{color:var(--fg);font-weight:500}
+h1{font-size:13px;font-weight:400;margin:22px 0 4px;color:var(--fg-dim);letter-spacing:.08em}
+.big{font-size:30px;letter-spacing:-.01em;margin:0 0 2px;color:#B6FFD2}
+.prompt{color:var(--fg-dim)}
+.cmd{color:#C9FFDF}
+.out{color:var(--fg-dim);white-space:pre-wrap}
+.ok{color:var(--fg)}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+.dim{color:var(--fg-dimmer)}
+.block{margin:14px 0 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:6px}
+.tbl td{padding:1px 10px 1px 0;vertical-align:top;font-size:12.5px}
+.tbl td.sys{color:var(--fg-dim);width:110px}
+.tbl td.n{text-align:right;width:70px;color:var(--fg)}
+.tbl td.note{color:var(--fg-dimmer);font-size:11px}
+.rec{display:grid;grid-template-columns:64px 132px 1fr;gap:8px;font-size:12px;padding:1px 0;color:var(--fg-dim)}
+.rec .v{color:var(--fg)}
+.rec .v.DESTROY{color:var(--red)}
+.rec .v.RETAIN{color:#9BE8B9}
+.rec .v.SUPPRESS,.rec .v.ASK{color:var(--amber)}
+.rec .tb{color:var(--fg-dimmer)}
+.rec .sm{color:#A8E9C2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{margin:10px 0;color:var(--fg-dim);font-size:12px;white-space:pre}
+.meter .d{color:var(--red)}
+.meter .p{color:var(--fg-dimmer)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;animation:blink 1s steps(2) infinite;box-shadow:0 0 10px rgba(92,255,157,.6)}
+@keyframes blink{50%{opacity:0}}
+input.line{background:transparent;border:0;border-bottom:1px solid var(--fg-dimmer);color:var(--fg);font-family:var(--mono);font-size:13px;outline:none;padding:2px 0;min-width:320px;text-shadow:inherit}
+input.line:focus{border-bottom-color:var(--fg)}
+button.term{background:transparent;border:1px solid var(--fg-dim);color:var(--fg);font-family:var(--mono);font-size:12px;padding:6px 12px;cursor:pointer;letter-spacing:.04em}
+button.term:hover{background:rgba(92,255,157,.1);border-color:var(--fg)}
+button.term[disabled]{opacity:.35;cursor:not-allowed}
+button.term.red{border-color:var(--red);color:var(--red)}
+button.term.red:hover{background:rgba(255,68,51,.12)}
+.box{border:1px solid var(--line);padding:14px 16px;margin-top:12px;background:rgba(6,16,10,.6)}
+.hr{border-top:1px dashed var(--line);margin:12px 0}
+.hidden{display:none}
+.kv{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--fg-dim)}
+.kv b{color:var(--fg);font-weight:400}
+.foot{color:var(--fg-dimmer);font-size:11px;margin-top:20px}
+.ask{display:inline-flex;gap:6px}
+.ask button{font-family:var(--mono);font-size:10px;background:transparent;border:1px solid var(--fg-dimmer);color:var(--fg-dim);padding:1px 6px;cursor:pointer}
+.ask button.sel{background:var(--fg);color:#031;border-color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span><b>erasure</b> v1.0 · arcadia data protection desk</span><span id="barRight">session — · gate armed</span></div>
+
+  <section id="v-intake">
+    <h1>erasure request · dpdp act 2023 §12</h1>
+    <div class="big">Ananya Rao</div>
+    <div class="out dim">subject record loaded · 4 systems in scope · 98,377 rows</div>
+
+    <div class="block">
+      <div class="prompt">$ <span class="cmd">erasure hunt</span> <span class="dim">--name "Ananya Rao" --email ananya.rao@gmail.com</span></div>
+      <div class="out">  identifiers: 2 emails · 2 phones · 3 name forms</div>
+      <div class="out dim">  a name alone is not an identity. strong identifiers only.</div>
+    </div>
+
+    <div class="block">
+      <button class="term" id="btnHunt">run hunt ↵</button>
+      <span class="dim">  press enter</span>
+    </div>
+  </section>
+
+  <section id="v-hunt" class="hidden">
+    <h1 id="hHead">hunt · request —</h1>
+    <div class="big" id="hName">Ananya Rao</div>
+    <div class="block" id="hTrace"></div>
+    <div class="block" id="hFeed"></div>
+    <div class="meter" id="hMeter"></div>
+    <div class="block"><button class="term" id="btnPlan">build plan ↵</button> <span class="dim" id="hNote"></span></div>
+  </section>
+
+  <section id="v-gate" class="hidden">
+    <h1 id="gHead">plan · request —</h1>
+    <div class="big" id="gTitle">275 records to destroy</div>
+    <div class="out" id="gSum"></div>
+    <div class="box">
+      <div class="kv"><span>plan hash</span><b id="gHash">—</b></div>
+      <div class="hr"></div>
+      <div class="out">this is irreversible. type a name and the word to arm the gate.</div>
+      <div style="margin-top:8px">operator: <input class="line" id="operator" placeholder="full name" autocomplete="off" spellcheck="false"/></div>
+      <div style="margin-top:8px">confirm:  <input class="line" id="confirm" placeholder="type DESTROY" autocomplete="off" spellcheck="false" style="min-width:200px"/></div>
+      <div style="margin-top:12px"><button class="term red" id="btnSign" disabled>execute erasure ↵</button> <span class="bad" id="gErr"></span></div>
+    </div>
+    <div class="block" id="gList"></div>
+  </section>
+
+  <section id="v-receipt" class="hidden">
+    <h1 id="rHead">receipt · request —</h1>
+    <div class="big">erasure complete</div>
+    <div class="block" id="rBody"></div>
+    <div class="block" id="rChecks"></div>
+    <div class="block"><button class="term" id="btnAgain">new request ↵</button> <button class="term" id="btnRestore">simulate restore</button> <span class="dim" id="restoreNote"></span></div>
+  </section>
+
+  <div class="foot">synthetic dataset · no real person represented · every step is a real query against a real store</div>
+</div>
+<script src="/core.js"></script>
+<script src="/terminal/theme.js"></script>
+</body>
+</html>

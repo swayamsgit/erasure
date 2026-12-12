@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ERASURE — signal</title>
+<style>
+:root{
+  --bg:#0A0A0A; --panel:#101010; --fg:#F2F1EC; --dim:#7A7A74; --dim2:#3E3E3A;
+  --red:#FF3B00; --amber:#FFC24B; --grey:#5E5E5A; --line:#1E1E1C;
+  --sans:'Inter Tight',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+.lbl{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line)}
+.top .mark{font-weight:800;letter-spacing:-.02em;font-size:16px;text-transform:uppercase}
+.top .mark i{color:var(--red);font-style:normal}
+.top .r{display:flex;gap:22px;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
+.wrap{padding:26px 28px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:18px}
+.hero .sub{font-size:13px;letter-spacing:.02em;color:var(--dim);margin-bottom:8px}
+.hero h1{margin:0;font-size:clamp(64px,9vw,132px);line-height:.82;letter-spacing:-.055em;font-weight:800}
+.hero h1 span{color:var(--red)}
+.hero .name{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
+.stats{display:flex;gap:0;border:1px solid var(--line)}
+.stat{padding:14px 18px;border-right:1px solid var(--line);min-width:110px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--mono);font-size:24px;font-weight:400;letter-spacing:-.03em}
+.stat span{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.stat.red b{color:var(--red)}
+.wall{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(17px,1fr));gap:3px}
+.cell{aspect-ratio:1/1;background:#191919;transition:background .25s ease,transform .25s ease}
+.cell.DESTROY{background:var(--red)}
+.cell.PSEUDONYMIZE{background:var(--grey)}
+.cell.RETAIN{background:var(--fg)}
+.cell.SUPPRESS{background:var(--amber)}
+.cell.ASK{background:transparent;border:1px solid var(--amber)}
+.cell.dead{background:#141414!important;transform:scale(.82)}
+.legend{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.legend .k{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.legend .sw{width:10px;height:10px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;margin-top:26px;align-items:start}
+.panel{border:1px solid var(--line);padding:18px;background:var(--panel)}
+.panel h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.panel p{margin:6px 0 12px;font-size:12.5px;line-height:1.5;color:#B7B7B0}
+.btn{width:100%;padding:15px;border:0;background:var(--fg);color:#0A0A0A;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:-.01em;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#FF4F1A}
+.btn[disabled]{background:#242422;color:#6A6A64;cursor:not-allowed}
+input{width:100%;background:#0A0A0A;border:1px solid var(--line);color:var(--fg);font-family:var(--mono);font-size:12px;padding:10px;outline:none}
+input:focus{border-color:var(--red)}
+.hash{font-family:var(--mono);font-size:8.5px;color:var(--dim2);word-break:break-all;margin:10px 0;line-height:1.6}
+.hold{position:relative;overflow:hidden}
+.hold .fill{position:absolute;inset:0;width:0;background:rgba(0,0,0,.45)}
+.hold span{position:relative;z-index:2}
+.planlist{max-height:300px;overflow:auto;border-top:1px solid var(--line);margin-top:14px}
+.pl{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:6px 0;border-bottom:1px solid #161616;font-size:11.5px;align-items:baseline}
+.pl .s{font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.pl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#D8D8D2}
+.pl .r{font-family:var(--mono);font-size:8.5px;color:var(--dim2)}
+.checks .ck{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #161616;font-size:12px;color:#C8C8C2}
+.ck b{font-family:var(--mono);font-weight:400;color:#fff}
+.ck .ok{color:#5BE49B;font-family:var(--mono);font-size:10px;margin-right:8px}
+.ck .bad{color:var(--red);font-family:var(--mono);font-size:10px;margin-right:8px}
+.hidden{display:none!important}
+.foot{margin-top:22px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">Erasure<i>.</i></div>
+  <div class="r"><span id="tReq">NO REQUEST</span><span id="tState">GATE ARMED</span></div>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="sub" id="heroSub">Every place this person exists, one cell each.</div>
+      <h1 id="heroNum">675<span>.</span></h1>
+      <div class="name" id="heroName">Ananya Rao</div>
+    </div>
+    <div class="stats">
+      <div class="stat red"><b id="sDestroy">0</b><span>destroy</span></div>
+      <div class="stat"><b id="sPseudo">0</b><span>pseudonymise</span></div>
+      <div class="stat"><b id="sRetain">0</b><span>retain</span></div>
+      <div class="stat"><b id="sSuppress">0</b><span>suppress</span></div>
+    </div>
+  </div>
+
+  <div class="wall" id="wall"></div>
+  <div class="legend" id="legend"></div>
+
+  <div class="bottom">
+    <div>
+      <div class="panel" id="pIntake">
+        <div class="lbl">Request · DPDP Act 2023 s.12</div>
+        <h3 style="margin-top:8px">One person. Four systems. One signature.</h3>
+        <p>The agent queries the CRM, the warehouse, the log store and the sealed backups, classifies every record it finds against 13 retention rules, and stops with its hand over the delete. Nothing is destroyed without a named human.</p>
+        <button class="btn red" id="btnHunt" style="margin-top:6px">Run the hunt</button>
+      </div>
+      <div class="panel hidden" id="pPlan">
+        <div class="lbl" id="planLbl">Plan</div>
+        <h3 id="planTitle" style="margin-top:8px">Destroy 275 records</h3>
+        <p id="planText"></p>
+        <div class="planlist" id="planList"></div>
+      </div>
+      <div class="panel hidden" id="pReceipt">
+        <div class="lbl">Receipt</div>
+        <h3 style="margin-top:8px">Erasure complete</h3>
+        <div class="checks" id="rChecks"></div>
+        <p id="rNote" style="margin-top:12px"></p>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel" id="gate">
+        <div class="lbl">The gate</div>
+        <h3 id="gateTitle" style="margin-top:8px">Nothing moves yet</h3>
+        <p id="gateText">Run the hunt to see what this person's life looks like across four systems.</p>
+        <div class="hash" id="gateHash">PLAN HASH · —</div>
+        <input id="operator" placeholder="operator name" autocomplete="off" spellcheck="false"/>
+        <button class="btn red hold" id="btnSign" style="margin-top:10px" disabled><span class="fill" id="holdFill"></span><span id="signLabel">Hold to destroy</span></button>
+        <div class="lbl" id="gateErr" style="margin-top:10px;color:#FF6A4A"></div>
+      </div>
+      <div class="panel hidden" id="pAfter">
+        <div class="lbl">After</div>
+        <h3 style="margin-top:8px">0 live copies</h3>
+        <div class="checks" id="aChecks"></div>
+        <button class="btn" id="btnAgain" style="margin-top:12px">Run another request</button>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Arcadia Living · synthetic dataset · no real person represented</div>
+</div>
+<script src="/core.js"></script>
+<script src="/signal/theme.js"></script>
+</body>
+</html>

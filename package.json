@@ -7,6 +7,6 @@
   "scripts": {
     "start": "node --experimental-sqlite server.js",
     "seed": "node --experimental-sqlite lib/seed.js",
-    "test": "node --experimental-sqlite --test test/"
+    "test": "node --experimental-sqlite --test test/run.js"
   }
 }
