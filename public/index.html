@@ -122,7 +122,16 @@ footer{padding:34px 0 46px;border-top:1px solid var(--ink);font-size:11px;opacit
   .facts table td{font-size:9px;padding:1.5px 0}
   .stage{height:min(58vh,560px);right:6%}
   .word{left:50%;top:30%;transform:translate(-50%,-50%);font-size:clamp(46px,11vw,96px)}
-  .side{display:none}
+  .side{display:block;left:0;right:0;top:auto;bottom:58px;width:auto;max-width:none;padding:0 26px}
+  .term{position:static;left:auto;right:auto;bottom:auto;max-height:none;background:rgba(5,6,10,.94)}
+  .tlog{max-height:196px;overflow:hidden;font-size:10px}
+  .tl.st{font-size:11px;margin-top:6px}
+  .tbar{padding:6px 10px}
+  .tfoot{padding:6px 10px 7px}
+  .tlink{padding:0 10px 8px}
+  .facts{display:none}
+  .word{left:26px!important;top:12%!important;transform:none!important;font-size:clamp(40px,9vw,68px)!important}
+  .stage{opacity:.62}
   .tl2{left:20px;top:110px;font-size:9.5px}
   .steps{grid-template-columns:1fr 1fr}
   .step{border-bottom:1px solid var(--ink)}
@@ -209,7 +218,7 @@ header,section{position:relative;z-index:2}
 .blk{background:transparent!important}
 .side{background:transparent!important;border-left:1px solid rgba(150,225,255,.22)!important}
 .blk{border-right:1px solid rgba(150,225,255,.28)!important;border-bottom:1px solid rgba(150,225,255,.28)!important}
-.word{color:#EAFBFF!important;text-shadow:0 0 26px rgba(88,231,255,.34),0 0 70px rgba(88,231,255,.12);left:26px!important;top:36%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.96;letter-spacing:.03em}
+.word{color:#EAFBFF!important;text-shadow:0 0 22px rgba(5,6,10,.98),0 0 44px rgba(5,6,10,.92),0 0 90px rgba(5,6,10,.8),0 0 26px rgba(88,231,255,.3);left:26px!important;top:34%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.98;letter-spacing:.03em;filter:drop-shadow(0 8px 26px rgba(0,0,0,.85))}
 h2,h3,.num{color:#E4F8FF!important}
 .facts table td{color:#A8CEDB!important}
 .facts table td:last-child{color:#E4F8FF!important}
@@ -326,8 +335,8 @@ section.band{counter-increment:sec}
 
 </style><style>
 /* the right column is a terminal: the product's own session, and a few things you can type into it */
-.side{width:336px;padding:0;justify-content:flex-start;text-align:left;background:transparent!important;border-left:0!important}
-.term{position:absolute;left:20px;right:20px;bottom:96px;max-height:min(560px,calc(100% - 150px));display:flex;flex-direction:column;border:1px solid rgba(215,242,250,.28);
+.side{width:min(352px,34vw);padding:0;justify-content:flex-start;text-align:left;background:transparent!important;border-left:0!important}
+.term{position:absolute;left:26px;right:26px;bottom:96px;max-height:min(560px,calc(100% - 150px));display:flex;flex-direction:column;border:1px solid rgba(215,242,250,.28);
   background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,.86));box-shadow:0 40px 90px -50px rgba(0,0,0,.95),0 0 0 1px rgba(88,231,255,.06) inset;overflow:hidden;backdrop-filter:blur(2px)}
 .term:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(215,242,250,.035) 0 1px,transparent 1px 3px);opacity:.5}
 .tbar{display:flex;align-items:center;gap:9px;padding:8px 11px;border-bottom:1px solid rgba(215,242,250,.2);background:rgba(215,242,250,.04)}
@@ -353,6 +362,27 @@ section.band{counter-increment:sec}
 .tlink{display:block;padding:0 12px 10px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(88,231,255,.8);text-decoration:none}
 .tlink:hover{color:#58E7FF}
 @media (max-width:1100px){.side{width:300px}}
+</style><style>
+/* stacked composition under 1100: the art keeps the top, the terminal takes the foot of the hero */
+@media(max-width:1100px){
+  .side{display:block!important;position:absolute;left:0;right:0;top:auto;bottom:66px;width:auto;max-width:none;padding:0 26px;text-align:left;border-left:0!important}
+  .term{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;max-height:none!important;width:auto}
+  .tlog{max-height:170px;overflow:hidden;font-size:10px;line-height:1.55}
+  .tlog .tl:nth-child(-n+3){display:none}
+  .tl.st{font-size:11px;margin-top:6px}
+  .tbar{padding:6px 10px}
+  .tfoot{padding:6px 10px 7px}
+  .tlink{padding:0 10px 8px}
+  .facts{display:none!important}
+  .stage{opacity:.5!important}
+  .word{left:26px!important;top:11%!important;transform:none!important;font-size:clamp(38px,8.6vw,64px)!important;
+        text-shadow:0 0 18px rgba(5,6,10,1),0 0 40px rgba(5,6,10,.96),0 0 80px rgba(5,6,10,.85)!important}
+  #top{min-height:100vh}
+}
+@media(max-width:700px){
+  .tlog{max-height:150px}
+  .word{font-size:clamp(34px,11vw,52px)!important}
+}
 </style></head><body>
 <div class="field" aria-hidden="true">
   <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
@@ -384,7 +414,6 @@ section.band{counter-increment:sec}
   <div class="heroscrim" aria-hidden="true"></div>
 
   <div class="chrome">
-    <div class="blk"><b>ERASURE</b><span>RIGHT TO BE<br>FORGOTTEN · DPDP §12</span></div>
     <div class="side">
       <div class="term" id="term">
         <div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">erasure · dsr@engine</span></div>
