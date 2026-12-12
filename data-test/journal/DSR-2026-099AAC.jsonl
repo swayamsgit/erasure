@@ -1,7 +1,0 @@
-{"i":0,"phase":"begin","ref":"crm:contacts:C-88213","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":0,"phase":"done","ref":"crm:contacts:C-88213","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":1,"phase":"begin","ref":"crm:contact_emails:E-88213-1","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":1,"phase":"done","ref":"crm:contact_emails:E-88213-1","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":2,"phase":"begin","ref":"crm:contact_emails:E-88213-2","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":2,"phase":"done","ref":"crm:contact_emails:E-88213-2","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}
-{"i":3,"phase":"begin","ref":"crm:contact_phones:P-88213-1","verdict":"DESTROY","at":"2026-12-12T15:45:58.241Z"}

@@ -640,10 +640,10 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
         <h4>Thirteen rules decide <b>what may go.</b></h4>
         <p class="body">An invoice has to be kept for eight years. Proof of consent has to be kept. A record inside an open dispute has to be kept. Analytics can stay if the identifiers are replaced. Sealed backups cannot be edited, so they are marked instead.</p>
         <div class="stats">
-          <div><div class="n">275</div><div class="k">destroy</div></div>
-          <div><div class="n">900</div><div class="k">pseudonymise</div></div>
-          <div><div class="n">37</div><div class="k">retain</div></div>
-          <div><div class="n">1</div><div class="k">ask</div></div>
+          <div><div class="n" id="s-d">—</div><div class="k">destroy</div></div>
+          <div><div class="n" id="s-p">—</div><div class="k">pseudonymise</div></div>
+          <div><div class="n" id="s-r">—</div><div class="k">retain</div></div>
+          <div><div class="n" id="s-a">—</div><div class="k">ask</div></div>
         </div>
         <div class="rules">
           <div class="rl"><span>R-01</span><b>Invoices and tax records</b><i>retain · 8 years</i></div>
@@ -858,7 +858,7 @@ async function buildPlan(){
   try{ p=await Core.plan(S.hunt.requestId,S.decisions); }
   catch(e){ status('plan failed'); if(window.FX) FX('the plan could not be built', e.message+'. Nothing is signed until a plan exists.', {label:'run the hunt again',run:runHunt}); return; }
   S.plan=p;
-  $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
+  $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;['s-d','s-p','s-r','s-a'].forEach(function(id,k){var el=$(id);if(el)el.textContent=p.counts[['DESTROY','PSEUDONYMIZE','RETAIN','ASK'][k]];});
   status(`plan locked · ${p.counts.DESTROY} records to delete · ${p.unresolved} waiting on you`);
   refreshGate();
   toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} to delete · ${p.counts.PSEUDONYMIZE} with identifiers replaced · ${p.counts.RETAIN} the law keeps · ${p.counts.SUPPRESS} marked in backups · ${p.counts.ASK} waiting on you`);
