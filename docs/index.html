@@ -218,7 +218,7 @@ header,section{position:relative;z-index:2}
 .blk{background:transparent!important}
 .side{background:transparent!important;border-left:1px solid rgba(150,225,255,.22)!important}
 .blk{border-right:1px solid rgba(150,225,255,.28)!important;border-bottom:1px solid rgba(150,225,255,.28)!important}
-.word{color:#EAFBFF!important;text-shadow:0 0 22px rgba(5,6,10,.98),0 0 44px rgba(5,6,10,.92),0 0 90px rgba(5,6,10,.8),0 0 26px rgba(88,231,255,.3);left:26px!important;top:34%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.98;letter-spacing:.03em;filter:drop-shadow(0 8px 26px rgba(0,0,0,.85))}
+.word{color:#EAFBFF!important;z-index:6!important;text-shadow:0 0 22px rgba(5,6,10,.98),0 0 44px rgba(5,6,10,.92),0 0 90px rgba(5,6,10,.8),0 0 26px rgba(88,231,255,.3);left:26px!important;top:34%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.98;letter-spacing:.03em;filter:drop-shadow(0 8px 26px rgba(0,0,0,.85))}
 h2,h3,.num{color:#E4F8FF!important}
 .facts table td{color:#A8CEDB!important}
 .facts table td:last-child{color:#E4F8FF!important}
@@ -483,7 +483,8 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
         text-shadow:0 0 14px #05060A,0 0 26px #05060A,0 0 46px #05060A,0 0 70px rgba(5,6,10,.95)!important}
   .word:before{content:"";position:absolute;left:-18px;top:-14px;right:-40px;bottom:-14px;z-index:-1;
         background:radial-gradient(120% 140% at 20% 50%,rgba(5,6,10,.92),rgba(5,6,10,.55) 55%,rgba(5,6,10,0) 78%)}
-  .stage{opacity:.42!important}
+  /* the figure is solid now, so it carries the hero instead of sitting back at 42% */
+  .stage{opacity:.9!important}
   /* the receipt table is part of the page, so it stays on a phone: same table,
      moved into the empty space under the wordmark and set smaller */
   .facts{display:block!important;left:16px!important;top:132px!important;bottom:auto!important;width:206px!important}
@@ -823,7 +824,26 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
     for(let i=0;i<dd.length;i+=4){
       dd[i]=Math.max(0,(dd[i]-FL)*SC)|0; dd[i+1]=Math.max(0,(dd[i+1]-FL)*SC)|0; dd[i+2]=Math.max(0,(dd[i+2]-FL)*SC)|0;
     }
+    // solid form: the silhouette comes from luminance as a hard mask, then one flat colour.
+    // The photographic shading is thrown away, so the figure reads as a single solid fill.
+    for(let i=0;i<dd.length;i+=4){
+      const L=(dd[i]*0.28+dd[i+1]*0.62+dd[i+2]*0.10)/255;
+      const a=Math.max(0,Math.min(1,(L-0.055)/0.045));
+      dd[i+3]=Math.round(a*255);
+    }
     sc.putImageData(idat,0,0);
+    // close the gaps: average the mask down and back up so the form reads as one mass
+    const m1=document.createElement('canvas'); m1.width=Math.max(8,Math.round(s.width/5)); m1.height=Math.max(8,Math.round(s.height/5));
+    const m1c=m1.getContext('2d'); m1c.drawImage(s,0,0,m1.width,m1.height);
+    // hard edge: anything the form touches becomes solid, so no shading shows through
+    const m1d=m1c.getImageData(0,0,m1.width,m1.height), m1p=m1d.data;
+    for(let i=0;i<m1p.length;i+=4){ const a=m1p[i+3]; m1p[i+3]=a>26?255:0; }
+    m1c.putImageData(m1d,0,0);
+    const m2=document.createElement('canvas'); m2.width=s.width; m2.height=s.height;
+    const m2c=m2.getContext('2d'); m2c.imageSmoothingEnabled=true; m2c.drawImage(m1,0,0,s.width,s.height);
+    m2c.globalCompositeOperation='source-in'; m2c.fillStyle='#58E7FF'; m2c.fillRect(0,0,s.width,s.height);
+    s.width=s.width; s.getContext('2d').drawImage(m2,0,0);
+    sc.globalCompositeOperation='source-over';
     sc.globalCompositeOperation='destination-out';
     const fg=sc.createLinearGradient(0,0,96,0);
     fg.addColorStop(0,'rgba(0,0,0,1)'); fg.addColorStop(1,'rgba(0,0,0,0)');
@@ -847,17 +867,6 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
     const band=H*(0.52+0.10*Math.sin(t*0.115));
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,H);
-    if(base){
-      ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.95;
-      ctx.drawImage(base,ox,oy,dw,dh);
-      ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
-      // the band eats into the still as it passes, so the form visibly comes apart
-      const g=ctx.createLinearGradient(0,band-H*0.10,0,band+H*0.20);
-      g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.45,'rgba(0,0,0,.62)'); g.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.globalCompositeOperation='destination-out';
-      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-      ctx.globalCompositeOperation='source-over';
-    }
 
     bx.clearRect(0,0,W,H); bx.globalCompositeOperation='lighter';
     for(let n=0;n<ps.length;n++){
@@ -898,6 +907,8 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
     ctx.globalAlpha=0.22;
     ctx.drawImage(buf,0,0,W,H);
     ctx.filter='none'; ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    // the figure itself stays whole and solid; only the field around it comes apart
+    if(base){ ctx.drawImage(base,ox,oy,dw,dh); }
     if(!reduce) requestAnimationFrame(draw);
   }
 
