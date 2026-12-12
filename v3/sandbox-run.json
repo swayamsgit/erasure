@@ -1,0 +1,54 @@
+{
+ "where": "trueforge sandbox (daytona provider)",
+ "sessionId": "01m9ndsewkq4w8n1mz11yw0rcm",
+ "turnId": "01m9ndxdw4fxnwp4ks1jv1x78q",
+ "host": "8dc7382a-1dd4-4f7a-88b0-ef1f5f342769",
+ "node": "v22.14.0",
+ "cwd": "/home/trueforge/erasure",
+ "operator": "Swayams Mohanty",
+ "requestId": "DSR-2026-2AF3EA",
+ "planHash": "ff4c40b9e02d36838a99adfe3259256536fc3a00667e75fdc70f216476284235",
+ "recordsFound": 1591,
+ "unresolvedAfterOperator": 0,
+ "ok": true,
+ "status": "completed",
+ "totals": {
+  "destroyed": 651,
+  "pseudonymized": 900,
+  "suppressed": 3,
+  "retained": 37
+ },
+ "systems": {
+  "crm": {
+   "destroyed": 23,
+   "pseudonymized": 0,
+   "suppressed": 0,
+   "retained": 9
+  },
+  "warehouse": {
+   "destroyed": 8,
+   "pseudonymized": 900,
+   "suppressed": 0,
+   "retained": 27
+  },
+  "logs": {
+   "destroyed": 619,
+   "pseudonymized": 0,
+   "suppressed": 0,
+   "retained": 1
+  },
+  "backups": {
+   "destroyed": 1,
+   "pseudonymized": 0,
+   "suppressed": 3,
+   "retained": 0
+  }
+ },
+ "verification": {
+  "residual": 0,
+  "clean": true
+ },
+ "durationMs": 2200,
+ "how": "the harness agent used its sandbox shell tool to clone the engine and run scripts/sandbox-run.js inside the sandbox; the destructive step never ran in the harness process",
+ "recordedAt": "2026-12-12T15:29:00Z"
+}

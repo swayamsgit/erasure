@@ -1,0 +1,49 @@
+{
+  "builtAt": "2026-12-12T13:59:15.735Z",
+  "engine": "lib/gate.js + lib/agent.js",
+  "note": "Every sentence below is the engine's own error string, recorded by running the refusal.",
+  "cases": [
+    {
+      "key": "no-token",
+      "title": "execute with no approval",
+      "claim": "Nothing runs until a named operator signs.",
+      "message": "malformed approval token"
+    },
+    {
+      "key": "plan-drift",
+      "title": "sign one plan, execute another",
+      "claim": "The approval is bound to the exact fingerprint that was signed.",
+      "message": "approval was signed for a different plan"
+    },
+    {
+      "key": "other-operator",
+      "title": "a different person uses the signature",
+      "claim": "Only the person who signed may execute.",
+      "message": "approval was signed by a different operator"
+    },
+    {
+      "key": "expired",
+      "title": "an approval past its ten minutes",
+      "claim": "A signature does not stay valid after its window.",
+      "message": "approval expired"
+    },
+    {
+      "key": "unresolved",
+      "title": "sign with a record still undecided",
+      "claim": "The engine will not guess on an ambiguous record.",
+      "message": "1 unresolved ASK item(s) must be decided before signing"
+    },
+    {
+      "key": "other-request",
+      "title": "an approval from another request",
+      "claim": "A signature belongs to one request and one plan.",
+      "message": "approval signature invalid"
+    },
+    {
+      "key": "replay",
+      "title": "the same approval used twice",
+      "claim": "Single use: the token is spent the moment it works.",
+      "message": "this request has already been executed"
+    }
+  ]
+}

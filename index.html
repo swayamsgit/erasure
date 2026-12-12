@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERASURE — right to be forgotten, executed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="hero.png" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#05060A;--ink:#D7F2FA;--ink2:#9FC6D2;--line:rgba(150,225,255,.16);--line2:rgba(150,225,255,.30);--acc:#58E7FF;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mint);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+
+/* ---------- shared language ---------- */
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.62}
+h2{font-family:'Silkscreen',monospace;font-size:clamp(22px,3vw,38px);line-height:1.06;letter-spacing:.01em;margin:10px 0 14px;max-width:16ch}
+.lede{font-size:14px;max-width:62ch;opacity:.85}
+section.band{border-top:1px solid var(--ink);padding:54px 0 58px;position:relative}
+section.band .grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:64px 100%;opacity:.5;pointer-events:none}
+.rule{height:1px;background:var(--line2)}
+.num{font-family:'Silkscreen',monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+#top{position:relative;height:100svh;min-height:620px;overflow:hidden;border-bottom:1px solid var(--ink)}
+#top .grid{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.55}
+.cross{position:absolute;width:13px;height:13px;opacity:.5}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}
+.cross:before{left:6px;top:0;width:1px;height:13px}
+.cross:after{top:6px;left:0;height:1px;width:13px}
+.word{position:absolute;left:41%;top:42%;transform:translate(-50%,-50%);font-family:'Silkscreen',monospace;font-weight:700;
+  font-size:clamp(58px,9.2vw,140px);letter-spacing:.03em;line-height:.86;color:#07130f;white-space:nowrap;z-index:1;
+  animation:drift 18s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50.5%,-51.4%)}}
+.stage{position:absolute;right:23%;bottom:0;height:min(62vh,640px);aspect-ratio:960/812;z-index:2}
+.stage img{width:100%;height:100%;display:block;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.006)}}
+.shards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.shard{position:absolute;background-image:url(v3/img/figure.png);background-repeat:no-repeat;opacity:0}
+.chrome{position:absolute;inset:0;z-index:4;pointer-events:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.blk{position:absolute;left:0;top:0;width:186px;height:98px;background:var(--mint);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.blk b{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:.06em}
+.blk span{opacity:.6;font-size:9.5px;line-height:1.5}
+.tl2{position:absolute;left:206px;top:24px;line-height:1.75;opacity:.62;font-size:10.5px}
+/* left facts column: fills the field with the real run */
+.facts{position:absolute;left:26px;bottom:100px;width:336px;z-index:3}
+.facts .cap{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.facts table{width:100%;border-collapse:collapse;font-size:11px}
+.facts td{padding:4px 0;border-bottom:1px solid var(--line)}
+.facts td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.facts .k{opacity:.62}
+.gatepill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;border:1px solid var(--ink);padding:5px 9px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.gatepill i{width:6px;height:6px;background:var(--acc);border-radius:50%}
+.side{position:absolute;top:0;right:0;bottom:74px;width:268px;background:var(--mint);border-left:1px solid var(--ink);padding:26px 26px 54px;display:flex;flex-direction:column;justify-content:center;text-align:right;z-index:5}
+.side .meta{position:absolute;top:22px;right:26px;left:26px;opacity:.72;line-height:1.75;font-size:11px}
+.side p{font-size:12.5px;line-height:1.65;margin-bottom:14px;opacity:.85}
+.side p:first-of-type{opacity:1}
+.side .toapp{position:absolute;left:26px;right:26px;bottom:18px;font-size:9.5px;letter-spacing:.12em;opacity:.6;text-decoration:none;text-align:right}
+.side .toapp:hover{opacity:1}
+.bot{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--mint);z-index:6}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-family:'Silkscreen',monospace;font-size:30px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.count span{font-size:10px;letter-spacing:.14em;opacity:.6}
+.run{pointer-events:auto;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--mint);border:0;padding:15px 26px;cursor:pointer}
+.run:hover{background:#0d221c}
+.ticks{display:flex;gap:3px;align-items:center}
+.ticks i{width:3px;height:14px;background:var(--ink);opacity:.18}
+.ticks i.on{opacity:1}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);margin-top:26px}
+.step{padding:18px 16px 20px;border-right:1px solid var(--ink);min-height:190px;display:flex;flex-direction:column;gap:8px}
+.step:last-child{border-right:0}
+.step .n{font-family:'Silkscreen',monospace;font-size:11px;opacity:.55}
+.step h3{font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.step p{font-size:11.5px;opacity:.78;line-height:1.55}
+.step .v{margin-top:auto;font-size:11px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:8px}
+.step .v b{font-family:'Silkscreen',monospace;font-size:15px;font-weight:400}
+
+/* ---------- systems table ---------- */
+.sys{width:100%;border-collapse:collapse;margin-top:24px;font-size:12px}
+.sys th{text-align:left;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding:0 10px 8px 0;border-bottom:1px solid var(--ink)}
+.sys td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sys td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:'Silkscreen',monospace;font-size:14px}
+.sys .eng{opacity:.6;font-size:10.5px;display:block;margin-top:2px}
+
+/* ---------- gate ---------- */
+.gate{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--ink);margin-top:26px}
+.gate .l{padding:24px;border-right:1px solid var(--ink)}
+.gate .r{padding:24px;background:var(--ink);color:var(--mint)}
+.gate .r .k{opacity:.6}
+.refuse{list-style:none;margin-top:14px}
+.refuse li{padding:9px 0;border-top:1px solid var(--line);font-size:11.5px;display:flex;gap:10px}
+.refuse li b{font-family:'Silkscreen',monospace;font-weight:400;font-size:10px;letter-spacing:.06em;color:var(--acc);min-width:52px}
+.hashed{font-family:'Silkscreen',monospace;font-size:12px;word-break:break-all;line-height:1.7}
+.gate .r .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(198,243,225,.22);padding:9px 0;font-size:11.5px}
+.gate .r .row:last-child{border-bottom:0}
+
+/* ---------- proof ---------- */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:24px}
+.proof div{padding:20px;border-right:1px solid var(--ink)}
+.proof div:last-child{border-right:0}
+.proof .big{font-family:'Silkscreen',monospace;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.proof .lab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.links a{border:1px solid var(--ink);padding:11px 16px;text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.links a:hover{background:var(--ink);color:var(--mint)}
+
+/* ---------- harness ---------- */
+.harness{border:1px solid var(--ink);margin-top:24px;background:var(--ink);color:var(--mint);padding:0}
+.harness .hd{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(198,243,225,.22);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.harness ol{list-style:none;padding:8px 0}
+.harness li{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:9px 16px;font-size:11.5px;border-bottom:1px solid rgba(198,243,225,.1)}
+.harness li:last-child{border-bottom:0}
+.harness li .t{opacity:.6;text-transform:uppercase;letter-spacing:.1em;font-size:9.5px}
+footer{padding:34px 0 46px;border-top:1px solid var(--ink);font-size:11px;opacity:.7}
+
+@media(max-width:1100px){
+  .facts{display:block;left:18px;bottom:20px;width:238px;font-size:9px}
+  .facts .cap{font-size:8px;margin-bottom:6px}
+  .facts table td{font-size:9px;padding:1.5px 0}
+  .stage{height:min(58vh,560px);right:6%}
+  .word{left:50%;top:30%;transform:translate(-50%,-50%);font-size:clamp(46px,11vw,96px)}
+  .side{display:block;left:0;right:0;top:auto;bottom:58px;width:auto;max-width:none;padding:0 26px}
+  .term{position:static;left:auto;right:auto;bottom:auto;max-height:none;background:rgba(5,6,10,.94)}
+  .tlog{max-height:196px;overflow:hidden;font-size:10px}
+  .tl.st{font-size:11px;margin-top:6px}
+  .tbar{padding:6px 10px}
+  .tfoot{padding:6px 10px 7px}
+  .tlink{padding:0 10px 8px}
+  .facts{display:none}
+  .word{left:26px!important;top:12%!important;transform:none!important;font-size:clamp(40px,9vw,68px)!important}
+  .stage{opacity:.62}
+  .tl2{left:20px;top:110px;font-size:9.5px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--ink)}
+  .gate,.proof{grid-template-columns:1fr}
+  .proof div{border-right:0;border-bottom:1px solid var(--ink)}
+}
+
+/* motion: a slow turn of the head and a light sweeping the gloss */
+@media (prefers-reduced-motion: no-preference){
+  .stage img{animation:turn 26s cubic-bezier(.4,0,.6,1) infinite,breathe 9s ease-in-out infinite}
+  .stage:after{content:"";position:absolute;inset:-6% -14%;z-index:3;pointer-events:none;
+    background:linear-gradient(104deg,transparent 34%,rgba(240,255,250,.20) 46%,rgba(240,255,250,.06) 53%,transparent 62%);
+    mix-blend-mode:soft-light;animation:sweep 13s ease-in-out infinite}
+}
+@keyframes turn{
+  0%,100%{transform:translateX(0) rotate(0deg) scale(1.004)}
+  35%{transform:translateX(-7px) rotate(-.55deg) scale(1.012)}
+  70%{transform:translateX(4px) rotate(.35deg) scale(1.006)}
+}
+@keyframes sweep{0%,100%{opacity:.25;transform:translateX(-9%)}50%{opacity:.75;transform:translateX(9%)}}
+@media (prefers-reduced-motion: reduce){ .stage img{animation:none} }
+
+/* ---- section headings in a legible pixel face ---- */
+h2{font-family:'Silkscreen',monospace!important;font-weight:700;letter-spacing:.01em;font-size:clamp(24px,2.6vw,36px);line-height:1.06;max-width:22ch}
+.num{font-family:'Silkscreen',monospace!important}
+
+/* ---- chromatic halftone light ---- */
+.stage img{opacity:.30;filter:brightness(1.5) contrast(1.02)}
+.stage .lit{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:1;
+  background-image:
+    radial-gradient(58% 52% at 52% 46%,rgba(6,17,14,.62),rgba(6,17,14,.18) 62%,transparent 78%),
+    linear-gradient(100deg,#8DF9FF 0%,#B9FF52 22%,#FFC63F 42%,#FF7A18 62%,#FF2D2D 80%,#8DF9FF 100%);
+  background-size:100% 100%,180% 100%;background-position:0 0,0% 50%;
+  -webkit-mask-image:url(v3/img/figure.png),repeating-radial-gradient(circle at 50% 50%,#000 0 2.1px,transparent 2.2px 6px);
+  mask-image:url(v3/img/figure.png),repeating-radial-gradient(circle at 50% 50%,#000 0 2.1px,transparent 2.2px 6px);
+  -webkit-mask-size:contain,6px 6px;mask-size:contain,6px 6px;
+  -webkit-mask-repeat:no-repeat,repeat;mask-repeat:no-repeat,repeat;
+  -webkit-mask-position:center bottom,0 0;mask-position:center bottom,0 0;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+/* the same light on the run-facts band, as a thin lit edge */
+.facts .litband{position:absolute;left:0;right:0;top:-12px;height:8px;pointer-events:none;opacity:.95;
+  background-image:linear-gradient(100deg,#8DF9FF,#B9FF52,#FFC63F,#FF7A18,#FF2D2D,#8DF9FF);
+  background-size:180% 100%;
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5.5px);
+  mask-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5.5px)}
+@media (prefers-reduced-motion: no-preference){
+  .stage .lit{animation:chroma 26s linear infinite}
+  .facts .litband{animation:chromaband 22s linear infinite}
+}
+@keyframes chroma{0%{background-position:0% 50%}100%{background-position:180% 50%}}
+@keyframes chromaband{0%{background-position:0% 0}100%{background-position:180% 0}}
+
+/* ---- chromatic field ground, everything else unchanged ---- */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#000}
+.field .b{position:absolute;display:block;border-radius:50%;filter:blur(120px);opacity:.08;mix-blend-mode:screen;will-change:transform}
+.b1{width:58vw;height:58vw;left:-18vw;top:-22vw;background:radial-gradient(circle,#1230FF 0%,rgba(18,48,255,.26) 40%,transparent 66%)}
+.b2{width:34vw;height:34vw;right:6vw;top:-14vw;background:radial-gradient(circle,#00D5FF 0%,rgba(0,213,255,.12) 40%,transparent 66%)}
+.b3{width:44vw;height:44vw;right:-16vw;bottom:-20vw;background:radial-gradient(circle,#0A2AFF 0%,rgba(10,42,255,.20) 40%,transparent 66%)}
+.b4{width:26vw;height:26vw;left:44vw;bottom:-16vw;background:radial-gradient(circle,#FF7A1F 0%,rgba(255,122,31,.08) 40%,transparent 66%)}
+.b5{width:30vw;height:30vw;left:-18vw;bottom:-22vw;background:radial-gradient(circle,#0B3BFF 0%,rgba(11,59,255,.12) 40%,transparent 68%)}
+.latticeover{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+  background-image:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.6) 0 1px,transparent 1.1px 5px);
+  -webkit-mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%)}
+.grainover{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+.scrim{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.66) 11%,rgba(0,0,0,.12) 24%,transparent 34%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 18%)}
+@media (prefers-reduced-motion: no-preference){
+  .b1{animation:d1 42s ease-in-out infinite alternate}
+  .b2{animation:d2 36s ease-in-out infinite alternate}
+  .b3{animation:d3 48s ease-in-out infinite alternate}
+  .b4{animation:d4 40s ease-in-out infinite alternate}
+  .b5{animation:d1 46s ease-in-out infinite alternate}
+}
+@keyframes d1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(9vw,7vh,0) scale(1.18)}}
+@keyframes d2{0%{transform:translate3d(0,0,0) scale(1.06)}100%{transform:translate3d(-11vw,9vh,0) scale(.94)}}
+@keyframes d3{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-8vw,-9vh,0) scale(1.2)}}
+@keyframes d4{0%{transform:translate3d(0,0,0) scale(1.04)}100%{transform:translate3d(10vw,-7vh,0) scale(.92)}}
+/* ink inverted to pale on dark, layout untouched */
+body{background:#000!important;color:#D7F2FA!important;background-image:none!important}
+header,section{position:relative;z-index:2}
+.facts,.side,.chrome{z-index:6}
+.bottom,footer{z-index:7}
+.blk{background:transparent!important}
+.side{background:transparent!important;border-left:1px solid rgba(150,225,255,.22)!important}
+.blk{border-right:1px solid rgba(150,225,255,.28)!important;border-bottom:1px solid rgba(150,225,255,.28)!important}
+.word{color:#EAFBFF!important;text-shadow:0 0 22px rgba(5,6,10,.98),0 0 44px rgba(5,6,10,.92),0 0 90px rgba(5,6,10,.8),0 0 26px rgba(88,231,255,.3);left:26px!important;top:34%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.98;letter-spacing:.03em;filter:drop-shadow(0 8px 26px rgba(0,0,0,.85))}
+h2,h3,.num{color:#E4F8FF!important}
+.facts table td{color:#A8CEDB!important}
+.facts table td:last-child{color:#E4F8FF!important}
+.gatepill{border-color:rgba(88,231,255,.5)!important;color:#C6F2FF!important}
+.gatepill i{background:#58E7FF!important;box-shadow:0 0 10px rgba(88,231,255,.9)}
+.toapp{color:#58E7FF!important;border-color:rgba(88,231,255,.45)!important}
+button,.run{background:#58E7FF!important;color:#04121A!important;border:0!important}
+.bot .run{font-weight:700;font-size:12px;letter-spacing:.08em;padding:17px 30px;color:#04121A!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 14px 30px -16px rgba(88,231,255,.9);
+  transition:background .18s,box-shadow .2s,transform .12s}
+.bot .run:hover{background:#8AF2FF!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 16px 36px -14px rgba(88,231,255,1)}
+.bot .run:active{transform:translateY(1px)}
+.bot .run[disabled]{cursor:progress;background:#2FA9BF!important;color:#02161C!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.stage img,.stage .lit,.litband{display:none!important}
+.stage{right:0!important;left:18vw!important;bottom:0!important;top:0!important;height:auto!important;width:auto!important;aspect-ratio:auto!important}
+@media(max-width:1100px){.stage{left:8vw!important;bottom:0!important}}
+
+.stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.stage{z-index:3!important}
+.heroart{position:absolute;left:50vw;right:0;top:0;bottom:0;z-index:2;mix-blend-mode:screen;opacity:.14;pointer-events:none;user-select:none}
+.heroart img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.heroscrim{position:absolute;left:18vw;right:0;top:0;bottom:0;z-index:4;pointer-events:none;
+  background:linear-gradient(270deg,#000 0%,#000 21%,rgba(0,0,0,.62) 25.5%,rgba(0,0,0,.12) 29%,transparent 33%)}
+@media(max-width:1100px){.heroart,.heroscrim{left:8vw;bottom:0}}
+.stage{filter:none!important}
+/* ============ character pass: section chrome ============ */
+body{counter-reset:sec}
+section.band{counter-increment:sec}
+.band .wrap{position:relative}
+.band>.wrap>.eyebrow{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:20px}
+.band>.wrap>.eyebrow::after{content:"SEC " counter(sec) " / 05";margin-left:auto;font-size:9px;letter-spacing:.22em;opacity:.42}
+.cnr{position:absolute;inset:-12px -12px -12px -12px;pointer-events:none;z-index:2}
+.cnr i{position:absolute;width:9px;height:9px;border:0 solid var(--line2)}
+.cnr i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
+.cnr i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
+.cnr i:nth-child(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
+.cnr i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
+.band::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+.cellfield{height:16px;background-image:radial-gradient(rgba(88,231,255,.55) .7px,transparent .8px);background-size:6px 6px;opacity:.4}
+
+/* ============ 01: the five steps as a numbered ladder ============ */
+.steps{display:block;border:0;border-top:1px solid var(--ink);margin-top:26px;position:relative;padding-left:34px}
+.steps::before{content:"";position:absolute;left:3px;top:16px;bottom:16px;width:1px;background:var(--line2)}
+.step{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 196px;gap:4px 20px;align-items:start;
+  grid-template-areas:"n t v" "n p v";
+  padding:18px 0 20px;border-right:0;border-bottom:1px solid var(--line);min-height:0}
+.step .n{grid-area:n}.step h3{grid-area:t}.step p{grid-area:p}.step .v{grid-area:v}
+.step:last-child{border-bottom:0}
+.step::before{content:"";position:absolute;left:-34px;top:24px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 9px rgba(88,231,255,.85)}
+.step .n{font-family:'Silkscreen',monospace;font-size:26px;line-height:1;opacity:.92;padding-top:2px}
+.step h3{font-size:13px;letter-spacing:.16em;margin-bottom:7px}
+.step p{font-size:11.5px;opacity:.78;max-width:62ch;line-height:1.6}
+.step .v{margin-top:0;border-top:0;padding-top:2px;text-align:right;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.step .v b{display:block;font-size:19px;margin-bottom:5px;letter-spacing:0}
+
+/* ============ 02: four systems as four panels ============ */
+.sysgrid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:24px}
+.syspanel{position:relative;padding:18px 16px 16px;border-right:1px solid var(--ink)}
+.syspanel:last-child{border-right:0}
+.syspanel .cm{position:absolute;top:9px;right:9px;width:9px;height:9px;border-top:1px solid var(--acc);border-right:1px solid var(--acc);opacity:.85}
+.syspanel .nm{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.syspanel .eng{font-size:10px;opacity:.58;margin-top:3px}
+.syspanel .holds{font-size:11px;opacity:.72;margin-top:12px;line-height:1.5;min-height:50px}
+.syspanel .cts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.syspanel .cts b{font-family:'Silkscreen',monospace;font-size:15px;font-weight:400;display:block;line-height:1.1}
+.syspanel .cts span{display:block;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;opacity:.5;margin-top:3px}
+
+/* ============ 03: the gate as a held strip ============ */
+.hold{display:flex;align-items:center;gap:14px;border:1px solid var(--ink);border-bottom:0;margin-top:26px;padding:13px 18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.hold .hdot{width:7px;height:7px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px rgba(88,231,255,.9);animation:holdpulse 2.6s ease-in-out infinite}
+.hold .hrule{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.hold .hrule::after{content:"";position:absolute;left:0;top:0;height:1px;width:0;background:var(--acc);animation:holdfill 2.2s ease-out .25s forwards}
+.hold .hhash{font-family:'Silkscreen',monospace;font-size:12px;letter-spacing:.02em;text-transform:none;opacity:.95}
+@keyframes holdpulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes holdfill{to{width:62%}}
+.gate{margin-top:0}
+
+/* ============ 04: receipt specimen ============ */
+.spec{border:1px solid var(--ink);border-top:0;margin-top:0}
+.spec .sh{display:flex;justify-content:space-between;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.spec .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 18px 6px}
+/* the markers and the connector sit on their own strip above the text, so the rail
+   never runs through a number, a label or the panel border */
+.spec .node{position:relative;padding:24px 18px 4px 0;min-width:0}
+.spec .node::before{content:"";position:absolute;left:0;top:0;width:7px;height:7px;border:1px solid var(--acc);background:var(--mint);z-index:2}
+.spec .node::after{content:"";position:absolute;left:0;top:3px;right:0;height:1px;background:var(--line2);z-index:1}
+.spec .node:last-child::after{display:none}
+.spec .node b{display:block;font-family:'Silkscreen',monospace;font-size:11px;font-weight:400;padding-left:18px;letter-spacing:.06em}
+.spec .node span{display:block;font-size:10.5px;opacity:.72;padding-left:18px;margin-top:5px;line-height:1.45}
+.spec .node em{display:block;font-style:normal;font-size:10px;opacity:.55;padding-left:18px;margin-top:3px;word-break:normal;overflow-wrap:anywhere;hyphens:none}
+.spec .sla{display:inline-block;margin:6px 18px 16px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.spec .sla:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ============ rules marquee ============ */
+.rules{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:rgba(10,14,20,.5)}
+.rules .rtrack{display:flex;width:max-content;animation:rmarq 42s linear infinite}
+.rules .rtrack span{display:inline-flex;align-items:center;gap:18px;padding:11px 0 11px 26px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.62;white-space:nowrap}
+.rules .rtrack span::after{content:"";width:5px;height:5px;background:var(--acc);opacity:.7}
+@keyframes rmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ reveals ============ */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .step{grid-template-columns:60px minmax(0,1fr);grid-template-areas:"n t" "n p" "n v";gap:4px 14px}
+  .step .v{text-align:left;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+  .step .v b{display:inline-block;margin:0 8px 0 0;font-size:16px}
+  .sysgrid{grid-template-columns:1fr 1fr}
+  .syspanel{border-bottom:1px solid var(--ink)}
+  .spec .chain{grid-template-columns:1fr 1fr;gap:14px 0}
+  /* the chain breaks across rows here, so a rail would run into empty space */
+  .spec .node::after{display:none}
+  .hold{flex-wrap:wrap;gap:8px}
+  .hold .hrule{min-width:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hold .hdot{animation:none;opacity:1}
+  .hold .hrule::after{animation:none;width:62%}
+  .rules .rtrack{animation:none}
+}
+
+
+/* subheadings and labels: no added tracking, matching the console. display headings keep theirs */
+.eyebrow,.facts .cap,.count span,.run,.sys th,.proof .lab,.links a,.harness .hd,.harness li .t,.step h3,.step .v,.syspanel .nm,.syspanel .cts span,.hold,.spec .sh,.spec .sla,.rules .rtrack span,.tt,.tlink,.snow,.gatepill,.side .toapp,.chrome,.blk b,.refuse li b,.spec .node b{letter-spacing:normal!important}
+.band>.wrap>.eyebrow::after{letter-spacing:normal!important}
+</style><style>
+/* the right column is a terminal: the product's own session, and a few things you can type into it */
+.side{width:min(352px,34vw);padding:0;justify-content:flex-start;text-align:left;background:transparent!important;border-left:0!important}
+.term{position:absolute;left:26px;right:26px;bottom:96px;max-height:min(560px,calc(100% - 150px));display:flex;flex-direction:column;border:1px solid rgba(215,242,250,.28);
+  background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,.86));box-shadow:0 40px 90px -50px rgba(0,0,0,.95),0 0 0 1px rgba(88,231,255,.06) inset;overflow:hidden;backdrop-filter:blur(2px)}
+.term:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(215,242,250,.035) 0 1px,transparent 1px 3px);opacity:.5}
+.tbar{display:flex;align-items:center;gap:9px;padding:8px 11px;border-bottom:1px solid rgba(215,242,250,.2);background:rgba(215,242,250,.04)}
+.tdots{display:flex;gap:4px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:rgba(215,242,250,.3)}
+.tdots i:first-child{background:rgba(88,231,255,.7)}
+.tt{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.tlog{flex:1;overflow:hidden;padding:12px 12px 6px;font-size:10.5px;line-height:1.62;letter-spacing:.02em;text-transform:none}
+.tl{white-space:pre-wrap;word-break:break-word;margin-bottom:3px;animation:tl-in .32s ease both}
+.tl .tp,.tfoot .tp{color:#58E7FF;margin-right:5px}
+.tl.o{opacity:.62;padding-left:12px}
+.tl.cm{opacity:.4;font-size:9.5px;letter-spacing:.06em;margin-bottom:8px}
+.tl.st{opacity:.95;padding-left:12px;margin-top:9px;color:#D7F2FA;font-size:12px;line-height:1.55;letter-spacing:0}
+.tl.st:before{content:">";color:#58E7FF;margin-right:6px;opacity:.8}
+.tl.egg{opacity:.8;padding-left:12px;color:#9fe9ff}
+.tl.err{opacity:.8;padding-left:12px;color:#ff9a84}
+@keyframes tl-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.tfoot{display:flex;align-items:center;padding:8px 12px 9px;border-top:1px solid rgba(215,242,250,.18);font-size:10.5px}
+#tin{flex:1;background:none;border:0;outline:none;color:#D7F2FA;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.02em;padding:0;min-width:0}
+#tin::placeholder{color:rgba(215,242,250,.28)}
+.tcaret{width:6px;height:12px;background:#58E7FF;opacity:.85;animation:tcaret 1.05s steps(2,end) infinite;margin-left:3px}
+@keyframes tcaret{50%{opacity:0}}
+.tlink{display:block;padding:0 12px 10px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(88,231,255,.8);text-decoration:none}
+.tlink:hover{color:#58E7FF}
+@media (max-width:1100px){.side{width:300px}}
+</style><style>
+/* stacked composition under 1100: the art keeps the top, the terminal takes the foot of the hero */
+@media(max-width:1100px){
+  .side{display:block!important;position:absolute;left:0;right:0;top:auto;bottom:66px;width:auto;max-width:none;padding:0 26px;text-align:left;border-left:0!important}
+  .term{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;max-height:none!important;width:auto}
+  .tlog{max-height:170px;overflow:hidden;font-size:10px;line-height:1.55}
+  .tlog .tl:nth-child(-n+3){display:none}
+  .tl.st{font-size:11px;margin-top:6px}
+  .tbar{padding:6px 10px}
+  .tfoot{padding:6px 10px 7px}
+  .tlink{padding:0 10px 8px}
+  .stage{opacity:.5!important}
+  .word{left:26px!important;top:11%!important;transform:none!important;font-size:clamp(38px,8.6vw,64px)!important;
+        text-shadow:0 0 18px rgba(5,6,10,1),0 0 40px rgba(5,6,10,.96),0 0 80px rgba(5,6,10,.85)!important}
+  #top{min-height:100vh}
+}
+@media(max-width:700px){
+  .tlog{max-height:150px}
+  .word{font-size:clamp(34px,11vw,52px)!important}
+}
+</style><style>
+/* the five steps run: the rail fills, each step opens in turn, and the whole ladder
+   is laid out and legible whether or not anyone touches it */
+.steps{--on:0}
+.sprog{position:absolute;left:3px;top:16px;bottom:16px;width:1px;background:transparent;overflow:hidden}
+.sprog i{position:absolute;left:0;top:0;width:1px;height:0%;background:linear-gradient(180deg,rgba(88,231,255,.9),rgba(88,231,255,.35));transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.step{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.step .n{transition:color .4s ease,opacity .4s ease}
+.step::before{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,background .4s ease;transform:scale(.8);opacity:.5}
+.step h3{transition:color .4s ease}
+.step p{transition:opacity .4s ease}
+.steps[data-state="run"] .step{opacity:.42}
+.steps[data-state="run"] .step.done{opacity:.72}
+.steps[data-state="run"] .step.on{opacity:1}
+.step.on::before{transform:scale(1.35);opacity:1;box-shadow:0 0 16px rgba(88,231,255,.95)}
+.step.on .n{color:var(--acc)}
+.step.on h3{color:#EAFBFF}
+.step.on p{opacity:.92}
+.step.done::before{opacity:.85;background:rgba(88,231,255,.55)}
+.step[data-i]{cursor:pointer}
+.step[data-i]:hover h3{color:var(--acc)}
+.step.on .v b{animation:sv-pop .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sv-pop{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .step,.step::before,.sprog i{transition:none!important}
+  .step.on .v b{animation:none!important}
+}
+</style><style>
+.snow{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.62}
+.snow .sd{width:5px;height:5px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px rgba(88,231,255,.9);animation:sn-pulse 1.9s ease-in-out infinite}
+@keyframes sn-pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion: reduce){.snow .sd{animation:none}}
+</style><style>
+/* depth through the bands: a ghost numeral, the lattice carried down from the hero,
+   a seam where each section starts, and a scale shift between neighbours */
+section.band{overflow:hidden}
+section.band .grid-bg{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),radial-gradient(rgba(88,231,255,.5) .7px,transparent .8px);background-size:64px 100%,9px 9px;opacity:.55}
+section.band[data-n]::before{content:attr(data-n);position:absolute;right:-1vw;top:.02em;z-index:0;pointer-events:none;
+  font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(140px,23vw,330px);line-height:.78;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(215,242,250,.12);background:none;
+  will-change:transform}
+section.band>.wrap{position:relative;z-index:2}
+section.band::after{opacity:.075}
+section.band:before{transition:transform .1s linear}
+
+/* a seam: the section opens on a lit rule, not a flat border */
+section.band{border-top:0}
+section.band>.seam{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(88,231,255,.55),rgba(215,242,250,.18) 22%,rgba(215,242,250,.06) 70%,transparent);z-index:3}
+section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 12px rgba(88,231,255,.9)}
+
+/* neighbours do not share a scale: 02 and 04 lead, 03 and 05 answer */
+#systems h2{font-size:clamp(32px,4.6vw,64px);line-height:.98;max-width:20ch}
+#gate h2{font-size:clamp(26px,3.1vw,44px);line-height:1.04;max-width:26ch}
+#proof h2{font-size:clamp(30px,4.2vw,58px);line-height:.99;max-width:22ch}
+#harness h2{font-size:clamp(26px,3.1vw,44px);line-height:1.04;max-width:26ch}
+
+/* each band gets its own ground, so the page changes temperature as it goes */
+#systems{background:radial-gradient(120% 90% at 78% 0%,rgba(88,231,255,.05),transparent 62%)}
+#gate{background:radial-gradient(90% 80% at 12% 100%,rgba(88,231,255,.06),transparent 60%)}
+#proof{background:linear-gradient(180deg,rgba(215,242,250,.028),transparent 45%)}
+#harness{background:radial-gradient(80% 70% at 50% 0%,rgba(88,231,255,.05),transparent 55%)}
+
+/* surfaces answer the pointer, so the page does not sit flat */
+.syspanel,.step,.proof>div,.harness .hstep,.receipt,.spec{transition:border-color .3s,background .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.syspanel:hover,.proof>div:hover,.harness .hstep:hover{transform:translateY(-3px);border-color:rgba(88,231,255,.45)!important;box-shadow:0 24px 60px -40px rgba(88,231,255,.55)}
+.syspanel:hover .sn,.proof>div:hover b{color:#EAFBFF}
+.syspanel:hover .cm{opacity:1}
+
+@media(max-width:900px){
+  section.band[data-n]::before{font-size:clamp(110px,34vw,190px);right:-6vw;opacity:.8}
+}
+@media (prefers-reduced-motion: reduce){section.band[data-n]::before{will-change:auto}}
+</style><style>
+/* the light that follows the pointer: a soft cyan glow, eased behind the real cursor */
+#glow{position:fixed;left:0;top:0;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate3d(-100px,-100px,0);mix-blend-mode:screen;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(circle,rgba(88,231,255,.85) 0%,rgba(88,231,255,.28) 38%,rgba(88,231,255,0) 70%);
+  filter:blur(1px)}
+#glow.on{opacity:.95}
+#glow:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#EAFBFF;box-shadow:0 0 10px rgba(88,231,255,.95)}
+#glow.hot{width:44px;height:44px;filter:blur(2px)}
+#glow.hot:after{width:3px;height:3px}
+@media (hover:none),(pointer:coarse){#glow{display:none}}
+@media (prefers-reduced-motion: reduce){#glow{display:none}}
+</style><style>
+@media(max-width:600px){
+  .bot{flex-direction:column;align-items:stretch;gap:10px;padding:10px 18px 14px}
+  .bot .count{display:flex;align-items:baseline;gap:8px}
+  .bot .count b{font-size:26px}
+  .bot .count span{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+  .bot .ticks{display:none!important}
+  .bot .run{width:100%;text-align:center;padding:14px 10px;white-space:nowrap;font-size:11.5px}
+  .side{padding:0 16px}
+  .term{left:0;right:0}
+  .tlog{max-height:150px;font-size:9.5px}
+  .tlog .tl:nth-child(-n+4){display:none}
+  .tl.st{font-size:10.5px}
+  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important;z-index:7!important;
+        text-shadow:0 0 14px #05060A,0 0 26px #05060A,0 0 46px #05060A,0 0 70px rgba(5,6,10,.95)!important}
+  .word:before{content:"";position:absolute;left:-18px;top:-14px;right:-40px;bottom:-14px;z-index:-1;
+        background:radial-gradient(120% 140% at 20% 50%,rgba(5,6,10,.92),rgba(5,6,10,.55) 55%,rgba(5,6,10,0) 78%)}
+  .stage{opacity:.55!important}
+  /* the receipt table is part of the page, so it stays on a phone: same table,
+     moved into the empty space under the wordmark and set smaller */
+  .facts{display:block!important;left:16px!important;top:132px!important;bottom:auto!important;width:206px!important}
+  .facts .cap{font-size:7.5px!important;margin-bottom:5px!important;letter-spacing:.12em}
+  .facts table td{font-size:9px!important;padding:2px 0!important}
+  .facts .gatepill{font-size:7.5px!important;margin-top:6px}
+  /* it sits over the dot art, so it gets the same scrim the wordmark has */
+  .facts:before{content:"";position:absolute;inset:-14px -16px;z-index:-1;
+    background:radial-gradient(120% 130% at 30% 50%,rgba(5,6,10,.95),rgba(5,6,10,.82) 58%,rgba(5,6,10,0) 88%)}
+  /* the table carries the numbers on a phone, so the run bar keeps only its button */
+  .bot .count{display:none}
+  section.band{padding:38px 0 42px}
+  .steps{padding-left:22px}
+  .step{grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"n t" "n p" "n v"!important;gap:2px 12px!important;padding:11px 0 12px}
+  .steps[data-state="run"] .step{opacity:.78}
+  .steps[data-state="run"] .step.done{opacity:.88}
+  .step .n{font-size:20px}
+  .step .v{text-align:left;font-size:9.5px}
+  .step .v b{font-size:17px;margin-bottom:3px}
+  .step::before{left:-22px;top:20px}
+  .snow{font-size:8.5px}
+  #systems h2,#proof h2{font-size:clamp(26px,8vw,34px)!important}
+  #gate h2,#harness h2{font-size:clamp(22px,6.4vw,28px)!important}
+  .sysgrid{grid-template-columns:1fr}
+  .syspanel{border-right:0;border-bottom:1px solid var(--ink)}
+  .proof{grid-template-columns:1fr 1fr}
+  /* harness rows are label|value on desktop; at phone width the value column
+     collapses to two or three words a line, so the label sits above its value */
+  .harness li{grid-template-columns:1fr;gap:4px}
+  .harness li .t{font-size:9px}
+  .harness .hd{font-size:9px;letter-spacing:.1em}
+  .hold{flex-wrap:wrap;gap:8px}
+  .hold .hrule{display:none}
+  .cnr{display:none}
+  section.band[data-n]::before{font-size:96px;opacity:.55}
+}
+</style></head><div id="glow" aria-hidden="true"></div>
+<body>
+<div class="field" aria-hidden="true">
+  <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
+  <div class="latticeover"></div><div class="grainover"></div><div class="scrim"></div>
+</div>
+
+
+<!-- ============ HERO ============ -->
+<section id="top">
+  <div class="grid"></div>
+  <div id="crosses"></div>
+  <div class="word">ERASURE</div>
+
+  <div class="facts" aria-hidden="false">
+    <div class="cap">Last run · from the engine receipt</div>
+    <table>
+      <tr><td class="k">Records found</td><td id="f-records">1591</td></tr>
+      <tr><td class="k">Rows examined</td><td id="f-scanned">54,390</td></tr>
+      <tr><td class="k">Name-only, refused</td><td id="f-refused">4</td></tr>
+      <tr><td class="k">Destroyed</td><td id="f-destroyed">651</td></tr>
+      <tr><td class="k">Identifiers replaced</td><td id="f-replaced">900</td></tr>
+      <tr><td class="k">Kept, with a rule</td><td id="f-retained">37</td></tr>
+      <tr><td class="k">Live copies left</td><td id="f-residual">0</td></tr>
+    </table>
+    <div class="gatepill"><i></i> gate armed · signed by operator</div>
+  </div>
+
+  <div class="stage" id="stage"><canvas id="lattice"></canvas></div>
+  <div class="heroscrim" aria-hidden="true"></div>
+
+  <div class="chrome">
+    <div class="side">
+      <div class="term" id="term">
+        <div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">erasure · dsr@engine</span></div>
+        <div class="tlog" id="tlog" aria-live="polite">
+          <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: ai for bharat · subtrack 1</div>
+          <div class="tl"><span class="tp">$</span> erasure hunt --subject "anwesha rath"</div>
+          <div class="tl o">1,591 records · 54,390 rows examined · 4 name-only matches refused</div>
+          <div class="tl"><span class="tp">$</span> erasure classify --cite-law</div>
+          <div class="tl o">every record decided · 37 kept, each with the rule that keeps it</div>
+          <div class="tl"><span class="tp">$</span> erasure gate --sign</div>
+          <div class="tl o">plan hashed · waiting for a named operator</div>
+          <div class="tl"><span class="tp">$</span> erasure verify</div>
+          <div class="tl o">0 live copies left · ledger chain valid</div>
+          <div class="tl cm"># built by code pe chai · swayams mohanty &amp; anwesha rath</div>
+          <div class="tl st">every copy of a person, found across every system</div>
+          <div class="tl st">nothing destroyed until a human signs</div>
+          <div class="tl st">proof you can hand to a regulator</div>
+        </div>
+        <div class="tfoot"><span class="tp">$</span><input id="tin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="terminal: type help" placeholder="help"><span class="tcaret" aria-hidden="true"></span></div>
+        <a class="tlink" href="console.html">open the console &rarr;</a>
+      </div>
+    </div>
+    <div class="bot">
+      <div class="count"><b id="n">1591</b><span id="lab">records found</span></div>
+      <div class="ticks" id="ticks"></div>
+      <button class="run" id="run">Run the erase</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IT DOES ============ -->
+<section class="band" id="what" data-n="01">
+  <div class="seam" aria-hidden="true"><i></i></div>
+  <div class="grid-bg"></div>
+  <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">01 · What it does</div>
+    <h2>One request, five steps, no hand-waving.</h2>
+    <p class="lede">A person asks for their data to be erased. Erasure is an agent that finds every copy of them across four systems, decides each record against the retention rules, and cannot destroy anything until a named employee signs for it.</p>
+    <div class="snow" aria-live="polite"><span class="sd" id="snowDot"></span><span id="snowTxt">the run, step by step</span></div>
+    <div class="steps" id="steps" data-state="idle">
+      <div class="sprog" aria-hidden="true"><i id="sprogFill"></i></div>
+      <div class="step" data-i="0"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">54,390</b> rows examined</div></div>
+      <div class="step" data-i="1"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">1591</b> records decided</div></div>
+      <div class="step" data-i="2"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
+      <div class="step" data-i="3"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">651</b> destroyed</div></div>
+      <div class="step" data-i="4"><div class="n">05</div><h3>Verify</h3><p>It hunts again and reports what is actually left, then writes a receipt a human can read and act on.</p><div class="v"><b id="s-residual">0</b> live copies left</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYSTEMS ============ -->
+<section class="band" id="systems" data-n="02">
+  <div class="seam" aria-hidden="true"><i></i></div>
+  <div class="grid-bg"></div>
+  <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">02 · Where the data actually lives</div>
+    <h2>Four systems. Four schemas. One person.</h2>
+    <p class="lede">The hard part was never deleting a row. It is that one person is spread across four systems that each keep records for a different reason, and each of those reasons is a different law.</p>
+    <div class="sysgrid">
+      <div class="syspanel"><div class="cm"></div>
+        <div class="nm">CRM</div><div class="eng">SQLite · crm_prod</div>
+        <div class="holds">contacts, emails, phones, notes, consent, tickets</div>
+        <div class="cellfield"></div>
+        <div class="cts">
+          <div><b id="sys-crm-d">–</b><span>destroyed</span></div>
+          <div><b id="sys-crm-p">–</b><span>replaced</span></div>
+          <div><b id="sys-crm-s">–</b><span>suppressed</span></div>
+          <div><b id="sys-crm-r">–</b><span>kept</span></div>
+        </div></div>
+      <div class="syspanel"><div class="cm"></div>
+        <div class="nm">Warehouse</div><div class="eng">SQLite · arcadia_analytics</div>
+        <div class="holds">dim_customer, orders, events, support, segments</div>
+        <div class="cellfield"></div>
+        <div class="cts">
+          <div><b id="sys-warehouse-d">–</b><span>destroyed</span></div>
+          <div><b id="sys-warehouse-p">–</b><span>replaced</span></div>
+          <div><b id="sys-warehouse-s">–</b><span>suppressed</span></div>
+          <div><b id="sys-warehouse-r">–</b><span>kept</span></div>
+        </div></div>
+      <div class="syspanel"><div class="cm"></div>
+        <div class="nm">Log store</div><div class="eng">SQLite · elastic-compatible</div>
+        <div class="holds">payloads, actor references, request traces</div>
+        <div class="cellfield"></div>
+        <div class="cts">
+          <div><b id="sys-logs-d">–</b><span>destroyed</span></div>
+          <div><b id="sys-logs-p">–</b><span>replaced</span></div>
+          <div><b id="sys-logs-s">–</b><span>suppressed</span></div>
+          <div><b id="sys-logs-r">–</b><span>kept</span></div>
+        </div></div>
+      <div class="syspanel"><div class="cm"></div>
+        <div class="nm">Backups</div><div class="eng">sealed objects on disk</div>
+        <div class="holds">tape and snapshot bodies, suppression register</div>
+        <div class="cellfield"></div>
+        <div class="cts">
+          <div><b id="sys-backups-d">–</b><span>destroyed</span></div>
+          <div><b id="sys-backups-p">–</b><span>replaced</span></div>
+          <div><b id="sys-backups-s">–</b><span>suppressed</span></div>
+          <div><b id="sys-backups-r">–</b><span>kept</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATE ============ -->
+<section class="band" id="gate" data-n="03">
+  <div class="seam" aria-hidden="true"><i></i></div>
+  <div class="grid-bg"></div>
+  <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">03 · The gate</div>
+    <h2>Nothing moves until a named human signs.</h2>
+    <p class="lede">The agent can plan. It cannot authorise. The signing secret lives outside it, in the operator's own terminal, so an agent that goes wrong cannot mint its own permission.</p>
+    <div class="hold"><span class="hdot"></span><span>Run held · awaiting signature</span><span class="hrule"></span><span class="hhash" id="g-hash">7ffda44eeff28965…</span></div>
+    <div class="gate">
+      <div class="l">
+        <div class="eyebrow">What the gate refuses</div>
+        <ul class="refuse">
+          <li><b>NO TOKEN</b><span>Execution without an approval for exactly this plan hash.</span></li>
+          <li><b>REPLAY</b><span>The same approval used a second time. Approvals are single use and spent at the first mutation.</span></li>
+          <li><b>DRIFT</b><span>A row that moved, appeared or changed after the plan was built.</span></li>
+          <li><b>DEATH</b><span>A system that stops answering mid-run. The run aborts, records where it stopped, and leaves the request resumable rather than replayable.</span></li>
+        </ul>
+      </div>
+      <div class="r">
+        <div class="row"><span class="k">Operator</span><span>Swayams Mohanty</span></div>
+        <div class="row"><span class="k">Approval</span><span>single use · 10 min</span></div>
+        <div class="row"><span class="k">Request</span><span id="g-req">DSR-2026-C5C01F</span></div>
+        <div class="row"><span class="k">Ledger</span><span>append-only · chain valid</span></div>
+        <div class="row"><span class="k">Records in plan</span><span id="g-records">1591</span></div>
+        <div class="row"><span class="k">Systems in scope</span><span>4</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band" id="proof" data-n="04">
+  <div class="seam" aria-hidden="true"><i></i></div>
+  <div class="grid-bg"></div>
+  <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">04 · The proof</div>
+    <h2>A receipt a regulator can read.</h2>
+    <p class="lede">Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained, and database triggers refuse updates and deletes on it.</p>
+    <div class="proof">
+      <div><div class="big" id="p-destroyed">651</div><div class="lab">records destroyed</div></div>
+      <div><div class="big" id="p-replaced">900</div><div class="lab">identifiers replaced</div></div>
+      <div><div class="big" id="p-retained">16</div><div class="lab">kept, each with a rule</div></div>
+      <div><div class="big" id="p-residual">0</div><div class="lab">live copies left</div></div>
+    </div>
+<div class="spec">
+      <div class="sh"><span>Specimen · from the engine ledger</span><span>append-only · hash-chained</span></div>
+      <div class="chain">
+        <div class="node"><b>01</b><span>request raised</span><em id="sp-req">DSR-2026-C5C01F</em></div>
+        <div class="node"><b>02</b><span>plan hashed</span><em id="sp-hash">7ffda44eeff28965…</em></div>
+        <div class="node"><b>03</b><span>signed by operator</span><em>Swayams Mohanty · single use · 10 min</em></div>
+        <div class="node"><b>04</b><span>run complete</span><em id="sp-run">651 destroyed · 0 live copies left</em></div>
+        <div class="node"><b>05</b><span>statutory deadline</span><em id="sp-due">2027-01-11 · 29 days of 30</em></div>
+      </div>
+      <a class="sla" href="v3/report.html">Open the live receipt →</a>
+    </div>
+    <div class="links">
+      <a href="v3/report.html">Read the finished run →</a>
+      <a href="v3/report-aborted.html">Read an aborted run →</a>
+      <a href="console.html">Open the full console →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HARNESS ============ -->
+<section class="band" id="harness" data-n="05">
+  <div class="seam" aria-hidden="true"><i></i></div>
+  <div class="grid-bg"></div>
+  <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">05 · The agent, not a diagram</div>
+    <h2>This ran in TrueForge, and here is the trace.</h2>
+    <p class="lede">The agent drives the engine over MCP. It delegates the hunt and the classification to sub-agents, and it stops at the gate until a human answers.</p>
+    <div class="harness">
+      <div class="hd"><span id="h-engine">TrueForge v0.189.0</span><span id="h-model">google-gemini/gemini-3-1-flash-lite</span></div>
+      <ol id="h-steps"></ol>
+    </div>
+  </div>
+</section>
+
+<div class="rules"><div class="rtrack"><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>54,390 rows examined</span><span>1,591 records decided</span><span>4 refused on name alone</span><span>651 destroyed</span><span>900 identifiers replaced</span><span>37 kept, each with a rule</span><span>0 live copies left</span><span>DPDP Act 2023 · §12</span><span>4 databases</span><span>54,390 rows examined</span><span>1,591 records decided</span><span>4 refused on name alone</span><span>651 destroyed</span><span>900 identifiers replaced</span><span>37 kept, each with a rule</span><span>0 live copies left</span></div></div>
+
+<footer><div class="wrap">ERASURE · Code Relay 5.0 · OUTR Bhubaneswar · built on TrueForge · <a href="console.html">full console</a> · <a href="v3/verify.html">check a receipt</a></div></footer>
+
+<script>
+const field=document.getElementById('top');
+for(let i=0;i<9;i++){const c=document.createElement('div');c.className='cross';
+  c.style.left=(8+Math.random()*84)+'%';c.style.top=(10+Math.random()*78)+'%';document.getElementById('crosses').appendChild(c);}
+const ticks=document.getElementById('ticks');for(let i=0;i<24;i++)ticks.append(document.createElement('i'));
+document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));
+const nEl=document.getElementById('n'),lab=document.getElementById('lab');
+const tlogEl=document.getElementById('tlog'),runBtn=document.getElementById('run');
+const ticksAll=document.querySelectorAll('.ticks i');
+const fact=id=>{const e=document.getElementById(id);return e?e.textContent.trim():'';};
+const termLine=(cls,html)=>{if(!tlogEl)return;const d=document.createElement('div');d.className='tl '+cls;
+  d.innerHTML=html;tlogEl.appendChild(d);
+  while(tlogEl.children.length>34)tlogEl.removeChild(tlogEl.firstChild);
+  tlogEl.scrollTop=tlogEl.scrollHeight;};
+let busy=false, start=1591;
+
+/* The run button starts a run: the hero figure takes a scan, the counter drains from
+   the recorded record count to zero, the ticks go out, and the terminal prints the
+   same run the ledger carries. Every figure is read off the page, which is filled from
+   run-facts.json, so nothing here is typed by hand. */
+if(runBtn) runBtn.addEventListener('click',async()=>{
+  if(busy)return;
+  busy=true;runBtn.disabled=true;runBtn.textContent='Running the erase';
+  window.dispatchEvent(new CustomEvent('erasure:run'));
+  const lines=[
+    ['','<span class="tp">$</span> erasure run --signed-by operator'],
+    ['o','hunt \u00b7 '+Number(start).toLocaleString('en-IN')+' records found across 4 systems'],
+    ['o','classify \u00b7 '+fact('f-retained')+' kept, each with the rule that keeps it'],
+    ['o','gate \u00b7 plan hashed \u00b7 operator signature verified \u00b7 single use'],
+    ['o','destroy \u00b7 '+fact('f-destroyed')+' destroyed \u00b7 '+fact('f-replaced')+' identifiers replaced'],
+    ['o','verify \u00b7 '+fact('f-residual')+' live copies left \u00b7 ledger chain valid']
+  ];
+  lines.forEach((l,i)=>setTimeout(()=>termLine(l[0],l[1]),i*430));
+  if(lab)lab.textContent='records left in the run';
+  const t0=performance.now(), dur=2400;
+  await new Promise(done=>{
+    const tick=()=>{
+      const p=Math.min(1,(performance.now()-t0)/dur);
+      nEl.textContent=Math.round(start*(1-p)).toLocaleString('en-IN');
+      ticksAll.forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
+      if(p<1)requestAnimationFrame(tick);else done();
+    };
+    requestAnimationFrame(tick);
+  });
+  nEl.textContent='0';
+  if(lab)lab.textContent='0 left in the run \u00b7 0 live copies';
+  termLine('cm','# run closed \u00b7 nothing left to erase');
+  busy=false;runBtn.disabled=false;runBtn.textContent='Run it again';
+});
+
+// every number on this page comes from a real engine run
+const fmt=n=>Number(n).toLocaleString('en-IN');
+fetch('run-facts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{
+  if(!f)return;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('f-records',fmt(f.records));set('f-scanned',fmt(f.scanned));set('f-refused',f.refused);
+  set('f-destroyed',fmt(f.destroyed));set('f-replaced',fmt(f.pseudonymized));set('f-retained',f.retained);set('f-residual',f.residual);
+  set('f-line',fmt(f.scanned)+' ROWS SCANNED');
+  set('s-scanned',fmt(f.scanned));set('s-records',fmt(f.records));set('s-destroyed',fmt(f.destroyed));set('s-residual',f.residual);
+  set('p-destroyed',fmt(f.destroyed));set('p-replaced',fmt(f.pseudonymized));set('p-retained',f.retained);set('p-residual',f.residual);
+  set('g-req',f.requestId);set('g-hash',String(f.planHash).slice(0,24)+'…');
+  set('sp-req',f.requestId);set('sp-hash',String(f.planHash).slice(0,24)+'…');set('sp-run',fmt(f.destroyed)+' destroyed · '+f.residual+' live copies left');if(f.deadline)set('sp-due',String(f.deadline.dueAt).slice(0,10)+' · '+f.deadline.daysRemaining+' days of '+f.deadline.slaDays);set('g-records',fmt(f.records));
+  for(const [sys,s] of Object.entries(f.systems||{})){
+    set('sys-'+sys+'-d',fmt(s.destroyed));set('sys-'+sys+'-p',fmt(s.pseudonymized));
+    set('sys-'+sys+'-s',fmt(s.suppressed));set('sys-'+sys+'-r',fmt(s.retained));
+  }
+  start=f.records||1591; nEl.textContent=Number(start).toLocaleString('en-IN'); if(lab) lab.textContent='records found';
+}).catch(()=>{});
+
+fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{
+  if(!h)return;
+  const e=document.getElementById('h-engine'),m=document.getElementById('h-model'),ol=document.getElementById('h-steps');
+  if(e&&h.engine)e.textContent=h.engine; if(m&&h.model)m.textContent=h.model;
+  if(ol&&h.steps)ol.innerHTML=h.steps.map(s=>`<li><span class="t">${s.label}</span><span>${s.detail}</span></li>`).join('');
+}).catch(()=>{});
+</script>
+
+<script>
+(function(){
+  const cv=document.getElementById('lattice'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buf=document.createElement('canvas'), bx=buf.getContext('2d');
+  const img=new Image(); img.decoding='async'; img.src='hero.png';
+  let W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,1.6),ps=[],base=null,ox=0,oy=0,dw=0,dh=0;
+  let t0=performance.now(),waiting=false,flareT=0;
+  window.addEventListener('erasure:run',function(){flareT=performance.now();});
+
+  function build(){
+    const r=cv.getBoundingClientRect(); W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    buf.width=cv.width; buf.height=cv.height; bx.setTransform(dpr,0,0,dpr,0,0);
+    if(!img.complete||!img.naturalWidth){
+      if(!waiting){waiting=true;img.addEventListener('load',function(){waiting=false;build();},{once:true});}
+      return;
+    }
+    const ir=img.naturalWidth/img.naturalHeight;
+    if(W<620){
+      // a phone is narrower than the art is wide, so fitting by height would crop the
+      // figure to a strip. Fit by width instead and stand the whole figure at the back.
+      dw=Math.round(W*0.98); dh=Math.round(dw/ir); ox=Math.round((W-dw)/2); oy=Math.round((H-dh)*0.66);
+    } else {
+      dh=H; dw=Math.round(H*ir); const rail=W>820?Math.round(268+26):14; ox=Math.round(Math.max(0,W-dw-rail)); oy=0;
+    }
+    const s=document.createElement('canvas'); s.width=Math.round(dw); s.height=Math.round(dh);
+    const sc=s.getContext('2d'); sc.drawImage(img,0,0,s.width,s.height);
+    // key the near-black ground out so the art sits on true black, not a grey panel
+    const idat=sc.getImageData(0,0,s.width,s.height), dd=idat.data, FL=24, SC=255/(255-FL);
+    for(let i=0;i<dd.length;i+=4){
+      dd[i]=Math.max(0,(dd[i]-FL)*SC)|0; dd[i+1]=Math.max(0,(dd[i+1]-FL)*SC)|0; dd[i+2]=Math.max(0,(dd[i+2]-FL)*SC)|0;
+    }
+    sc.putImageData(idat,0,0);
+    sc.globalCompositeOperation='destination-out';
+    const fg=sc.createLinearGradient(0,0,96,0);
+    fg.addColorStop(0,'rgba(0,0,0,1)'); fg.addColorStop(1,'rgba(0,0,0,0)');
+    sc.fillStyle=fg; sc.fillRect(0,0,96,s.height);
+    sc.globalCompositeOperation='source-over';
+    base=s;
+    const d=dd;
+    const step=Math.max(4,Math.round(W/150)); ps=[];
+    for(let y=0;y<s.height;y+=step) for(let x=0;x<s.width;x+=step){
+      const i=((y|0)*s.width+(x|0))*4, R=d[i],G=d[i+1],B=d[i+2];
+      const L=(R*0.28+G*0.62+B*0.10)/255;
+      if(L<0.10) continue;
+      ps.push({x:ox+x,y:oy+y,l:Math.min(1,Math.pow((L-0.10)/0.90,0.55)),
+        ph:Math.random()*6.283, sp:0.5+Math.random()*1.1, vx:(Math.random()-0.5)*2,
+        sz:2.4+0.9*Math.random()});
+    }
+  }
+
+  function draw(now){
+    const t=(now-t0)/1000;
+    const fk=flareT?(now-flareT)/1700:2;
+    const fy=fk<1?H*(0.02+1.15*fk):-1e9;
+    const fA=fk<1?1-fk:0;
+    const band=H*(0.52+0.10*Math.sin(t*0.115));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    if(base){
+      ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.95;
+      ctx.drawImage(base,ox,oy,dw,dh);
+      ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+      // the band eats into the still as it passes, so the form visibly comes apart
+      const g=ctx.createLinearGradient(0,band-H*0.10,0,band+H*0.20);
+      g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.45,'rgba(0,0,0,.62)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation='destination-out';
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    bx.clearRect(0,0,W,H); bx.globalCompositeOperation='lighter';
+    for(let n=0;n<ps.length;n++){
+      const p=ps[n];
+      const fl=0.74+0.26*Math.sin(t*1.6*p.sp+p.ph);
+      let x=p.x,y=p.y,a=p.l*fl,sz=p.sz,away=0;
+      const dd=y-band;
+      if(dd>0){
+        const k=Math.min(1,dd/(H*0.46));
+        const q=((t*0.24*p.sp+p.ph*0.19)%1+1)%1;
+        away=q*k;
+        y=p.y+away*H*0.44;
+        x=p.x+p.vx*away*H*0.14*Math.sin(t*0.9+p.ph)+away*H*0.05*Math.sign(p.vx||1);
+        a=p.l*fl*(1-Math.pow(q,1.35)*0.96)*(1-0.18*k);
+        sz=p.sz*(1+away*1.25);
+      }
+      if(fA>0) a*=1+2.4*fA*Math.exp(-Math.pow((y-fy)/(H*0.11),2));
+      const low=Math.max(0,(y/H-0.58)/0.42);
+      a*=1-0.92*Math.pow(low,1.15);
+      a*=Math.min(1,Math.max(0,(x-ox)/86));
+      if(a<=0.010) continue;
+      const w=p.l;
+      const col='rgba('+(214+41*w|0)+','+(239+16*w|0)+','+(249+6*w|0)+',';
+      if(away>0.02){
+        // a lifted cell keeps its glow for a moment, so the trail reads
+        bx.fillStyle=col+Math.min(1,a*0.30).toFixed(3)+')';
+        bx.fillRect(x-sz*1.6,y-sz*1.6,sz*4.2,sz*4.2);
+      }
+      bx.fillStyle=col+Math.min(1,0.08+0.40*a).toFixed(3)+')';
+      bx.fillRect(x,y,sz,sz);
+    }
+    bx.globalCompositeOperation='source-over';
+
+    ctx.globalCompositeOperation='lighter';
+    ctx.filter='blur('+Math.max(2,Math.round(W/340))+'px)';
+    ctx.globalAlpha=0.50;
+    ctx.drawImage(buf,0,0,W,H);
+    ctx.filter='blur('+Math.max(4,Math.round(W/150))+'px)';
+    ctx.globalAlpha=0.22;
+    ctx.drawImage(buf,0,0,W,H);
+    ctx.filter='none'; ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    if(!reduce) requestAnimationFrame(draw);
+  }
+
+  function start(){ build(); t0=performance.now(); if(reduce) draw(performance.now()); else requestAnimationFrame(draw); }
+  start();
+  let rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(start,200);});
+})();
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.band>.wrap>*')).filter(function(e){return !e.classList.contains('cnr')});
+  els.forEach(function(e){e.classList.add('rv')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=els.indexOf(en.target);en.target.style.transitionDelay=(Math.min(i,3)*70)+'ms';en.target.classList.add('in');io.unobserve(en.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+/* The hero terminal. It answers a few real things about the run, and a few things
+   that are just for whoever types into it. Nothing here claims a capability the
+   product does not have. */
+(function(){
+  var log=document.getElementById('tlog'), inp=document.getElementById('tin');
+  if(!log||!inp) return;
+  var MAX=34;
+  function line(cls,html){
+    var d=document.createElement('div'); d.className='tl '+cls; d.innerHTML=html;
+    log.appendChild(d);
+    while(log.children.length>MAX) log.removeChild(log.firstChild);
+    log.scrollTop=log.scrollHeight;
+  }
+  var answers={
+    help:function(){
+      line('o','hunt · classify · gate · verify · ls systems · cat receipt');
+      line('o','and a few that are only here: whoami · sudo · rm -rf / · coffee · 42 · contact');
+    },
+    'ls':function(){ line('o','crm  warehouse  logs  backups'); },
+    'ls systems':function(){ line('o','crm  warehouse  logs  backups   (4 systems · 4 schemas · 1 person)'); },
+    hunt:function(){ line('o','1,591 records · 54,390 rows examined · 4 name-only matches refused'); },
+    classify:function(){ line('o','every record decided · 37 kept, each with the rule that keeps it'); },
+    gate:function(){ line('o','plan hashed · approval single use · valid ten minutes · nothing runs unsigned'); },
+    verify:function(){ line('o','0 live copies left · 37 of 37 retained records still present · ledger chain valid'); },
+    'cat receipt':function(){ line('o','DSR-2026-DF8D7E · operator Swayams Mohanty · 651 destroyed · 900 replaced · 0 left'); },
+    whoami:function(){ line('egg','operator: unnamed. the gate does not care who you are until you sign.'); },
+    sudo:function(){ line('egg','no sudo here. a named operator signs one plan, once, for ten minutes.'); },
+    'rm -rf /':function(){ line('egg','refused: erasure does not delete on command. it plans, hashes, and waits for a signature.'); },
+    coffee:function(){ line('egg','the gate does not run on coffee. it runs on signatures.'); },
+    '42':function(){ line('egg','that is the answer. the approval is a different thing, and it expires.'); },
+    contact:function(){ line('egg','swayamsdeep444@gmail.com · built at OUTR, Bhubaneswar.'); },
+    clear:function(){ log.innerHTML=''; line('cm','# session cleared · the ledger is not'); },
+    date:function(){ line('o',new Date().toISOString()); },
+  };
+  function run(raw){
+    var cmd=raw.trim(); if(!cmd) return;
+    line('', '<span class="tp">$</span> '+cmd.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}));
+    var key=cmd.toLowerCase().replace(/^erasure\s+/,'').replace(/\s+/g,' ').trim();
+    if(answers[key]) { answers[key](); return; }
+    if(key.indexOf('erasure ')>-1) { var k2=key.replace(/^erasure /,''); if(answers[k2]){answers[k2]();return;} }
+    line('err','command not found: '+cmd.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'. try help.');
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    e.preventDefault();
+    var v=inp.value; inp.value='';
+    run(v);
+  });
+  document.getElementById('term').addEventListener('click',function(e){
+    if(e.target.tagName!=='A') inp.focus({preventScroll:true});
+  });
+})();
+</script><script>
+/* The steps advance on their own once the section is on screen, and a click takes over.
+   Nothing is invented: every figure is the recorded run's own number, already in the DOM. */
+(function(){
+  var box=document.getElementById('steps'); if(!box) return;
+  var fill=document.getElementById('sprogFill');
+  var steps=[].slice.call(box.querySelectorAll('.step[data-i]'));
+  if(!steps.length) return;
+  var i=-1, timer=null, started=false, userTook=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint(){
+    steps.forEach(function(el,n){
+      el.classList.toggle('on', n===i);
+      el.classList.toggle('done', n<i);
+    });
+    if(fill) fill.style.height = ((Math.max(0,i)+1)/steps.length*100)+'%';
+  }
+  function cue(){
+    var t=document.getElementById('snowTxt');
+    if(!t) return;
+    var el=steps[Math.max(0,i)];
+    t.textContent='step '+el.querySelector('.n').textContent+' of 05 · '+el.querySelector('h3').textContent.toLowerCase();
+  }
+  function settle(){
+    box.setAttribute('data-state','done');
+    i=steps.length-1; paint();
+    var t=document.getElementById('snowTxt');
+    if(t) t.textContent='five steps · the run above is the recorded one';
+    clearInterval(timer); timer=null;
+  }
+  function start(){
+    if(started) return; started=true;
+    if(reduce){ box.setAttribute('data-state','run'); settle(); return; }
+    box.setAttribute('data-state','run');
+    i=0; paint(); cue();
+    timer=setInterval(function(){
+      if(userTook){ clearInterval(timer); timer=null; return; }
+      if(i>=steps.length-1){ settle(); return; }
+      i++; paint(); cue();
+    }, 1900);
+  }
+  // a step can be taken by hand; that stops the automatic run where it is
+  steps.forEach(function(el,n){
+    el.addEventListener('click',function(){
+      userTook=true; clearInterval(timer); timer=null;
+      box.setAttribute('data-state','run'); i=n; paint(); cue();
+    });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); } });
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.setAttribute('aria-label','step '+(n+1)+': '+el.querySelector('h3').textContent);
+  });
+  box.addEventListener('mouseenter',function(){ if(timer){ clearInterval(timer); timer=null; box.setAttribute('data-paused',''); } });
+  box.addEventListener('mouseleave',function(){
+    if(userTook||!started||i>=steps.length-1) return;
+    if(!timer){ timer=setInterval(function(){
+      if(i>=steps.length-1){ settle(); return; }
+      i++; paint();
+    },1900); }
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ start(); io.disconnect(); } });
+  },{threshold:.35});
+  io.observe(box);
+  // if scripting is slow or the observer never fires, the ladder is still all there
+  setTimeout(function(){ if(!started){ box.setAttribute('data-state','done'); } },4000);
+})();
+</script><script>
+/* the ghost numeral drifts a little slower than the page, which is what gives the bands depth */
+(function(){
+  var nums=[].slice.call(document.querySelectorAll('section.band[data-n]'));
+  if(!nums.length) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf=null;
+  function paint(){
+    raf=null;
+    var vh=innerHeight;
+    nums.forEach(function(sec){
+      var r=sec.getBoundingClientRect();
+      var p=(r.top+r.height*.5-vh*.5)/vh;      // -1 above the fold, +1 below
+      sec.style.setProperty('--gy', (p*-26).toFixed(1)+'px');
+    });
+  }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(paint); },{passive:true});
+  addEventListener('resize',paint);
+  paint();
+  // apply the offset to the pseudo element through a CSS variable on the section
+  var st=document.createElement('style');
+  st.textContent='section.band[data-n]::before{transform:translate3d(0,var(--gy,0px),0)}';
+  document.head.appendChild(st);
+})();
+</script><script>
+/* the pointer light: eases behind the real cursor and swells over anything you can press */
+(function(){
+  var g=document.getElementById('glow'); if(!g) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(window.matchMedia('(pointer: coarse)').matches) return;
+  var tx=innerWidth/2, ty=innerHeight/2, x=tx, y=ty, seen=false, raf=null;
+  addEventListener('mousemove',function(e){
+    tx=e.clientX; ty=e.clientY;
+    if(!seen){ seen=true; x=tx; y=ty; g.classList.add('on'); }
+    if(!raf) raf=requestAnimationFrame(tick);
+  },{passive:true});
+  addEventListener('mouseleave',function(){ g.classList.remove('on'); });
+  function tick(){
+    raf=null;
+    x+=(tx-x)*.22; y+=(ty-y)*.22;
+    g.style.transform='translate3d('+(x-13)+'px,'+(y-13)+'px,0)';
+    if(Math.abs(tx-x)>.4||Math.abs(ty-y)>.4) raf=requestAnimationFrame(tick);
+  }
+  var HOT='a,button,.step,.syspanel,.term,.proof>div,.harness .hstep,input,.run,.pill';
+  document.addEventListener('mouseover',function(e){
+    if(e.target.closest&&e.target.closest(HOT)) g.classList.add('hot');
+  });
+  document.addEventListener('mouseout',function(e){
+    if(e.target.closest&&e.target.closest(HOT)) g.classList.remove('hot');
+  });
+})();
+</script></body></html>

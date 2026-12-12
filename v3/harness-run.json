@@ -1,0 +1,37 @@
+{
+ "engine": "TrueForge v0.189.0",
+ "model": "google-gemini/gemini-3-1-flash-lite",
+ "agent": "erasure",
+ "tools": [
+  "erasure_memory",
+  "erasure_hunt",
+  "erasure_plan",
+  "erasure_run",
+  "erasure_sign",
+  "erasure_execute",
+  "erasure_verify"
+ ],
+ "status": "completed in two turns: the agent hunted and stopped, the operator signed a policy grant outside the agent, then the agent planned, signed, executed and verified",
+ "steps": [
+  {
+   "label": "erasure_memory",
+   "detail": "runs recorded before this one: 2"
+  },
+  {
+   "label": "erasure_hunt",
+   "detail": "4 systems · scanned 54390 · refused 4"
+  },
+  {
+   "label": "turn paused",
+   "detail": "the agent stopped and asked the operator to authorise the 1 open record; nothing was signed"
+  },
+  {
+   "label": "operator",
+   "detail": "policy grant signed outside the agent by Swayams Mohanty at 2026-12-12T14:39:26Z · the agent cannot mint this"
+  },
+  {
+   "label": "erasure_run",
+   "detail": "plan ff4c40b9e02d3683… · operator Swayams Mohanty (grant signed 2026-12-12T14:39:26Z) · destroyed 651 · replaced 900 · suppressed 3 · retained 37 · residual 0"
+  }
+ ]
+}
