@@ -3,33 +3,35 @@
  "model": "google-gemini/gemini-3-1-flash-lite",
  "agent": "erasure",
  "tools": [
+  "erasure_memory",
   "erasure_hunt",
   "erasure_plan",
+  "erasure_run",
   "erasure_sign",
   "erasure_execute",
   "erasure_verify"
  ],
- "status": "partial: the gate refused the signature because one record still needed an operator decision, and the free-tier model quota stopped the turn there",
+ "status": "completed in two turns: the agent hunted and stopped, the operator signed a policy grant outside the agent, then the agent planned, signed, executed and verified",
  "steps": [
   {
+   "label": "erasure_memory",
+   "detail": "runs recorded before this one: 0"
+  },
+  {
    "label": "erasure_hunt",
-   "detail": "request DSR-2026-58BEC0 \u00b7 4 systems \u00b7 scanned 39032 \u00b7 refused 6"
+   "detail": "request DSR-2026-938D48 \u00b7 4 systems \u00b7 scanned 39032 \u00b7 refused 6"
   },
   {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
+   "label": "turn paused",
+   "detail": "the agent stopped and asked the operator to authorise the one open record; nothing was signed"
   },
   {
-   "label": "erasure_sign",
-   "detail": "refused \u00b7 1 record(s) still need an operator decision"
+   "label": "operator",
+   "detail": "policy grant signed outside the agent by Swayams Mohanty at 11:07:30Z \u00b7 the agent cannot mint this"
   },
   {
-   "label": "erasure_plan",
-   "detail": "hash c24c4b6c7ac36874\u2026 \u00b7 DESTROY 275, RETAIN 16, SUPPRESS 3, PSEUDONYMIZE 380, ASK 1"
-  },
-  {
-   "label": "turn stopped",
-   "detail": "free-tier model quota (429) ended the turn here \u00b7 no execute, no verify yet"
+   "label": "erasure_run",
+   "detail": "plan 65bb79978d22f9c0\u2026 \u00b7 operator Swayams Mohanty (grant signed 11:07:30Z) \u00b7 destroyed 275 \u00b7 replaced 380 \u00b7 suppressed 3 \u00b7 retained 17 \u00b7 residual 0"
   }
  ]
 }

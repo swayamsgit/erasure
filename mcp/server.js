@@ -49,6 +49,7 @@ function writeMemory(entry) {
 
 const hunts = new Map();
 const plans = new Map();
+const plansByHash = new Map();
 
 const SUBJECT = {
   fullName: 'Ananya Rao',
@@ -100,6 +101,21 @@ const TOOLS = [
         keepAllAsk: { type: 'boolean', description: 'Operator policy: resolve every record that needs a decision as KEEP. Use this when the operator says to keep anything ambiguous.' },
       },
       required: ['requestId'],
+    },
+  },
+  {
+    name: 'erasure_run',
+    description:
+      'Run the whole erasure for a request that has already been hunted: build the plan, sign it with the named operator, execute it and verify the result. ' +
+      'Use this after a human has authorised the run and named themselves. If a record still needs a decision it returns needsOperator with the refs and does nothing else.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        requestId: { type: 'string' },
+        operator: { type: 'string', description: 'Full name of the person authorising this erasure' },
+        keepAllAsk: { type: 'boolean', description: 'Apply the operator policy grant (requires a grant minted outside the agent).' },
+      },
+      required: ['requestId', 'operator'],
     },
   },
   {
@@ -208,6 +224,7 @@ const handlers = {
     }
     const plan = agent.buildPlan(hunt, decisions);
     plans.set(plan.requestId, plan);
+    plansByHash.set(plan.hash, plan);
     return {
       requestId: plan.requestId,
       hash: plan.hash,
@@ -222,8 +239,47 @@ const handlers = {
           : 'unresolved is 0: call erasure_sign with this hash and the operator name.',
     };
   },
+  async erasure_run(args) {
+    const hunt = hunts.get(args.requestId);
+    if (!hunt) throw new Error('unknown requestId; run erasure_hunt first');
+    const operator = String(args.operator || '').trim();
+    if (operator.length < 3) throw new Error('a named operator is required');
+    const decisions = {};
+    let policySource = null;
+    if (args.keepAllAsk) {
+      const grant = policyGrant(args.requestId);
+      if (!grant) throw new Error('keepAllAsk requires an operator policy grant for this request; the agent cannot set it');
+      policySource = { policy: grant.policy, operator: grant.operator, at: grant.at, signed: true };
+      for (const item of agent.buildPlan(hunt, {}).items) if (item.verdict === 'ASK') decisions[item.ref] = 'KEEP';
+    }
+    const plan = agent.buildPlan(hunt, decisions);
+    plans.set(plan.requestId, plan); plansByHash.set(plan.hash, plan);
+    if (plan.unresolved > 0) {
+      return {
+        needsOperator: true,
+        planHash: plan.hash,
+        counts: plan.counts,
+        askRefs: plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref),
+        note: 'nothing was signed or executed; the operator must authorise a policy or decide these refs',
+      };
+    }
+    const approval = gate.mintApproval({ planHashValue: plan.hash, operator, requestId: plan.requestId });
+    writeMemory({ at: new Date().toISOString(), event: 'signed', requestId: plan.requestId, planHash: plan.hash, operator, counts: plan.counts });
+    const out = agent.executePlan({ requestId: plan.requestId, plan, approvalToken: approval.token, operator });
+    if (!out.ok) throw new Error(out.error || 'execution refused');
+    writeMemory({ at: new Date().toISOString(), event: 'executed', requestId: plan.requestId, operator, totals: out.receipt.totals });
+    const verification = agent.verifyErasure(plan.requestId, hunt.identity || {}, { items: plan.items });
+    plans.delete(args.requestId);
+    return {
+      planHash: plan.hash,
+      policySource,
+      counts: plan.counts,
+      receipt: { totals: out.receipt.totals, ledger: out.receipt.ledger, operator: out.receipt.operator },
+      verification: { residual: verification.residual, retained: verification.retained, retainedPresent: verification.retainedPresent, suppressed: verification.suppressed, clean: verification.clean },
+    };
+  },
   async erasure_sign(args) {
-    const plan = plans.get(args.requestId);
+    const plan = plansByHash.get(args.planHash) || plans.get(args.requestId);
     if (!plan) throw new Error('unknown requestId; build the plan first');
     if (args.planHash !== plan.hash) throw new Error('plan hash mismatch: the plan changed after review');
     if (plan.unresolved > 0) throw new Error(`${plan.unresolved} record(s) still need an operator decision`);
@@ -234,7 +290,9 @@ const handlers = {
     return { token: approval.token, operator, planHash: plan.hash, expiresAt: new Date(approval.payload.exp).toISOString() };
   },
   async erasure_execute(args) {
-    const plan = plans.get(args.requestId);
+    let planHash = null;
+    try { planHash = JSON.parse(Buffer.from(String(args.token || '').split('.')[0], 'base64url').toString('utf8')).planHash; } catch {}
+    const plan = (planHash && plansByHash.get(planHash)) || plans.get(args.requestId);
     if (!plan) throw new Error('unknown requestId; build the plan first');
     const out = agent.executePlan({ requestId: args.requestId, plan, approvalToken: args.token, operator: args.operator });
     if (!out.ok) throw new Error(out.error || 'execution refused');
