@@ -51,6 +51,13 @@
   h2{counter-increment:vsec;display:flex;align-items:baseline;gap:9px;border-top:1px solid rgba(215,242,250,.22);padding-top:11px}
   body{counter-reset:vsec}
   h2:before{content:counter(vsec,decimal-leading-zero);font-family:'Silkscreen',monospace;color:#58E7FF;opacity:.75}
+  .spine{display:none}
+  @media screen and (min-width:1180px){
+    .spine{display:block;position:fixed;left:14px;top:0;bottom:0;width:22px;pointer-events:none}
+    .spine span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;
+      font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:rgba(215,242,250,.35)}
+    .spine:before{content:"";position:absolute;left:50%;top:26px;bottom:26px;width:1px;background:linear-gradient(180deg,transparent,rgba(88,231,255,.35),transparent)}
+  }
   footer{margin-top:24px;border-top:1px solid rgba(215,242,250,.16);padding-top:9px;font-size:10px;color:rgba(215,242,250,.6);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   @media (max-width:700px){.meta{grid-template-columns:1fr}.stamp{display:none}}
 </style></head><body>
@@ -88,6 +95,7 @@
 <p class="note"><b>What this proves.</b> The ledger is a hash chain: each entry's SHA-256 covers its own contents and the hash of the entry before it. Recomputing it shows the record has not been edited, reordered or padded since it was written, and that the receipt names an entry that is really there for the plan hash it claims.<br>
 <b>What it cannot prove.</b> Who signed. The approval is an HMAC over the plan hash with the operator's secret key, and only the operator holds that key. This page checks the record, not the signature. The engine's own <code>verifyChain()</code> and the signed manifest cover that side.</p>
 
+<div class="spine" aria-hidden="true"><span>erasure · receipt check · recomputed in your browser</span></div>
 <footer>
   <span>Erasure · Code Relay 5.0 · Round 1</span>
   <span><a href="./report.html">the finished run</a> · <a href="../console.html">the console</a> · <a href="../index.html">overview</a></span>

@@ -1287,5 +1287,12 @@ section.hero::before{display:none}
   .ask .pill{width:100%}
   .giant .wrap h2,.giant h2{font-size:clamp(22px,7vw,30px)!important}
 }
+</style>
+<style>
+/* the console sections open on a lit seam, the same cue the landing bands use */
+section:not(.hero){position:relative}
+section:not(.hero)::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(88,231,255,.5),rgba(215,242,250,.16) 24%,rgba(215,242,250,.05) 70%,transparent)}
+section:not(.hero)>.wrap,section:not(.hero)>.stageGrid{position:relative}
 </style></body>
 </html>
