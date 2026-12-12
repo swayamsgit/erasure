@@ -94,9 +94,10 @@ h1 b{color:#58E7FF;font-weight:500}
 .paneR{padding:26px 26px 22px;display:flex;flex-direction:column;min-height:430px}
 .termBar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(215,242,250,.4);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
 .termBar i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.rows{flex:1 1 260px;min-height:200px;max-height:clamp(240px,46vh,430px);overflow-y:auto;overflow-x:hidden;font-family:var(--mono);font-size:11px;line-height:1.75;scrollbar-width:thin;scrollbar-color:rgba(88,231,255,.35) transparent}
+.rows{flex:1 1 auto;min-height:180px;max-height:clamp(240px,44vh,420px);overflow-y:auto;overflow-x:hidden;font-family:var(--mono);font-size:11px;line-height:1.75;scrollbar-width:thin;scrollbar-color:rgba(88,231,255,.35) transparent}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 62px 92px;gap:8px;padding:4px 0;border-bottom:1px solid rgba(150,225,255,.05);opacity:0;transform:translateY(6px);transition:.3s}
 .r>*{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .rtag{font-style:normal;color:rgba(215,242,250,.38);margin-right:8px;font-size:10px}
 .r .s{text-align:right;padding-right:2px;font-size:10px;opacity:.75}
 .r .v{text-align:right}
 .r.in{opacity:1;transform:none}
@@ -140,9 +141,9 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
 .paneL p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-bottom:18px}
 .paneR{padding:20px 22px 18px;min-height:0;flex:1 1 auto;display:flex;flex-direction:column;overflow:hidden}
 .sticky{max-height:calc(100vh - 130px);display:flex;flex-direction:column;min-height:0}
-.rows{max-height:clamp(240px,46vh,430px)}
+.rows{max-height:clamp(240px,44vh,420px)}
 .panels{padding-bottom:80px;min-width:0}
-.panel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0;border-bottom:1px solid rgba(150,225,255,.07)}
+.panel{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:40px 0;border-bottom:1px solid rgba(150,225,255,.07)}
 .panel:last-child{border-bottom:0}
 .pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
 .panel h4{font-size:clamp(26px,3vw,46px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
@@ -332,6 +333,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
   .heroStage{min-width:170px;max-width:44vw}
 }
 
+@media(max-width:700px){.r .rtag{display:none}.r{grid-template-columns:minmax(0,1fr) 58px 58px}}
 /* 06 — the resurrection attempt */
 #resBody .ra{padding:10px 0;border-bottom:1px solid rgba(150,225,255,.14)}
 #resBody .ra:last-child{border-bottom:0}
@@ -806,7 +808,7 @@ function renderRows(){
   const f=S.filter;
   const list=S.records.filter(r=>f==='ALL'||r.verdict===f);
   $('detail').hidden=true; $('rows').hidden=false;
-  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span>${Core.esc((r.summary||r.ref).slice(0,58))}</span><span class="v ${verdictClass(r.verdict)}">${plainVerdict(r.verdict)}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
+  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span><i class="rtag">${Core.esc(r.system)}.${Core.esc(r.table)}</i>${Core.esc((r.summary||r.ref).slice(0,46))}</span><span class="v ${verdictClass(r.verdict)}">${plainVerdict(r.verdict)}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
   document.querySelectorAll('.r[data-i]').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),28*i));
   $('termCount').textContent=`${list.length} shown`;
 }
