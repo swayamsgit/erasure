@@ -68,13 +68,13 @@ h1 b{color:#58E7FF;font-weight:500}
 /* giant statements */
 .giant{position:relative;z-index:3;min-height:64vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(150,225,255,.07)}
 .giant h2{font-size:clamp(28px,6.6vw,104px);line-height:1.12;letter-spacing:.028em;font-weight:400;text-transform:uppercase;max-width:15ch;margin:0 auto}
-.giant .w{color:rgba(215,242,250,.2);transition:color .5s ease;display:inline-block}
-.giant .w.acc{color:rgba(var(--accent-rgb),.22)}
+.giant .w{color:rgba(215,242,250,.52);transition:color .5s ease;display:inline-block}
+.giant .w.acc{color:rgba(var(--accent-rgb),.58)}
 .giant .w.on{color:rgba(215,242,250,.95)}
 .giant .w.acc.on{color:rgb(var(--accent-rgb))}
 .giant .lit{color:var(--ink)}
 .giant .acc{color:var(--mint)}
-.giant .sub{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(215,242,250,.42)}
+.giant .sub{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(215,242,250,.62)}
 
 /* pinned console */
 .stage{position:relative;z-index:3;padding:40px 0 120px}
@@ -1612,6 +1612,8 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
 /* the console gets the same depth cue as the landing bands: a ghost section number behind each band */
 body{counter-reset:csec}
 section{counter-increment:csec;position:relative;overflow:hidden}
+#stage{overflow:visible!important}
+#stage .cardCol{min-height:100%}
 section::before{content:counter(csec,decimal-leading-zero);position:absolute;right:-1vw;top:.04em;z-index:0;pointer-events:none;
   font-family:'Silkscreen',monospace;font-size:clamp(110px,17vw,240px);line-height:.8;letter-spacing:-.02em;
   color:transparent;-webkit-text-stroke:1.5px rgba(215,242,250,.075)}
