@@ -415,6 +415,46 @@ section.band{counter-increment:sec}
 .snow .sd{width:5px;height:5px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px rgba(88,231,255,.9);animation:sn-pulse 1.9s ease-in-out infinite}
 @keyframes sn-pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion: reduce){.snow .sd{animation:none}}
+</style><style>
+/* depth through the bands: a ghost numeral, the lattice carried down from the hero,
+   a seam where each section starts, and a scale shift between neighbours */
+section.band{overflow:hidden}
+section.band .grid-bg{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),radial-gradient(rgba(88,231,255,.5) .7px,transparent .8px);background-size:64px 100%,9px 9px;opacity:.55}
+section.band[data-n]::before{content:attr(data-n);position:absolute;right:-1vw;top:.02em;z-index:0;pointer-events:none;
+  font-family:'Silkscreen',monospace;font-weight:700;font-size:clamp(140px,23vw,330px);line-height:.78;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(215,242,250,.12);background:none;
+  will-change:transform}
+section.band>.wrap{position:relative;z-index:2}
+section.band::after{opacity:.075}
+section.band:before{transition:transform .1s linear}
+
+/* a seam: the section opens on a lit rule, not a flat border */
+section.band{border-top:0}
+section.band>.seam{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(88,231,255,.55),rgba(215,242,250,.18) 22%,rgba(215,242,250,.06) 70%,transparent);z-index:3}
+section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;background:var(--acc);box-shadow:0 0 12px rgba(88,231,255,.9)}
+
+/* neighbours do not share a scale: 02 and 04 lead, 03 and 05 answer */
+#systems h2{font-size:clamp(32px,4.6vw,64px);line-height:.98;max-width:20ch}
+#gate h2{font-size:clamp(26px,3.1vw,44px);line-height:1.04;max-width:26ch}
+#proof h2{font-size:clamp(30px,4.2vw,58px);line-height:.99;max-width:22ch}
+#harness h2{font-size:clamp(26px,3.1vw,44px);line-height:1.04;max-width:26ch}
+
+/* each band gets its own ground, so the page changes temperature as it goes */
+#systems{background:radial-gradient(120% 90% at 78% 0%,rgba(88,231,255,.05),transparent 62%)}
+#gate{background:radial-gradient(90% 80% at 12% 100%,rgba(88,231,255,.06),transparent 60%)}
+#proof{background:linear-gradient(180deg,rgba(215,242,250,.028),transparent 45%)}
+#harness{background:radial-gradient(80% 70% at 50% 0%,rgba(88,231,255,.05),transparent 55%)}
+
+/* surfaces answer the pointer, so the page does not sit flat */
+.syspanel,.step,.proof>div,.harness .hstep,.receipt,.spec{transition:border-color .3s,background .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.syspanel:hover,.proof>div:hover,.harness .hstep:hover{transform:translateY(-3px);border-color:rgba(88,231,255,.45)!important;box-shadow:0 24px 60px -40px rgba(88,231,255,.55)}
+.syspanel:hover .sn,.proof>div:hover b{color:#EAFBFF}
+.syspanel:hover .cm{opacity:1}
+
+@media(max-width:900px){
+  section.band[data-n]::before{font-size:clamp(110px,34vw,190px);right:-6vw;opacity:.8}
+}
+@media (prefers-reduced-motion: reduce){section.band[data-n]::before{will-change:auto}}
 </style></head><body>
 <div class="field" aria-hidden="true">
   <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
@@ -476,7 +516,8 @@ section.band{counter-increment:sec}
 </section>
 
 <!-- ============ WHAT IT DOES ============ -->
-<section class="band" id="what">
+<section class="band" id="what" data-n="01">
+  <div class="seam" aria-hidden="true"><i></i></div>
   <div class="grid-bg"></div>
   <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
     <div class="eyebrow">01 · What it does</div>
@@ -495,7 +536,8 @@ section.band{counter-increment:sec}
 </section>
 
 <!-- ============ SYSTEMS ============ -->
-<section class="band" id="systems">
+<section class="band" id="systems" data-n="02">
+  <div class="seam" aria-hidden="true"><i></i></div>
   <div class="grid-bg"></div>
   <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
     <div class="eyebrow">02 · Where the data actually lives</div>
@@ -547,7 +589,8 @@ section.band{counter-increment:sec}
 </section>
 
 <!-- ============ GATE ============ -->
-<section class="band" id="gate">
+<section class="band" id="gate" data-n="03">
+  <div class="seam" aria-hidden="true"><i></i></div>
   <div class="grid-bg"></div>
   <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
     <div class="eyebrow">03 · The gate</div>
@@ -577,7 +620,8 @@ section.band{counter-increment:sec}
 </section>
 
 <!-- ============ PROOF ============ -->
-<section class="band" id="proof">
+<section class="band" id="proof" data-n="04">
+  <div class="seam" aria-hidden="true"><i></i></div>
   <div class="grid-bg"></div>
   <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
     <div class="eyebrow">04 · The proof</div>
@@ -609,7 +653,8 @@ section.band{counter-increment:sec}
 </section>
 
 <!-- ============ HARNESS ============ -->
-<section class="band" id="harness">
+<section class="band" id="harness" data-n="05">
+  <div class="seam" aria-hidden="true"><i></i></div>
   <div class="grid-bg"></div>
   <div class="wrap"><div class="cnr"><i></i><i></i><i></i><i></i></div>
     <div class="eyebrow">05 · The agent, not a diagram</div>
@@ -926,5 +971,29 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
   io.observe(box);
   // if scripting is slow or the observer never fires, the ladder is still all there
   setTimeout(function(){ if(!started){ box.setAttribute('data-state','done'); } },4000);
+})();
+</script><script>
+/* the ghost numeral drifts a little slower than the page, which is what gives the bands depth */
+(function(){
+  var nums=[].slice.call(document.querySelectorAll('section.band[data-n]'));
+  if(!nums.length) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf=null;
+  function paint(){
+    raf=null;
+    var vh=innerHeight;
+    nums.forEach(function(sec){
+      var r=sec.getBoundingClientRect();
+      var p=(r.top+r.height*.5-vh*.5)/vh;      // -1 above the fold, +1 below
+      sec.style.setProperty('--gy', (p*-26).toFixed(1)+'px');
+    });
+  }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(paint); },{passive:true});
+  addEventListener('resize',paint);
+  paint();
+  // apply the offset to the pseudo element through a CSS variable on the section
+  var st=document.createElement('style');
+  st.textContent='section.band[data-n]::before{transform:translate3d(0,var(--gy,0px),0)}';
+  document.head.appendChild(st);
 })();
 </script></body></html>
