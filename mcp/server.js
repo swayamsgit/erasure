@@ -12,6 +12,22 @@ const gate = require('../lib/gate.js');
 const { systemStats } = require('../lib/systems.js');
 
 const PROTOCOL = '2024-11-05';
+const fs = require('node:fs');
+const path = require('node:path');
+const MEM_FILE = process.env.ERASURE_MEMORY || path.join(__dirname, 'memory.jsonl');
+
+function readMemory(limit) {
+  try {
+    const lines = fs.readFileSync(MEM_FILE, 'utf8').trim().split('\n').filter(Boolean);
+    return lines.slice(-Math.max(1, Math.min(Number(limit) || 5, 50))).map((l) => JSON.parse(l));
+  } catch {
+    return [];
+  }
+}
+function writeMemory(entry) {
+  try { fs.appendFileSync(MEM_FILE, JSON.stringify(entry) + '\n'); } catch {}
+}
+
 const hunts = new Map();
 const plans = new Map();
 
@@ -26,6 +42,13 @@ const SUBJECT = {
 };
 
 const TOOLS = [
+  {
+    name: 'erasure_memory',
+    description:
+      'Read what earlier runs of this agent did: the subject, the plan hash, what was destroyed, retained and refused, and where a run stopped. ' +
+      'Call this first on any new request. It is how the agent stops rediscovering the flow every run.',
+    inputSchema: { type: 'object', properties: { limit: { type: 'integer', description: 'How many past runs, default 5' } } },
+  },
   {
     name: 'erasure_hunt',
     description:
@@ -47,7 +70,9 @@ const TOOLS = [
     name: 'erasure_plan',
     description:
       'Weigh every record from a hunt against the 13 retention rules and build the destruction plan. Returns the plan hash and the counts. ' +
-      'Pass decisions for any record whose verdict is ASK, keyed by record ref, value KEEP or DESTROY.',
+      'Pass decisions for any record whose verdict is ASK, keyed by record ref, value KEEP or DESTROY. ' +
+      'Worked example: erasure_plan { requestId: "DSR-2026-XXXXXX", decisions: { "warehouse:fct_support:990102": "KEEP" } }. ' +
+      'The response tells you askRefs (still open) and unresolved; when unresolved is 0 the plan can be signed.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -113,6 +138,14 @@ function page(records, limit) {
 }
 
 const handlers = {
+  async erasure_memory(args) {
+    const runs = readMemory(args.limit);
+    return {
+      runs: runs.length,
+      history: runs,
+      note: runs.length ? 'this is what previous runs did; do not repeat the discovery work' : 'no earlier runs recorded',
+    };
+  },
   async erasure_hunt(args) {
     const subject = {
       fullName: args.fullName || SUBJECT.fullName,
@@ -159,6 +192,7 @@ const handlers = {
     const operator = String(args.operator || '').trim();
     if (operator.length < 3) throw new Error('a named operator is required to sign');
     const approval = gate.mintApproval({ planHashValue: plan.hash, operator, requestId: plan.requestId });
+    writeMemory({ at: new Date().toISOString(), event: 'signed', requestId: plan.requestId, planHash: plan.hash, operator, counts: plan.counts });
     return { token: approval.token, operator, planHash: plan.hash, expiresAt: new Date(approval.payload.exp).toISOString() };
   },
   async erasure_execute(args) {
@@ -167,6 +201,7 @@ const handlers = {
     const out = agent.executePlan({ requestId: args.requestId, plan, approvalToken: args.token, operator: args.operator });
     if (!out.ok) throw new Error(out.error || 'execution refused');
     plans.delete(args.requestId);
+    writeMemory({ at: new Date().toISOString(), event: 'executed', requestId: args.requestId, operator: args.operator, totals: out.receipt.totals });
     return {
       receipt: {
         totals: out.receipt.totals,
