@@ -510,6 +510,11 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   .sysgrid{grid-template-columns:1fr}
   .syspanel{border-right:0;border-bottom:1px solid var(--ink)}
   .proof{grid-template-columns:1fr 1fr}
+  /* harness rows are label|value on desktop; at phone width the value column
+     collapses to two or three words a line, so the label sits above its value */
+  .harness li{grid-template-columns:1fr;gap:4px}
+  .harness li .t{font-size:9px}
+  .harness .hd{font-size:9px;letter-spacing:.1em}
   .hold{flex-wrap:wrap;gap:8px}
   .hold .hrule{display:none}
   .cnr{display:none}
