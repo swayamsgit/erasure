@@ -1802,6 +1802,9 @@ section{position:relative}
 .grid-bg{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
   background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);
   background-size:64px 64px}
+
+.grainover{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.10;mix-blend-mode:overlay!important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
 .latticeover{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.10;mix-blend-mode:overlay!important;
   background-image:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.6) 0 1px,transparent 1.1px 5px);
   -webkit-mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%);
@@ -1818,6 +1821,10 @@ section{position:relative}
   if(!document.querySelector('.latticeover')){
     var l=document.createElement('div'); l.className='latticeover'; l.setAttribute('aria-hidden','true');
     document.body.insertBefore(l, document.body.firstChild);
+  }
+  if(!document.querySelector('.grainover')){
+    var g=document.createElement('div'); g.className='grainover'; g.setAttribute('aria-hidden','true');
+    document.body.insertBefore(g, document.body.firstChild);
   }
 })();
 </script></body>
