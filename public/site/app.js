@@ -327,3 +327,29 @@ boot().then(async () => {
   await Core.sleep(1200);
   go('receipt');
 });
+
+async function recordRun() {
+  const goTo = (id) => { const n = document.getElementById(id); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  await Core.sleep(1600);
+  await runHunt(true);
+  goTo('hunt'); await Core.sleep(2800);
+  goTo('classify'); await Core.sleep(2800);
+  const ask = S.plan.items.find((i) => i.verdict === 'ASK');
+  if (ask) { S.decisions[ask.ref] = 'RETAIN'; await buildPlan(); }
+  await Core.sleep(600);
+  goTo('gate'); await Core.sleep(1000);
+  $('operator').value = 'Swayams Mohanty'; gateState();
+  await Core.sleep(600);
+  const t0 = performance.now();
+  await new Promise((res) => { (function tick() {
+    const p = Math.min(1, (performance.now() - t0) / 1100);
+    $('signFill').style.width = `${p * 100}%`;
+    $('signLabel').textContent = p < 1 ? 'signing…' : 'signed';
+    if (p < 1) requestAnimationFrame(tick); else res();
+  })(); });
+  await sign();
+  await Core.sleep(2400);
+  goTo('receipt'); await Core.sleep(5000);
+}
+
+boot().then(() => { if (new URLSearchParams(location.search).get('rec')) recordRun(); });

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erasure — every record, one signature</title>
+<link rel="stylesheet" href="/v2a/styles.css" />
+</head>
+<body>
+<canvas id="scene"></canvas>
+<nav id="idx"><a data-s="top" class="on">hero</a><a data-s="hunt">hunt</a><a data-s="classify">weigh</a><a data-s="gate">gate</a><a data-s="cards">systems</a><a data-s="receipt">receipt</a></nav>
+
+<div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
+
+<header id="bar">
+  <a class="logo" href="#top">erasure</a>
+  <div class="barR">
+    <span class="stat" id="idxStatus"><i></i>gate armed</span>
+    <button class="btn" id="dockRun">Run erasure ↵</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker"><span>DPDP ACT 2023 · §12</span><span class="dash"></span><span>RIGHT TO ERASURE</span></div>
+    <h1>Every record.<br/><b>One signature.</b></h1>
+    <p class="lede">One person asks a company to forget them. Erasure hunts every copy across four live systems, weighs each record against thirteen retention rules, and stops with its hand over the delete until a named human signs.</p>
+    <div class="tags">
+      <span>4 LIVE SYSTEMS</span><span>13 RETENTION RULES</span><span class="red">IRREVERSIBLE GATE</span><span>675 RECORDS · 6 REFUSED</span>
+    </div>
+    <div class="heroFoot">
+      <button class="btn big" id="btnRun">Run erasure ↵</button>
+      <div class="console"><span class="p">$</span> <span id="conLine">ready · 4 systems · 98,377 rows</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="state">
+  <div class="wrap">
+    <h2 class="sticky">The law decides.<br/><b>Not the agent.</b></h2>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap"><p>ERASURE WITHOUT GUESSWORK, SHADOW COPIES, OR A SIGNATURE THAT CAN BE USED TWICE.</p></div>
+</section>
+
+
+<section class="marquee"><div class="mrow"><span>HUNT EVERY COPY</span><i>·</i><span>WEIGH IT AGAINST THE LAW</span><i>·</i><span>STOP AT THE GATE</span><i>·</i><span>ONE SIGNATURE</span><i>·</i><span>PROVE IT AFTERWARDS</span><i>·</i><span>HUNT EVERY COPY</span><i>·</i><span>WEIGH IT AGAINST THE LAW</span><i>·</i><span>STOP AT THE GATE</span><i>·</i><span>ONE SIGNATURE</span><i>·</i><span>PROVE IT AFTERWARDS</span><i>·</i></div></section>
+
+<section class="act" id="hunt">
+  <div class="wrap">
+    <div class="actHead"><div class="word">HUNT</div><div class="actMeta"><h3>Every copy, in every store it leaked into.</h3><p>Real SQL against four separate databases, matching on email, phone and customer key. A name on its own is a candidate, never an identity, so the two other Ananya Raos in Pune and Hyderabad are refused out loud.</p></div></div>
+    <div class="table" id="systems">
+      <div class="trow hd"><div>system</div><div>engine</div><div>rows scanned</div><div>records</div><div>name-only rejected</div></div>
+    </div>
+    <div class="cap" id="cap"></div>
+    <div class="trace" id="trace"></div>
+  </div>
+</section>
+
+<section class="act alt" id="classify">
+  <div class="wrap">
+    <div class="actHead"><div class="word">WEIGH</div><div class="actMeta"><h3>Thirteen rules, each citing the obligation behind it.</h3><p>Invoices survive eight years. Consent and its withdrawal survive as proof. An open dispute and an investigation hold survive. Analytics keep their purpose with the identifiers stripped. Sealed backups are suppressed, never edited.</p></div></div>
+    <div class="verdicts" id="verdicts">
+      <div class="vd first"><div class="n" id="v-destroy">0</div><div class="k">destroy</div><div class="d">No purpose survives withdrawal of consent.</div><div class="bar"></div></div>
+      <div class="vd"><div class="n" id="v-pseudo">0</div><div class="k">pseudonymise</div><div class="d">Analytics keeps its purpose, identifiers replaced.</div><div class="bar"></div></div>
+      <div class="vd"><div class="n" id="v-retain">0</div><div class="k">retain</div><div class="d">Invoices, consent proof, live disputes, holds.</div><div class="bar"></div></div>
+      <div class="vd"><div class="n" id="v-suppress">0</div><div class="k">suppress</div><div class="d">Sealed backups, re-applied on restore.</div><div class="bar"></div></div>
+      <div class="vd"><div class="n" id="v-ask">0</div><div class="k">ask</div><div class="d">One record the rules refuse to decide alone.</div><div class="bar"></div></div>
+    </div>
+    <div class="askcard" id="askcard" hidden>
+      <div class="askhd"><span class="pip"></span>open question · the rules stop here</div>
+      <div id="askList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="gate">
+  <div class="wrap">
+    <div class="actHead"><div class="word">GATE</div><div class="actMeta"><h3>Nothing is destroyed without a name.</h3><p>The plan is hashed. A single-use approval is minted only when a named operator signs, bound to that exact plan, expiring in ten minutes. Execution refuses a stale plan, an altered plan, an unsigned plan, a different operator, or records that moved since the plan was built.</p></div></div>
+    <div class="gateGrid">
+      <div class="gateBox">
+        <div class="hashbox" id="planHash">PLAN HASH · run the hunt to build one</div>
+        <div class="field"><label>operator</label><input id="operator" placeholder="type your full name" autocomplete="off" spellcheck="false"/></div>
+        <button class="sign" id="btnSign" disabled><span class="fill" id="signFill"></span><span id="signLabel">Hold to sign and destroy</span></button>
+        <div class="note" id="gateNote">the approval is logged with your name and cannot be replayed</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="i">01</div><div><div class="t">Hold, do not click</div><div class="d">A press that completes mints the approval. A slip cancels it.</div></div></div>
+        <div class="step"><div class="i">02</div><div><div class="t">Bound to one plan</div><div class="d">The signature names the plan hash, so it cannot be moved to another set of records.</div></div></div>
+        <div class="step"><div class="i">03</div><div><div class="t">Ten minutes, one use</div><div class="d">Expired or replayed approvals are refused at execution.</div></div></div>
+        <div class="step"><div class="i">04</div><div><div class="t">Then, and only then</div><div class="d">Deletion runs, and the ledger records who signed and what went.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards">
+  <div class="wrap">
+    <h2 class="shead">The four systems<br/><b>and the paper trail.</b></h2>
+    <div class="cardGrid">
+      <article class="card"><div class="ct">CRM</div><div class="cn">13,697</div><div class="cd">PostgreSQL 15 · contacts, consent, notes, tickets</div></article>
+      <article class="card"><div class="ct">Warehouse</div><div class="cn">54,266</div><div class="cd">BigQuery · dim_customer and six fact tables</div></article>
+      <article class="card"><div class="ct">Log store</div><div class="cn">30,260</div><div class="cd">Elasticsearch · request payloads and actor refs</div></article>
+      <article class="card"><div class="ct">Backups</div><div class="cn">154</div><div class="cd">S3 and tape · WORM sealed, suppress only</div></article>
+      <article class="card mint"><div class="ct">Retention rules</div><div class="cn">13</div><div class="cd">Each one cites the obligation it enforces</div></article>
+      <article class="card mint"><div class="ct">Ledger</div><div class="cn">chained</div><div class="cd">Append-only, hash-chained, updates blocked at the DB</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="receipt mintsec" id="receipt">
+  <div class="wrap">
+    <h2 class="shead">Proof,<br/><b>not a promise.</b></h2>
+    <p class="rlede">The agent hunts the same identifiers again after execution and checks every retained record row by row.</p>
+    <div class="bigrow">
+      <div class="br"><div class="n" id="r-destroyed">—</div><div class="k">records destroyed</div></div>
+      <div class="br"><div class="n" id="r-pseudo">—</div><div class="k">identifiers replaced</div></div>
+      <div class="br"><div class="n" id="r-retained">—</div><div class="k">retained by law</div></div>
+      <div class="br"><div class="n" id="r-residual">—</div><div class="k">live copies left</div></div>
+    </div>
+    <div class="checks" id="checks"><div class="ck"><span>Awaiting execution</span><b>—</b></div></div>
+    <div class="ledger" id="ledger">LEDGER · —</div>
+    <button class="btn ghost" id="btnDownload">Download the receipt</button>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Activate <b>erasure</b>.</h2>
+    <p>One request, one hunt, one signature, one receipt anyone can verify.</p>
+    <button class="btn big" id="dockRun2">Run erasure ↵</button>
+  </div>
+</section>
+
+<script src="/core.js"></script>
+<script src="/v2a/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erasure console</title>
+<style>
+@import url('/assets/fonts.css');
+:root{--bg:#0a1618;--panel:#0d1e21;--mint:#5eff88;--mint2:#98feb8;--ink:#eaf5f0;--dim:rgba(234,245,240,.5);--line:rgba(234,245,240,.12);--red:#ff9b9b;--mono:'IBM Plex Mono',monospace;--disp:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--disp);cursor:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.app{position:relative;z-index:2;height:100vh;display:grid;grid-template-rows:52px 1fr 34px;grid-template-columns:1fr}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:rgba(10,22,24,.7)}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+.top .mid{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;gap:22px}
+.top .mid b{color:var(--ink);font-weight:400}
+.btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--mint);color:#04120b;border:0;padding:10px 16px;transition:.2s}
+.btn:hover{background:var(--mint2)}
+.btn[disabled]{opacity:.45}
+.grid{display:grid;grid-template-columns:290px 1fr 400px;min-height:0}
+.col{border-right:1px solid var(--line);padding:18px 18px 10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.col:last-child{border-right:0}
+h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(234,245,240,.4);margin-bottom:14px;font-weight:400}
+.sys{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(234,245,240,.07);font-size:14px}
+.sys .m{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:rgba(234,245,240,.34);display:block;margin-top:4px}
+.sys .n{font-family:var(--mono);font-size:13px;color:var(--mint)}
+.trace{margin-top:22px;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:rgba(234,245,240,.62);flex:1;overflow:hidden}
+.tr{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(234,245,240,.07);opacity:0;transform:translateY(6px);transition:.35s}
+.tr.in{opacity:1;transform:none}
+.tr .t{color:var(--ink);flex:1}
+.tr .ms{color:rgba(234,245,240,.3)}
+.center{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px}
+.bignum{text-align:center}
+.bignum .n{font-size:clamp(90px,13vw,190px);line-height:.82;letter-spacing:-.05em;font-weight:500;color:var(--mint)}
+.bignum .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+.rail{width:min(760px,84%);display:grid;grid-template-columns:repeat(45,1fr);gap:3px}
+.tick{height:6px;background:rgba(94,255,136,.28)}
+.tick.d{background:rgba(94,255,136,.55)}
+.tick.dead{background:rgba(234,245,240,.06)}
+.railcap{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(234,245,240,.35);display:flex;gap:22px}
+.railcap b{color:var(--mint);font-weight:400}
+.verdicts{display:flex;flex-direction:column;gap:0}
+.vd{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(234,245,240,.08)}
+.vd .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.vd .n{font-family:var(--mono);font-size:15px}
+.vd:first-child .n{color:var(--mint)}
+.hashbox{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--mint2);border:1px solid rgba(94,255,136,.24);padding:10px 12px;word-break:break-all;line-height:1.5;margin-top:16px}
+.field{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 8px;margin-top:14px}
+.field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(234,245,240,.4)}
+.field input{background:transparent;border:0;outline:none;color:var(--mint);font-family:var(--mono);font-size:12.5px;text-align:right;min-width:180px}
+.sign{margin-top:16px;width:100%;height:50px;border:1px solid var(--mint);background:transparent;color:var(--mint);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;position:relative;overflow:hidden}
+.sign[disabled]{opacity:.4;border-color:var(--line);color:rgba(234,245,240,.5)}
+.sign .fill{position:absolute;inset:0;width:0;background:rgba(94,255,136,.22)}
+.sign span{position:relative}
+.note{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,245,240,.35);margin-top:12px;line-height:1.6}
+.ck{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(234,245,240,.08);font-size:12.5px;font-family:var(--mono)}
+.ck b{color:var(--mint)}
+.ledger{font-family:var(--mono);font-size:9px;color:rgba(234,245,240,.4);margin-top:12px;word-break:break-all}
+.ask{margin-top:14px;border:1px solid rgba(94,255,136,.28);padding:12px}
+.ask .h{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+.ask .s{font-size:12.5px;line-height:1.45;color:var(--ink)}
+.ask .b{display:flex;gap:8px;margin-top:10px}
+.ask button{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border:1px solid rgba(94,255,136,.4);background:transparent;color:var(--mint)}
+.ask button[data-d]{border-color:rgba(255,155,155,.4);color:var(--red)}
+.ticker{border-top:1px solid var(--line);display:flex;align-items:center;padding:0 20px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(234,245,240,.42);gap:26px;overflow:hidden}
+.ticker b{color:var(--mint);font-weight:400}
+.cur{position:fixed;width:26px;height:26px;border:1px solid rgba(94,255,136,.5);border-radius:50%;pointer-events:none;z-index:99;mix-blend-mode:screen}
+.curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:100}
+.mintstate .col{background:rgba(94,255,136,.04)}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
+<div class="app">
+  <div class="top">
+    <div class="brand">erasure<span style="color:rgba(234,245,240,.3)"> / console</span></div>
+    <div class="mid"><span>subject <b>ananya.rao@gmail.com</b></span><span>store <b id="t-store">4 online</b></span><span>gate <b id="t-gate">armed</b></span></div>
+    <button class="btn" id="run">Run hunt ↵</button>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <h4>systems scanned</h4>
+      <div id="systems"></div>
+      <h4 style="margin-top:22px">tool trace</h4>
+      <div class="trace" id="trace"></div>
+    </div>
+    <div class="col center">
+      <div class="bignum"><div class="n" id="big">0</div><div class="k" id="bigk">records found for this subject</div></div>
+      <div class="rail" id="rail"></div>
+      <div class="railcap"><span><b id="c-destroy">0</b> to destroy</span><span><b id="c-pseudo">0</b> to pseudonymise</span><span><b id="c-retain">0</b> retained by law</span><span><b id="c-refused">0</b> name-only refused</span></div>
+    </div>
+    <div class="col">
+      <h4>classification</h4>
+      <div class="verdicts">
+        <div class="vd"><span class="k">destroy</span><span class="n" id="v-destroy">0</span></div>
+        <div class="vd"><span class="k">pseudonymise</span><span class="n" id="v-pseudo">0</span></div>
+        <div class="vd"><span class="k">retain</span><span class="n" id="v-retain">0</span></div>
+        <div class="vd"><span class="k">suppress</span><span class="n" id="v-suppress">0</span></div>
+        <div class="vd"><span class="k">ask</span><span class="n" id="v-ask">0</span></div>
+      </div>
+      <div id="askbox"></div>
+      <h4 style="margin-top:22px">the gate</h4>
+      <div class="hashbox" id="hash">PLAN HASH · run the hunt</div>
+      <div class="field"><label>operator</label><input id="operator" placeholder="full name" /></div>
+      <button class="sign" id="sign" disabled><span class="fill" id="fill"></span><span id="signLabel">Hold to sign and destroy</span></button>
+      <div class="note" id="note">the approval is bound to the plan hash and cannot be replayed</div>
+      <div id="checks"></div>
+      <div class="ledger" id="ledger"></div>
+    </div>
+  </div>
+  <div class="ticker"><span><b>DPDP ACT 2023 §12</b></span><span id="tick">idle · awaiting operator</span><span style="margin-left:auto"><b id="t-clock">--:--:--</b></span></div>
+</div>
+<script src="/core.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const S = { hunt: null, plan: null, decisions: {}, receipt: null };
+
+/* cursor */
+(function(){ const c=$('cur'),d=$('curdot'); let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;});
+  (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
+})();
+
+/* field */
+(function(){ const cv=$('scene'),ctx=cv.getContext('2d'); let W,H,pts=[],t0=performance.now(),phase='idle';
+  const N=675; const build=()=>{pts=[];for(let i=0;i<N;i++){const c=i%45,r=Math.floor(i/45);pts.push({bx:(c+.5)/45,by:(r+.5)/15,s:Math.random()*1000,sp:.3+Math.random()*.7,kind:i<275?'d':'p',alive:true});}};
+  const resize=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+  const draw=(now)=>{const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+    for(const p of pts){ if(!p.alive)continue;
+      const x=(p.bx+Math.sin(t*.35*p.sp+p.s)*.012)*W, y=(p.by+Math.cos(t*.28*p.sp+p.s*1.7)*.008)*H;
+      const pulse=.55+.45*Math.sin(t*1.1*p.sp+p.s);
+      const base=phase==='idle'?.35:.6;
+      ctx.beginPath();ctx.fillStyle=`rgba(94,255,136,${Math.min(1,base*pulse)})`;
+      ctx.arc(x,y,p.kind==='d'?2.2:1.5,0,Math.PI*2);ctx.fill(); }
+    requestAnimationFrame(draw); };
+  addEventListener('resize',resize); resize(); build(); requestAnimationFrame(draw);
+  window.__field={ erase(){ pts.filter(p=>p.kind==='d').forEach((p,i)=>setTimeout(()=>p.alive=false,i*1.1)); }, set(p){phase=p;} };
+})();
+
+/* clock */
+setInterval(()=>{ $('t-clock').textContent = new Date().toLocaleTimeString('en-GB'); }, 1000);
+
+function tick(msg){ $('tick').textContent = msg; }
+
+async function runHunt(){
+  $('run').disabled = true; tick('hunting · four systems');
+  try {
+    const h = await Core.hunt(Core.DEFAULT_SUBJECT);
+    S.hunt = h;
+    $('systems').innerHTML = h.systems.map(s=>`<div class="sys"><div>${Core.esc(s.name)}<span class="m">${Core.esc(s.engine)}</span></div><div class="n">${s.found}</div></div>`).join('');
+    $('trace').innerHTML = h.trace.map((t,i)=>`<div class="tr" data-i="${i}"><span class="t">${Core.esc(t.tool)}</span><span class="ms">${t.ms}ms</span></div>`).join('');
+    document.querySelectorAll('.tr').forEach((n,i)=>setTimeout(()=>n.classList.add('in'), 110*i));
+    $('rail').innerHTML = h.records.map(r=>`<div class="tick ${r.verdict==='DESTROY'?'d':''}" data-v="${r.verdict}"></div>`).join('');
+    countTo($('big'), h.records.length);
+    $('bigk').textContent = `records found across ${h.systems.length} systems`;
+    $('c-refused').textContent = h.rejected;
+    $('t-store').textContent = `${h.systems.length} online`;
+    await buildPlan();
+    tick(`hunt complete · ${h.records.length} records · ${h.scanned.toLocaleString()} rows examined · ${h.rejected} name-only refused`);
+  } catch (e) { tick('hunt failed: ' + e.message); }
+  finally { $('run').disabled = false; }
+}
+
+function countTo(el, target){ const t0=performance.now(); (function step(n){ const p=Math.min(1,(n-t0)/900); el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN'); if(p<1)requestAnimationFrame(step); })(performance.now()); }
+
+async function buildPlan(){
+  const p = await Core.plan(S.hunt.requestId, S.decisions);
+  S.plan = p;
+  $('v-destroy').textContent = p.counts.DESTROY;
+  $('v-pseudo').textContent = p.counts.PSEUDONYMIZE;
+  $('v-retain').textContent = p.counts.RETAIN;
+  $('v-suppress').textContent = p.counts.SUPPRESS;
+  $('v-ask').textContent = p.counts.ASK;
+  $('c-destroy').textContent = p.counts.DESTROY;
+  $('c-pseudo').textContent = p.counts.PSEUDONYMIZE;
+  $('c-retain').textContent = p.counts.RETAIN;
+  $('hash').textContent = 'PLAN HASH · ' + p.hash;
+  const asks = p.items.filter(i=>i.verdict==='ASK');
+  if (asks.length){
+    $('askbox').innerHTML = `<div class="ask"><div class="h">open question · operator decides</div><div class="s">${Core.esc(asks[0].summary)}</div>
+      <div class="b"><button data-k="RETAIN">Keep it</button><button data-d="DESTROY">Destroy it</button></div></div>`;
+    $('askbox').querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
+      S.decisions[asks[0].ref] = b.dataset.k ? 'RETAIN' : 'DESTROY';
+      await buildPlan(); gateState();
+    }));
+  } else {
+    const decided = p.items.find(i=>i.decidedBy==='operator');
+    $('askbox').innerHTML = decided ? `<div class="ask"><div class="h">decided by operator</div><div class="s">${Core.esc(decided.summary)} → ${decided.verdict==='DESTROY'?'destroy':'keep'}</div></div>` : '';
+  }
+  $('note').textContent = p.unresolved ? `${p.unresolved} record needs an operator decision before this plan can be signed` : 'the approval is bound to the plan hash and cannot be replayed';
+  gateState();
+  tick(`plan ${p.hash.slice(0,12)} · ${p.counts.DESTROY} to destroy · ${p.unresolved} open`);
+}
+
+function gateState(){ const op=($('operator').value||'').trim(); $('sign').disabled = !(S.plan && S.plan.unresolved===0 && op.length>=3); }
+$('operator').addEventListener('input', gateState);
+
+let hold=null;
+$('sign').addEventListener('pointerdown',(e)=>{ if($('sign').disabled) return; e.preventDefault();
+  const t0=performance.now();
+  (function t(){ const p=Math.min(1,(performance.now()-t0)/1100); $('fill').style.width=`${p*100}%`; $('signLabel').textContent=p<1?'signing…':'signed'; if(p<1) hold=requestAnimationFrame(t); else { $('signLabel').textContent='signed'; execute(); } })();
+});
+addEventListener('pointerup',()=>{ if(hold){cancelAnimationFrame(hold);hold=null; if(!S.receipt){$('fill').style.width='0%';$('signLabel').textContent='Hold to sign and destroy';}} });
+
+async function execute(){
+  try {
+    const op=($('operator').value||'').trim();
+    tick('approval minted · executing');
+    const approval = await Core.approve(S.plan, op);
+    const r = await Core.execute(S.plan, approval, op);
+    S.receipt = r;
+    window.__field.set('erased'); window.__field.erase();
+    document.querySelectorAll('.tick.d').forEach((n,i)=>setTimeout(()=>n.classList.add('dead'), i*1.1));
+    document.body.classList.add('mintstate');
+    const chain = (await Core.ledger()).chain;
+    const v = r.verification;
+    $('checks').innerHTML = [
+      ['live copies remaining', v.residual, v.residual===0],
+      ['retained still present', `${v.retainedPresent}/${v.retained}`, v.retainedPresent===v.retained],
+      ['suppression markers', v.suppressed, true],
+      ['ledger chain', chain.ok?'valid':'broken', chain.ok],
+    ].map(([k,val,ok])=>`<div class="ck"><span>${ok?'[ ok ]':'[ !! ]'} ${k}</span><b>${val}</b></div>`).join('');
+    $('ledger').textContent = `LEDGER · entry ${r.ledger.seq} · ${r.ledger.hash}`;
+    $('t-gate').textContent = 'erased';
+    countTo($('big'), 0);
+    $('bigk').textContent = 'live copies of this person left';
+    tick(`erased · ${r.totals.destroyed} destroyed · ${r.totals.pseudonymized} pseudonymised · ${r.totals.retained} retained · 0 live copies`);
+  } catch (e) { tick('refused: ' + e.message); $('signLabel').textContent = e.message; }
+}
+
+$('run').addEventListener('click', runHunt);
+
+/* recording autopilot */
+async function recordRun(){
+  await Core.sleep(1400);
+  await runHunt();
+  await Core.sleep(3200);
+  const ask = S.plan.items.find(i=>i.verdict==='ASK');
+  if (ask){ S.decisions[ask.ref]='RETAIN'; await buildPlan(); gateState(); }
+  await Core.sleep(1400);
+  $('operator').value='Swayams Mohanty'; gateState();
+  await Core.sleep(900);
+  const t0=performance.now();
+  await new Promise(res=>{ (function t(){ const p=Math.min(1,(performance.now()-t0)/1100); $('fill').style.width=`${p*100}%`; $('signLabel').textContent=p<1?'signing…':'signed'; if(p<1) requestAnimationFrame(t); else res(); })(); });
+  await execute();
+  await Core.sleep(5000);
+}
+runHunt && (window.onload = () => { if (new URLSearchParams(location.search).get('rec')) recordRun(); });
+</script>
+</body>
+</html>

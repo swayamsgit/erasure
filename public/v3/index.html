@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erasure — AI Erasure. Proven, Continuous.</title>
+<style>
+@import url('/assets/fonts.css');
+:root{
+  --bg:#0b191b;--bg2:#0e2124;--accent-rgb:94,255,136;--mint:rgb(var(--accent-rgb));--mint2:rgba(var(--accent-rgb),.65);--ink:#eef7f2;
+  --dim:rgba(238,247,242,.55);--line:rgba(238,247,242,.14);--red:#ff6b6b;
+  --mono:'IBM Plex Mono',monospace;--disp:'Inter Tight',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{max-width:1420px;margin:0 auto;padding:0 40px;position:relative;z-index:3}
+.cur{position:fixed;width:28px;height:28px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:screen}
+.curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:1000}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 34px;mix-blend-mode:normal}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+nav{display:flex;gap:34px;align-items:center}
+nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.72)}
+nav a:hover{color:var(--mint)}
+.pill{background:var(--mint);color:#04120b;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border-radius:999px;border:0}
+.pill:hover{background:var(--mint2)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px;overflow:hidden}
+.heroArt{position:absolute;inset:0;z-index:1;background:
+  radial-gradient(80% 60% at 70% 20%,rgba(var(--accent-rgb),.12),transparent 60%),
+  radial-gradient(50% 50% at 20% 80%,rgba(var(--accent-rgb),.06),transparent 60%);
+}
+.heroMeta{position:absolute;top:120px;left:40px;z-index:4;display:flex;flex-direction:column;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.heroMeta b{color:var(--mint);font-weight:400}
+.heroRight{position:absolute;top:120px;right:40px;z-index:4;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
+h1{position:relative;z-index:4;font-size:clamp(46px,6.4vw,104px);line-height:.94;letter-spacing:-.035em;font-weight:500;max-width:15ch}
+h1 b{color:var(--mint);font-weight:500}
+.heroFoot{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin-top:44px;gap:24px;flex-wrap:wrap}
+.scrollcue{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.4);display:flex;align-items:center;gap:10px}
+.scrollcue i{width:26px;height:1px;background:rgba(238,247,242,.35);display:block;animation:pull 2.2s ease-in-out infinite}
+@keyframes pull{0%,100%{transform:translateX(0);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+
+/* statement */
+.statement{padding:190px 0 120px;text-align:center;position:relative;z-index:3}
+.statement p{font-size:clamp(26px,3.4vw,48px);line-height:1.18;letter-spacing:-.02em;max-width:22ch;margin:0 auto}
+.statement p b{color:var(--mint);font-weight:500}
+.ask{max-width:640px;margin:56px auto 0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;background:rgba(14,33,36,.7);backdrop-filter:blur(6px)}
+.ask input{flex:1;background:transparent;border:0;outline:none;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.ask input::placeholder{color:rgba(238,247,242,.4)}
+
+/* giant statements */
+.giant{position:relative;z-index:3;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.giant h2{font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
+.giant .fade{color:rgba(238,247,242,.22);transition:color 1.1s cubic-bezier(.16,1,.3,1)}
+.giant.on .fade{color:rgba(238,247,242,.92)}
+.giant .lit{color:var(--ink)}
+.giant .acc{color:var(--mint)}
+.giant .sub{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.42)}
+
+/* pinned console */
+.stage{position:relative;z-index:3;padding:40px 0 120px}
+.rail{position:absolute;left:40px;top:120px;z-index:5;display:flex;flex-direction:column;gap:26px}
+.rail span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.28);transition:.35s;position:relative;padding-left:18px}
+.rail span:before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:rgba(238,247,242,.3)}
+.rail span.on{color:var(--mint)}
+.rail span.on:before{width:12px;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.sticky{position:sticky;top:88px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.96),rgba(11,25,27,.98));box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paneL{padding:34px 30px;border-right:1px solid var(--line)}
+.paneL h3{font-size:clamp(24px,2.4vw,34px);line-height:1.06;letter-spacing:-.025em;margin-bottom:14px}
+.paneL h3 b{color:var(--mint);font-weight:500}
+.paneL p{font-size:13px;line-height:1.6;color:var(--dim);margin-bottom:22px}
+.subj{font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:rgba(238,247,242,.75);display:flex;justify-content:space-between}
+.subj b{color:var(--mint);font-weight:400}
+.run{width:100%;margin-top:14px;background:var(--mint);color:#04120b;border:0;border-radius:6px;padding:15px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.run:hover{background:var(--mint2)}
+.paneL .tiny{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.32);margin-top:14px;line-height:1.7}
+.paneR{padding:26px 26px 22px;display:flex;flex-direction:column;min-height:430px}
+.termBar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.4);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.termBar i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.rows{flex:1;overflow:hidden;font-family:var(--mono);font-size:11px;line-height:1.75}
+.r{display:grid;grid-template-columns:1fr 96px 60px;gap:10px;padding:4px 0;border-bottom:1px solid rgba(238,247,242,.05);opacity:0;transform:translateY(6px);transition:.3s}
+.r.in{opacity:1;transform:none}
+.r .v{color:var(--mint)}
+.r .v.ret{color:#ffd479}
+.r .v.sup{color:#7fb6ff}
+.r .v.ask{color:var(--red)}
+.r .s{color:rgba(238,247,242,.38);text-align:right}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:16px}
+.counts div{background:#0b1a1c;padding:12px 10px;font-family:var(--mono)}
+.counts .n{font-size:19px;color:var(--mint)}
+.counts .k{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.4);margin-top:5px}
+
+/* panels behind the card */
+.panel{min-height:64vh;display:flex;align-items:center;padding:80px 0 80px 220px;position:relative;z-index:2}
+.panel h4{font-size:clamp(30px,4vw,62px);line-height:.98;letter-spacing:-.035em;font-weight:500;max-width:18ch}
+.panel h4 b{color:var(--mint);font-weight:500}
+.panel .body{max-width:44ch;margin-top:20px;color:var(--dim);font-size:14.5px;line-height:1.65}
+.stats{display:flex;gap:60px;margin-top:36px;font-family:var(--mono)}
+.stats .n{font-size:clamp(30px,3.4vw,52px);color:var(--mint);letter-spacing:-.02em}
+.stats .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.42);margin-top:8px}
+
+/* wordmark */
+.wordmark{position:relative;z-index:3;padding:120px 0;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.wordmark div{font-size:clamp(60px,15vw,220px);line-height:.8;letter-spacing:-.06em;font-weight:600;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(238,247,242,.25)}
+.wordmark div span{-webkit-text-stroke:0;color:var(--mint)}
+
+/* final */
+.final{position:relative;z-index:3;padding:160px 0 120px;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.final h2{font-size:clamp(44px,8vw,132px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;font-weight:600}
+.final h2 b{color:var(--mint);font-weight:600}
+.final p{color:var(--dim);margin:24px 0 34px;font-size:15px}
+footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);padding:34px 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
+
+.stageGrid{display:grid;grid-template-columns:minmax(340px,44%) 1fr;gap:44px;align-items:start;padding-top:40px}
+.cardCol{position:relative}
+.sticky{position:sticky;top:88px;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.97),rgba(11,25,27,.99));box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.paneL{padding:30px 26px;border-bottom:1px solid var(--line)}
+.paneL h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
+.paneL p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-bottom:18px}
+.paneR{padding:20px 22px 18px;min-height:300px;display:flex;flex-direction:column}
+.rows{max-height:240px}
+.panels{padding-bottom:80px}
+.panel{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-bottom:1px solid rgba(238,247,242,.07)}
+.panel:last-child{border-bottom:0}
+.pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+.panel h4{font-size:clamp(28px,3.4vw,52px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
+.panel h4 b{color:var(--mint);font-weight:500}
+.panel .body{max-width:46ch;margin-top:18px;color:var(--dim);font-size:14px;line-height:1.65}
+.mini{margin-top:26px;border-top:1px solid var(--line)}
+.mrow2{display:grid;grid-template-columns:1.2fr 1fr 70px 90px;gap:12px;padding:11px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.6)}
+.mrow2 b{color:var(--mint);font-weight:400;text-align:right}
+.mrow2 i{color:rgba(238,247,242,.32);font-style:normal;text-align:right;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.qcard,.gcard{margin-top:26px;border:1px solid rgba(var(--accent-rgb),.3);padding:18px 20px;background:rgba(var(--accent-rgb),.04)}
+.qh,.gh{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.qs{font-size:15px;margin-top:10px;line-height:1.4}
+.qb{display:flex;gap:10px;margin-top:14px}
+.qb span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(var(--accent-rgb),.4);color:var(--mint);padding:8px 12px}
+.gv{font-family:var(--mono);font-size:14px;color:var(--mint2);margin-top:10px}
+.gs{margin-top:16px;border:1px solid var(--mint);color:var(--mint);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px;text-align:center}
+
+@media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+<div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
+
+<header>
+  <div class="brand">erasure</div>
+  <nav>
+    <a href="#stage">Platform</a><a href="#hunt">Hunt</a><a href="#weigh">Weigh</a><a href="#sign">Gate</a>
+    <button class="pill" id="cta">Try erasure</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="heroArt"></div>
+  <div class="heroMeta">
+    <span>DPDP ACT 2023 <b>§12</b></span>
+    <span>RIGHT TO ERASURE</span>
+    <span>4 SYSTEMS <b>LIVE</b></span>
+    <span>13 RULES <b>IN FORCE</b></span>
+  </div>
+  <div class="heroRight">One person asks a company to forget them. Erasure hunts every copy, weighs each record against the law, and refuses to destroy anything without a signed human approval.</div>
+  <div class="wrap">
+    <h1>AI Erasure.<br/><b>Proven, Continuous.</b></h1>
+    <div class="heroFoot">
+      <div class="scrollcue"><i></i>scroll to run a real erasure</div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.4)">675 records · 6 name-only matches refused · 0 live copies after</div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p>Erasure is the <b>proof</b> that a company forgot you.</p>
+    <div class="ask">
+      <input id="subj" value="ananya.rao@gmail.com" spellcheck="false" />
+      <button class="pill" id="askBtn">Run erasure</button>
+    </div>
+  </div>
+</section>
+
+<section class="giant" id="hunt">
+  <div>
+    <h2><span class="fade">Copies keep</span><br/><span class="lit">multiplying</span></h2>
+    <div class="sub">four systems · four databases · one identity</div>
+  </div>
+</section>
+
+<section class="stage" id="stage">
+  <div class="rail" id="rail"><span class="on">hunt</span><span>weigh</span><span>sign</span><span>prove</span></div>
+  <div class="wrap stageGrid">
+    <div class="cardCol">
+      <div class="sticky">
+        <div class="paneL">
+          <h3>What should this company <b>forget</b>?</h3>
+          <p>The agent resolves the subject, queries every store, and classifies each record against thirteen retention rules before anything is touched.</p>
+          <div class="subj"><span>subject</span><b>ananya.rao@gmail.com</b></div>
+          <button class="run" id="run">Run hunt ↵</button>
+          <div class="tiny" id="status">idle · awaiting operator</div>
+        </div>
+        <div class="paneR">
+          <div class="termBar"><i></i><span id="termTitle">records · live</span></div>
+          <div class="rows" id="rows"></div>
+          <div class="counts">
+            <div><div class="n" id="c-d">0</div><div class="k">destroy</div></div>
+            <div><div class="n" id="c-p">0</div><div class="k">pseudonymise</div></div>
+            <div><div class="n" id="c-r">0</div><div class="k">retain</div></div>
+            <div><div class="n" id="c-a">0</div><div class="k">ask</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel" id="p1">
+        <div class="pk">01 — hunt</div>
+        <h4>Four systems, <b>four databases</b>, one identity.</h4>
+        <p class="body">Real SQL against the CRM, the warehouse, the log store and the sealed backups, matched on email, phone and customer key. A name on its own is a candidate, never an identity.</p>
+        <div class="mini">
+          <div class="mrow2"><span>CRM</span><span>PostgreSQL 15</span><b>15</b><i>3 refused</i></div>
+          <div class="mrow2"><span>Warehouse</span><span>BigQuery</span><b>396</b><i>3 refused</i></div>
+          <div class="mrow2"><span>Log store</span><span>Elasticsearch</span><b>260</b><i>0 refused</i></div>
+          <div class="mrow2"><span>Backups</span><span>S3 + tape</span><b>4</b><i>0 refused</i></div>
+        </div>
+      </div>
+      <div class="panel" id="p2">
+        <div class="pk">02 — weigh</div>
+        <h4>Thirteen rules, <b>each citing the obligation</b> behind it.</h4>
+        <p class="body">Invoices survive eight years. Consent and its withdrawal survive as proof. An open dispute and an investigation hold survive. Analytics keep their purpose with identifiers stripped. Sealed backups are suppressed, never edited.</p>
+        <div class="stats">
+          <div><div class="n">275</div><div class="k">destroy</div></div>
+          <div><div class="n">380</div><div class="k">pseudonymise</div></div>
+          <div><div class="n">16</div><div class="k">retain</div></div>
+          <div><div class="n">1</div><div class="k">ask</div></div>
+        </div>
+      </div>
+      <div class="panel" id="p3">
+        <div class="pk">03 — the open question</div>
+        <h4>The rules stop. <b>A person decides.</b></h4>
+        <p class="body">One warehouse support ticket mentions a chargeback. Rule R-08 will not decide that alone, so the plan stays unsigned until an operator picks.</p>
+        <div class="qcard"><div class="qh">warehouse · fct_support · R-08</div><div class="qs">Damaged coffee table, asks for written response · chargeback filed with bank</div><div class="qb"><span>keep it</span><span>destroy it</span></div></div>
+      </div>
+      <div class="panel" id="p4">
+        <div class="pk">04 — the gate</div>
+        <h4>Nothing is destroyed <b>without a name</b>.</h4>
+        <p class="body">The plan is hashed. A single-use approval is minted only when a named operator signs, bound to that exact plan, expiring in ten minutes. A stale plan, an altered plan, a different operator or a replay is refused.</p>
+        <div class="gcard"><div class="gh">plan hash</div><div class="gv">0e1b9c4a7d…</div><div class="gs">hold to sign and destroy</div></div>
+      </div>
+      <div class="panel" id="p5">
+        <div class="pk">05 — the receipt</div>
+        <h4>Proof, <b>not a promise</b>.</h4>
+        <p class="body">The agent hunts the same identifiers again after execution and checks every retained record row by row.</p>
+        <div class="mini">
+          <div class="mrow2"><span>live copies remaining</span><span></span><b>0</b><i>ok</i></div>
+          <div class="mrow2"><span>retained still present</span><span></span><b>17/17</b><i>ok</i></div>
+          <div class="mrow2"><span>suppression markers</span><span></span><b>3</b><i>ok</i></div>
+          <div class="mrow2"><span>ledger chain</span><span></span><b>valid</b><i>ok</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="giant">
+  <div>
+    <h2><span class="fade">The law keeps</span><br/><span class="acc">some of it</span></h2>
+    <div class="sub">invoices eight years · consent as proof · live disputes · investigation holds</div>
+  </div>
+</section>
+
+<div class="wordmark"><div>era<span>sure</span></div></div>
+
+<section class="final" id="sign">
+  <div class="wrap">
+    <h2>Activate<br/><b>erasure</b></h2>
+    <p>One request, one hunt, one signature, one receipt anyone can verify.</p>
+    <button class="pill" id="cta2">Run erasure</button>
+  </div>
+</section>
+
+<footer><span>erasure · DPDP Act 2023 §12</span><span>hunt · weigh · sign · prove</span><span>built for Code Relay 5.0</span></footer>
+
+<script>
+(function(){
+  const P={amber:'255,193,77',red:'255,90,82',ice:'92,200,255',violet:'186,140,255'};
+  const k=new URLSearchParams(location.search).get('accent');
+  if(k&&P[k]){ document.documentElement.style.setProperty('--accent-rgb',P[k]); window.__accent=P[k]; }
+})();
+</script>
+<script src="/core.js"></script>
+<script>
+const $=(id)=>document.getElementById(id);
+const S={hunt:null,plan:null};
+(function cursor(){const c=$('cur'),d=$('curdot');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;});
+ (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();})();
+(function field(){const cv=$('field'),ctx=cv.getContext('2d');let W,H,pts=[],t0=performance.now();
+ const build=()=>{pts=[];for(let i=0;i<520;i++){const c=i%40,r=Math.floor(i/40);pts.push({bx:(c+.5)/40,by:(r+.5)/13,s:Math.random()*999,sp:.3+Math.random()*.7});}};
+ const resize=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+ const draw=(now)=>{const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+  for(const p of pts){const x=(p.bx+Math.sin(t*.3*p.sp+p.s)*.014)*W,y=(p.by+Math.cos(t*.24*p.sp+p.s*1.6)*.01)*H;
+   const a=.12+.3*(.5+.5*Math.sin(t*1.05*p.sp+p.s));ctx.beginPath();ctx.fillStyle=`rgba(${window.__accent||'94,255,136'},${a})`;ctx.arc(x,y,1.7,0,6.283);ctx.fill();}
+  requestAnimationFrame(draw);};
+ addEventListener('resize',resize);resize();build();requestAnimationFrame(draw);})();
+function status(t){$('status').textContent=t;}
+async function runHunt(){
+  $('run').disabled=true; status('hunting · four systems');
+  try{
+    const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
+    $('rows').innerHTML=h.records.slice(0,14).map(r=>`<div class="r"><span>${Core.esc((r.summary||r.ref).slice(0,54))}</span><span class="v ${r.verdict==='DESTROY'?'':r.verdict==='RETAIN'?'ret':r.verdict==='SUPPRESS'?'sup':'ask'}">${r.verdict.toLowerCase()}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('');
+    document.querySelectorAll('.r').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),70*i));
+    const p=await Core.plan(h.requestId,{}); S.plan=p;
+    $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
+    $('s1').textContent=h.records.length;$('s2').textContent=h.scanned.toLocaleString('en-IN');
+    $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
+    status(`plan ${p.hash.slice(0,12)} · ${p.counts.DESTROY} to destroy · ${p.unresolved} open`);
+  }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
+}
+$('run').addEventListener('click',runHunt);
+$('askBtn').addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);});
+['cta','cta2'].forEach(id=>$(id).addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);}));
+document.querySelectorAll('.giant').forEach((g,i)=>{new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),120*i);}),{threshold:.45}).observe(g);});
+const rail=$('rail');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===0));}}),{threshold:.4}).observe(document.getElementById('stage'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===1));}}),{threshold:.4}).observe(document.getElementById('weigh'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===2));}}),{threshold:.4}).observe(document.getElementById('sign'));
+if(new URLSearchParams(location.search).get('rec')){(async()=>{
+  await Core.sleep(1600); await runHunt(); await Core.sleep(2400);
+  for (const id of ['p1','p2','p3','p4','p5']) { document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2200); }
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
+})();}
+</script>
+</body>
+</html>
