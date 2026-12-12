@@ -15,23 +15,23 @@
  "steps": [
   {
    "label": "erasure_memory",
-   "detail": "runs recorded before this one: 0"
+   "detail": "runs recorded before this one: 2"
   },
   {
    "label": "erasure_hunt",
-   "detail": "request DSR-2026-938D48 \u00b7 4 systems \u00b7 scanned 39032 \u00b7 refused 6"
+   "detail": "4 systems · scanned 54390 · refused 4"
   },
   {
    "label": "turn paused",
-   "detail": "the agent stopped and asked the operator to authorise the one open record; nothing was signed"
+   "detail": "the agent stopped and asked the operator to authorise the 1 open record; nothing was signed"
   },
   {
    "label": "operator",
-   "detail": "policy grant signed outside the agent by Swayams Mohanty at 11:07:30Z \u00b7 the agent cannot mint this"
+   "detail": "policy grant signed outside the agent by Swayams Mohanty at 2026-12-12T14:39:26Z · the agent cannot mint this"
   },
   {
    "label": "erasure_run",
-   "detail": "plan 65bb79978d22f9c0\u2026 \u00b7 operator Swayams Mohanty (grant signed 11:07:30Z) \u00b7 destroyed 275 \u00b7 replaced 380 \u00b7 suppressed 3 \u00b7 retained 17 \u00b7 residual 0"
+   "detail": "plan ff4c40b9e02d3683… · operator Swayams Mohanty (grant signed 2026-12-12T14:39:26Z) · destroyed 651 · replaced 900 · suppressed 3 · retained 37 · residual 0"
   }
  ]
 }
