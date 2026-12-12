@@ -209,7 +209,7 @@ header,section{position:relative;z-index:2}
 .blk{background:transparent!important}
 .side{background:transparent!important;border-left:1px solid rgba(150,225,255,.22)!important}
 .blk{border-right:1px solid rgba(150,225,255,.28)!important;border-bottom:1px solid rgba(150,225,255,.28)!important}
-.word{color:#EAFBFF!important;text-shadow:0 0 26px rgba(88,231,255,.34),0 0 70px rgba(88,231,255,.12);left:17%!important;top:50%!important;font-size:clamp(32px,4.5vw,74px)!important;opacity:.9;letter-spacing:.06em}
+.word{color:#EAFBFF!important;text-shadow:0 0 26px rgba(88,231,255,.34),0 0 70px rgba(88,231,255,.12);left:26px!important;top:36%!important;transform:none!important;font-size:clamp(44px,6vw,100px)!important;opacity:.96;letter-spacing:.03em}
 h2,h3,.num{color:#E4F8FF!important}
 .facts table td{color:#A8CEDB!important}
 .facts table td:last-child{color:#E4F8FF!important}
@@ -324,6 +324,35 @@ section.band{counter-increment:sec}
   .rules .rtrack{animation:none}
 }
 
+</style><style>
+/* the right column is a terminal: the product's own session, and a few things you can type into it */
+.side{width:336px;padding:0;justify-content:flex-start;text-align:left;background:transparent!important;border-left:0!important}
+.term{position:absolute;left:20px;right:20px;bottom:96px;max-height:min(560px,calc(100% - 150px));display:flex;flex-direction:column;border:1px solid rgba(215,242,250,.28);
+  background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,.86));box-shadow:0 40px 90px -50px rgba(0,0,0,.95),0 0 0 1px rgba(88,231,255,.06) inset;overflow:hidden;backdrop-filter:blur(2px)}
+.term:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(215,242,250,.035) 0 1px,transparent 1px 3px);opacity:.5}
+.tbar{display:flex;align-items:center;gap:9px;padding:8px 11px;border-bottom:1px solid rgba(215,242,250,.2);background:rgba(215,242,250,.04)}
+.tdots{display:flex;gap:4px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:rgba(215,242,250,.3)}
+.tdots i:first-child{background:rgba(88,231,255,.7)}
+.tt{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.tlog{flex:1;overflow:hidden;padding:12px 12px 6px;font-size:10.5px;line-height:1.62;letter-spacing:.02em;text-transform:none}
+.tl{white-space:pre-wrap;word-break:break-word;margin-bottom:3px;animation:tl-in .32s ease both}
+.tl .tp,.tfoot .tp{color:#58E7FF;margin-right:5px}
+.tl.o{opacity:.62;padding-left:12px}
+.tl.cm{opacity:.4;font-size:9.5px;letter-spacing:.06em;margin-bottom:8px}
+.tl.st{opacity:.95;padding-left:12px;margin-top:9px;color:#D7F2FA;font-size:12px;line-height:1.55;letter-spacing:0}
+.tl.st:before{content:">";color:#58E7FF;margin-right:6px;opacity:.8}
+.tl.egg{opacity:.8;padding-left:12px;color:#9fe9ff}
+.tl.err{opacity:.8;padding-left:12px;color:#ff9a84}
+@keyframes tl-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.tfoot{display:flex;align-items:center;padding:8px 12px 9px;border-top:1px solid rgba(215,242,250,.18);font-size:10.5px}
+#tin{flex:1;background:none;border:0;outline:none;color:#D7F2FA;font:10.5px 'IBM Plex Mono',monospace;letter-spacing:.02em;padding:0;min-width:0}
+#tin::placeholder{color:rgba(215,242,250,.28)}
+.tcaret{width:6px;height:12px;background:#58E7FF;opacity:.85;animation:tcaret 1.05s steps(2,end) infinite;margin-left:3px}
+@keyframes tcaret{50%{opacity:0}}
+.tlink{display:block;padding:0 12px 10px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(88,231,255,.8);text-decoration:none}
+.tlink:hover{color:#58E7FF}
+@media (max-width:1100px){.side{width:300px}}
 </style></head><body>
 <div class="field" aria-hidden="true">
   <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
@@ -356,13 +385,26 @@ section.band{counter-increment:sec}
 
   <div class="chrome">
     <div class="blk"><b>ERASURE</b><span>RIGHT TO BE<br>FORGOTTEN · DPDP §12</span></div>
-    <div class="tl2">DSR ENGINE<br>OPERATOR-GATED<br><span id="f-line">39,032 ROWS SCANNED</span></div>
     <div class="side">
-      <div class="meta">CODE RELAY 5.0<br>OUTR · BHUBANESWAR<br>TRACK · AGENTIC AI</div>
-      <p>Every copy of a person, found across every system.</p>
-      <p>Nothing destroyed until a human signs.</p>
-      <p>Proof you can hand to a regulator.</p>
-      <a class="toapp" href="console.html">FULL CONSOLE · HUNT · GATE · RECEIPT</a>
+      <div class="term" id="term">
+        <div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">erasure · dsr@engine</span></div>
+        <div class="tlog" id="tlog" aria-live="polite">
+          <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: agentic ai</div>
+          <div class="tl"><span class="tp">$</span> erasure hunt --subject "ananya rao"</div>
+          <div class="tl o">675 records · 39,032 rows examined · 6 name-only matches refused</div>
+          <div class="tl"><span class="tp">$</span> erasure classify --cite-law</div>
+          <div class="tl o">every record decided · 16 kept, each with the rule that keeps it</div>
+          <div class="tl"><span class="tp">$</span> erasure gate --sign</div>
+          <div class="tl o">plan hashed · waiting for a named operator</div>
+          <div class="tl"><span class="tp">$</span> erasure verify</div>
+          <div class="tl o">0 live copies left · ledger chain valid</div>
+          <div class="tl st">every copy of a person, found across every system</div>
+          <div class="tl st">nothing destroyed until a human signs</div>
+          <div class="tl st">proof you can hand to a regulator</div>
+        </div>
+        <div class="tfoot"><span class="tp">$</span><input id="tin" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="terminal: type help" placeholder="help"><span class="tcaret" aria-hidden="true"></span></div>
+        <a class="tlink" href="console.html">open the console &rarr;</a>
+      </div>
     </div>
     <div class="bot">
       <div class="count"><b id="n">675</b><span id="lab">live copies left</span></div>
@@ -702,4 +744,57 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-</body></html>
+<script>
+/* The hero terminal. It answers a few real things about the run, and a few things
+   that are just for whoever types into it. Nothing here claims a capability the
+   product does not have. */
+(function(){
+  var log=document.getElementById('tlog'), inp=document.getElementById('tin');
+  if(!log||!inp) return;
+  var MAX=34;
+  function line(cls,html){
+    var d=document.createElement('div'); d.className='tl '+cls; d.innerHTML=html;
+    log.appendChild(d);
+    while(log.children.length>MAX) log.removeChild(log.firstChild);
+    log.scrollTop=log.scrollHeight;
+  }
+  var answers={
+    help:function(){
+      line('o','hunt · classify · gate · verify · ls systems · cat receipt');
+      line('o','and a few that are only here: whoami · sudo · rm -rf / · coffee · 42 · contact');
+    },
+    'ls':function(){ line('o','crm  warehouse  logs  backups'); },
+    'ls systems':function(){ line('o','crm  warehouse  logs  backups   (4 systems · 4 schemas · 1 person)'); },
+    hunt:function(){ line('o','675 records · 39,032 rows examined · 6 name-only matches refused'); },
+    classify:function(){ line('o','every record decided · 16 kept, each with the rule that keeps it'); },
+    gate:function(){ line('o','plan hashed · approval single use · valid ten minutes · nothing runs unsigned'); },
+    verify:function(){ line('o','0 live copies left · 17 of 17 retained records still present · ledger chain valid'); },
+    'cat receipt':function(){ line('o','DSR-2026-3A77EB · operator Swayams Mohanty · 275 destroyed · 380 replaced · 0 left'); },
+    whoami:function(){ line('egg','operator: unnamed. the gate does not care who you are until you sign.'); },
+    sudo:function(){ line('egg','no sudo here. a named operator signs one plan, once, for ten minutes.'); },
+    'rm -rf /':function(){ line('egg','refused: erasure does not delete on command. it plans, hashes, and waits for a signature.'); },
+    coffee:function(){ line('egg','the gate does not run on coffee. it runs on signatures.'); },
+    '42':function(){ line('egg','that is the answer. the approval is a different thing, and it expires.'); },
+    contact:function(){ line('egg','swayamsdeep444@gmail.com · built at OUTR, Bhubaneswar.'); },
+    clear:function(){ log.innerHTML=''; line('cm','# session cleared · the ledger is not'); },
+    date:function(){ line('o',new Date().toISOString()); },
+  };
+  function run(raw){
+    var cmd=raw.trim(); if(!cmd) return;
+    line('', '<span class="tp">$</span> '+cmd.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}));
+    var key=cmd.toLowerCase().replace(/^erasure\s+/,'').replace(/\s+/g,' ').trim();
+    if(answers[key]) { answers[key](); return; }
+    if(key.indexOf('erasure ')>-1) { var k2=key.replace(/^erasure /,''); if(answers[k2]){answers[k2]();return;} }
+    line('err','command not found: '+cmd.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];})+'. try help.');
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    e.preventDefault();
+    var v=inp.value; inp.value='';
+    run(v);
+  });
+  document.getElementById('term').addEventListener('click',function(e){
+    if(e.target.tagName!=='A') inp.focus({preventScroll:true});
+  });
+})();
+</script></body></html>
