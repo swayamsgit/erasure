@@ -491,6 +491,11 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
 .marquee,.marquee *{color:#D7F2FA!important;background:none!important;background-image:none!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important}
 .marquee b,.marquee strong,.marquee i,.marquee em,.marquee .dot,.marquee span i{color:#58E7FF!important;-webkit-text-fill-color:#58E7FF!important}
 .marquee{background:transparent!important;border-top:1px solid rgba(150,225,255,.18)!important;border-bottom:1px solid rgba(150,225,255,.18)!important}
+
+/* nothing in a panel may sit invisible: reveal states must never leave a blank card */
+.panel>*,.panel .mini>*,.panel .mrow2>*{opacity:1!important;transform:none!important;visibility:visible!important}
+.panel{min-height:0}
+
 </style>
 <script>
 (function(){
