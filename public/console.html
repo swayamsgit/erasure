@@ -1071,8 +1071,10 @@ async function lookupIdentifier(v){
   $('termCount').textContent=t[0]+' found'; wireTry();
 }
 const subjInput=document.getElementById('subj');
+const UNMASK={'a•••@g•••.com':'anwesha.rath@gmail.com','a•••@n••••••••.co.in':'a.rath@northstar.co.in','a•••@o••••••.com':'anwesha.rath@outlook.com'};
+const realKey=v=>UNMASK[String(v||'').trim()]||String(v||'').trim();
 const runWithSubject=async()=>{
-  const v=(subjInput.value||'').trim();
+  const v=realKey(subjInput.value);
   document.getElementById('stage').scrollIntoView({behavior:'smooth'});
   await Core.sleep(400);
   if(v && v!==Core.DEFAULT_SUBJECT.emails[0] && Core.STATIC){
@@ -1812,7 +1814,7 @@ section{position:relative}
   -webkit-mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%);
   mask-image:radial-gradient(85% 85% at 50% 45%,#000 30%,transparent 100%)}
 /* intake form: one grid, label column and value column, the button as the last row */
-.intake{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:center;max-width:880px;margin:0 auto;text-align:left}
+.intake{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:center;max-width:880px;margin:0 auto;text-align:left;box-sizing:border-box;padding:18px 22px}
 .intake .ifield{display:contents}
 .intake .il{font-family:var(--mono);font-size:10px;letter-spacing:normal;text-transform:uppercase;color:rgba(215,242,250,.58);white-space:nowrap;line-height:1}
 .intake input{height:46px;line-height:44px;padding:0 14px;border-radius:0;box-sizing:border-box}
@@ -1842,5 +1844,25 @@ section{position:relative}
     document.body.insertBefore(g, document.body.firstChild);
   }
 })();
-</script></body>
+</script>
+<script>
+// the engine keeps the real lookup key; the page never prints it
+(function(){
+  const M=[['anwesha.rath@gmail.com','a•••@g•••.com'],['a.rath@northstar.co.in','a•••@n••••••••.co.in'],['anwesha.rath@outlook.com','a•••@o••••••.com']];
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp(M.map(m=>esc(m[0])).join('|'),'gi');
+  const map=new Map(M.map(([a,b])=>[a.toLowerCase(),b]));
+  const mask=t=>t.replace(re,x=>map.get(x.toLowerCase())||x);
+  function walk(n){
+    if(n.nodeType===3){ if(re.test(n.nodeValue)){ re.lastIndex=0; n.nodeValue=mask(n.nodeValue);} re.lastIndex=0; return; }
+    if(n.nodeType!==1) return;
+    if(n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
+    for(let c=n.firstChild;c;c=c.nextSibling) walk(c);
+  }
+  const run=()=>{ if(document.body) walk(document.body); };
+  run();
+  new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+</body>
 </html>
