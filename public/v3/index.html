@@ -46,7 +46,7 @@ nav a:hover{color:var(--mint)}
   .hero .wrap{order:3}
   .heroMeta{top:110px!important}
 }
-.heroRight{position:absolute;bottom:96px;right:40px;z-index:4;text-align:right;background:rgba(9,20,22,.62);backdrop-filter:blur(3px);padding:14px 16px;border:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
+.heroRight{position:absolute;top:150px;right:40px;z-index:4;text-align:right;background:rgba(12,10,24,.72);backdrop-filter:blur(3px);padding:14px 16px;border:1px solid rgba(186,140,255,.16);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,240,255,.5);max-width:272px;line-height:1.9}
 h1{position:relative;z-index:4;text-shadow:0 3px 40px rgba(9,20,22,.95),0 0 18px rgba(9,20,22,.8);font-size:clamp(26px,3.55vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500}
 h1 .l1{white-space:nowrap}
 h1 b{color:#ffb03a;font-weight:500}
@@ -574,8 +574,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     scene=new THREE.Scene();
     camera=new THREE.PerspectiveCamera(38,1,0.1,80);
-    camera.position.set(0.72,1.82,7.3);
-    camera.lookAt(0.72,1.72,0);
+    camera.position.set(0.72,3.32,7.3);
+    camera.lookAt(0.72,3.20,0);
     scene.add(new THREE.AmbientLight(0x2a1a4a,0.45));
     const key=new THREE.DirectionalLight(0xffa53c,1.45);
     key.position.set(-4.5,7,6); key.castShadow=true;
@@ -599,20 +599,22 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     addPart(ico,AMBER,[0,3.20,0],[0,0,0],'k',{mat:{color:AMBER}});           // head
     const hd=parts[parts.length-1].m; hd.scale.set(1,1.16,0.98);
     addPart(CYL(0.10,0.13,0.20,8),AMBER,[0,2.92,0],null,'k');                // neck
-    addPart(new THREE.SphereGeometry(0.195,10,8),VIO,[-0.40,2.74,0],null,'d');// shoulder L
-    addPart(new THREE.SphereGeometry(0.195,10,8),VIO,[0.40,2.74,0],null,'d'); // shoulder R
-    addPart(CYL(0.120,0.100,0.64,8),VIO,[-0.47,2.36,0],[0,0,0.12],'d');      // arm L
-    addPart(CYL(0.100,0.084,0.58,8),VIO,[-0.54,1.80,0],[0,0,0.05],'d');      // forearm L
-    addPart(BOX(0.13,0.21,0.10),VIO_D,[-0.56,1.45,0],null,'d');              // hand L
-    addPart(CYL(0.120,0.100,0.64,8),VIO,[0.47,2.36,0],[0,0,-0.12],'d');      // arm R
-    addPart(CYL(0.100,0.084,0.58,8),VIO,[0.54,1.80,0],[0,0,-0.05],'d');      // forearm R
-    addPart(BOX(0.13,0.21,0.10),VIO_D,[0.56,1.45,0],null,'d');               // hand R
+    addPart(new THREE.SphereGeometry(0.215,12,10),VIO,[-0.375,2.72,0],null,'d');// shoulder L
+    addPart(new THREE.SphereGeometry(0.215,12,10),VIO,[0.375,2.72,0],null,'d'); // shoulder R
+    addPart(CYL(0.128,0.100,0.66,8),VIO,[-0.395,2.40,0],[0,0,0.055],'d');     // arm L
+    addPart(CYL(0.100,0.084,0.60,8),VIO,[-0.44,1.78,0],[0,0,0.05],'d');      // forearm L
+    addPart(BOX(0.13,0.21,0.10),VIO_D,[-0.46,1.44,0],null,'d');              // hand L
+    addPart(CYL(0.128,0.100,0.66,8),VIO,[0.395,2.40,0],[0,0,-0.055],'d');     // arm R
+    addPart(CYL(0.100,0.084,0.60,8),VIO,[0.44,1.78,0],[0,0,-0.05],'d');      // forearm R
+    addPart(BOX(0.13,0.21,0.10),VIO_D,[0.46,1.44,0],null,'d');               // hand R
     addPart(CYL(0.165,0.135,0.84,8),VIO,[-0.18,1.40,0],null,'d');            // thigh L
     addPart(CYL(0.125,0.095,0.82,8),VIO,[-0.19,0.58,0],null,'d');            // shin L
     addPart(BOX(0.21,0.13,0.40),VIO_D,[-0.19,0.07,0.07],null,'d');           // foot L
     addPart(CYL(0.165,0.135,0.84,8),VIO,[0.18,1.40,0],null,'d');             // thigh R
     addPart(CYL(0.125,0.095,0.82,8),VIO,[0.19,0.58,0],null,'d');             // shin R
     addPart(BOX(0.21,0.13,0.40),VIO_D,[0.19,0.07,0.07],null,'d');            // foot R
+
+    addPart(BOX(0.17,0.17,0.17),AMBER,[0,2.60,0.02],null,'k',{mat:{color:AMBER,emissive:0x7a3a00,emissiveIntensity:1.1}}); // retained core
 
     // the records the persona is built from: small blocks orbiting the body
     const orbGeo=new THREE.BoxGeometry(0.075,0.075,0.075);
@@ -655,8 +657,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     requestAnimationFrame(animate);
     const dt=Math.min(0.05,clock.getDelta()); const t=clock.elapsedTime;
     camera.position.x += (0.72 + mouse.x*0.55 - camera.position.x)*0.03;
-    camera.position.y += (1.82 - mouse.y*0.22 - camera.position.y)*0.03;
-    camera.lookAt(0.72,1.72,0);
+    camera.position.y += (3.32 - mouse.y*0.22 - camera.position.y)*0.03;
+    camera.lookAt(0.72,3.20,0);
     body.rotation.y = Math.sin(t*0.22)*0.20 + mouse.x*0.12;
     body.position.y = Math.sin(t*0.9)*0.012;
     for(const p of parts){
@@ -686,7 +688,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     pulse(){ parts.forEach(p=>{p.m.material.emissive.setHex(0x3a1a00); p.m.material.emissiveIntensity=1.4; setTimeout(()=>{p.m.material.emissiveIntensity=0;},900);}); },
     reset(){ parts.forEach(p=>{p.alive=true;p.m.visible=true;p.m.material.opacity=1;p.m.material.transparent=false;p.fall=false;p.fallT=0;p.vy=0;p.m.position.copy(p.home);p.m.rotation.copy(p.rot0);p.m.scale.setScalar(1);p.grow=1;});
       orbit.forEach(m=>{m.userData.alive=true;m.material.opacity=1;m.userData.fall=false;m.material.transparent=false;}); },
-    erase(){ parts.forEach((p,i)=>{ if(p.kind==='d') setTimeout(()=>{ p.fall=true; p.fallT=0; p.vy=0.012; p.vx=(Math.random()-0.5)*0.01; p.vz=(Math.random()-0.5)*0.01; p.spin=(Math.random()-0.5)*0.05; }, i*90); });
+    erase(){ parts.forEach(p=>{ if(p.kind==='k'&&p.m.material){ p.m.material.emissive=new THREE.Color(0xffa53c); p.m.material.emissiveIntensity=1.5; } });
+      parts.forEach((p,i)=>{ if(p.kind==='d') setTimeout(()=>{ p.fall=true; p.fallT=0; p.vy=0.012; p.vx=(Math.random()-0.5)*0.01; p.vz=(Math.random()-0.5)*0.01; p.spin=(Math.random()-0.5)*0.05; }, i*90); });
       orbit.forEach((m,i)=>{ if(m.userData.kind==='d') setTimeout(()=>{ m.userData.fall=true; m.userData.vy=0.01; m.userData.vx=(Math.random()-0.5)*0.02; m.userData.vz=(Math.random()-0.5)*0.02; }, i*20); }); }
   };
   try{ init(); }catch(e){ window.__heroErr=e.message+' @ '+(e.stack||'').split('\n')[1]; cv.style.display='none'; }
