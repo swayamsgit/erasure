@@ -36,7 +36,14 @@ function main() {
   };
 
   const hunt = agent.runHunt(subject);
-  const plan = agent.buildPlan(hunt, {});
+  let plan = agent.buildPlan(hunt, {});
+  // The operator answers the ASK items before anything is signed: every record
+  // the engine would not decide alone is kept, which is the conservative answer.
+  if (plan.unresolved > 0) {
+    const decisions = {};
+    for (const item of plan.items) if (item.verdict === 'ASK') decisions[item.ref] = 'KEEP';
+    plan = agent.buildPlan(hunt, decisions);
+  }
   const approval = gate.mintApproval({ planHashValue: plan.hash, operator, requestId: hunt.requestId });
   const out = agent.executePlan({ requestId: hunt.requestId, plan, approvalToken: approval.token, operator });
 
@@ -50,6 +57,7 @@ function main() {
     requestId: hunt.requestId,
     planHash: plan.hash,
     recordsFound: plan.items ? plan.items.length : null,
+    unresolvedAfterOperator: plan.unresolved,
     ok: !!out.ok,
     status: receipt.status || null,
     totals: receipt.totals || null,
