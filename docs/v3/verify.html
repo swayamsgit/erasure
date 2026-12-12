@@ -255,4 +255,9 @@
   loadLedger().catch(e=>{ $('hint').textContent=e.message; });
 })();
 </script>
+<script>
+/* the check itself runs in the browser, so it also runs with no network once the page
+   and the published ledger are cached: nothing here is sent anywhere */
+if('serviceWorker' in navigator){ addEventListener('load',function(){ navigator.serviceWorker.register('../sw.js').catch(function(){}); }); }
+</script>
 </body></html>

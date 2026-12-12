@@ -31,6 +31,12 @@
   .sig{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .sig div{border-top:1px solid #D7F2FA;padding-top:6px;font-size:10.5px;color:rgba(215,242,250,.7)}
   footer{margin-top:20px;border-top:1px solid rgba(215,242,250,.16);padding-top:8px;font-size:10px;color:rgba(215,242,250,.7)}
+  .lang{display:flex;gap:0;flex:0 0 auto}
+  .lang button{font:10px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+    background:transparent;color:#D7F2FA;border:1px solid rgba(215,242,250,.4);padding:6px 10px;cursor:pointer}
+  .lang button+button{border-left:0}
+  .lang button.on{background:#58E7FF;color:#05060A;border-color:#58E7FF}
+  .lang button:focus-visible{outline:2px solid #58E7FF;outline-offset:2px}
   @media screen and (max-width:700px){
     body{padding:18px 14px 30px;font-size:12px;background-size:48px 100%}
     h1{font-size:17px}
@@ -46,6 +52,9 @@
   <div>
     <h1>Right-to-be-forgotten report</h1>
     <div class="sub">DSR-2026-DF8D7E &middot; DPDP Act 2023 s.12 &middot; subject Anwesha Rath</div>
+  </div>
+  <div class="lang" role="group" aria-label="Language / भाषा">
+    <button type="button" data-lang="en" class="on" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
   </div>
   <div class="stamp">
     executed 2026-12-12T13:56:14.648Z<br>
@@ -108,4 +117,45 @@
   Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained;
   every row above is reproduced from it. Verification re-hunted every system after execution.
 </footer>
+
+<script>
+/* The receipt in the subject's own language. Every string is a translation of the
+   English already on the page; no figure, rule or citation changes, and English is
+   restored exactly from the original text nodes. */
+(function(){
+  var DICT = {"Right-to-be-forgotten report": "भूल जाने का अधिकार · रिपोर्ट", "DSR-2026-DF8D7E · DPDP Act 2023 s.12 · subject Anwesha Rath": "DSR-2026-DF8D7E · DPDP अधिनियम 2023 धारा 12 · विषय Anwesha Rath", "This run finished": "यह रन पूरा हुआ", "Nothing live remains for the subject. 37 records were kept on purpose, each with the rule that forces it.\n        3 sealed backup copies are suppressed and re-suppressed on restore.": "विषय का कोई जीवित रिकॉर्ड नहीं बचा। 37 रिकॉर्ड जानबूझकर रखे गए हैं, हर एक उस नियम के साथ जो उसे अनिवार्य करता है। 3 सीलबंद बैकअप प्रतियाँ दबाई गई हैं और हर रिस्टोर पर फिर दबाई जाएँगी।", "What was done, by system": "क्या किया गया, सिस्टम के अनुसार", "What was kept, and the rule that forces it": "क्या रखा गया, और कौन सा नियम उसे अनिवार्य करता है", "The run": "यह रन", "Which rule forced which outcome": "किस नियम ने कौन सा परिणाम तय किया", "System": "सिस्टम", "Destroyed": "नष्ट", "Identifiers replaced": "पहचान बदली", "Suppressed in backup": "बैकअप में दबाया", "Kept": "रखा गया", "Total": "कुल", "Record": "रिकॉर्ड", "Rule": "नियम", "Outcome": "परिणाम", "Records": "रिकॉर्ड", "Rows examined": "जाँची गई पंक्तियाँ", "Candidates refused (name only)": "नाम-मात्र पर अस्वीकृत उम्मीदवार", "Records found": "मिले रिकॉर्ड", "Live copies left": "बची जीवित प्रतियाँ", "Plan hash": "प्लान हैश", "Ledger entry": "लेजर प्रविष्टि", "Statutory deadline": "कानूनी समय-सीमा", "#4 · chain valid": "#4 · श्रृंखला मान्य", "Signed by (operator)": "हस्ताक्षरकर्ता (ऑपरेटर)", "Approval bound to plan hash": "स्वीकृति प्लान हैश से बंधी", "Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained;\n  every row above is reproduced from it. Verification re-hunted every system after execution.": "यह इंजन की अपनी रसीद से बना है, दोबारा टाइप नहीं किया गया। लेजर केवल जोड़ता है और हैश-श्रृंखला से बंधा है; ऊपर की हर पंक्ति उसी से ली गई है। निष्पादन के बाद सत्यापन ने हर सिस्टम को फिर से खोजा।", "pseudonymize 900": "पहचान बदली 900", "destroy 619": "नष्ट 619", "retain 26": "रखा 26", "destroy 15": "नष्ट 15", "retain 8": "रखा 8", "destroy 8": "नष्ट 8", "destroy 5 · retain 1": "नष्ट 5 · रखा 1", "suppress 3": "दबाया 3", "destroy 2": "नष्ट 2", "retain 1": "रखा 1", "destroy 1": "नष्ट 1", "DPDP Act 2023 s.12(3): analytics purpose survives erasure; direct identifiers are replaced with a non-reversible token.": "DPDP अधिनियम 2023 धारा 12(3): विश्लेषण का प्रयोजन मिटाने के बाद भी बना रहता है; सीधी पहचान ऐसे टोकन से बदली जाती है जिसे वापस नहीं बदला जा सकता।", "Operational logs: identifiers are unnecessary for the operational purpose; 180-day ceiling.": "परिचालन लॉग: परिचालन प्रयोजन के लिए पहचान आवश्यक नहीं है; 180 दिन की सीमा।", "CGST Act 2017 s.36 and Companies Act 2013 s.128: invoices and books of account kept 8 years.": "CGST अधिनियम 2017 धारा 36 और कंपनी अधिनियम 2013 धारा 128: चालान और लेखा-पुस्तकें 8 वर्ष तक रखी जाती हैं।", "DPDP Act 2023 s.12(1): no purpose survives withdrawal of consent; the contact graph is not needed for any statutory duty.": "DPDP अधिनियम 2023 धारा 12(1): सहमति वापस लेने पर कोई प्रयोजन नहीं बचता; किसी कानूनी कर्तव्य के लिए संपर्क-नेटवर्क आवश्यक नहीं है।", "DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.": "DPDP अधिनियम 2023 धारा 8(7): नियंत्रक को अनुपालन सिद्ध करना होता है, इसलिए सहमति और उसका वापस लेना साक्ष्य के रूप में रखा जाता है।", "No statutory retention once a support case is resolved.": "सहायता मामला बंद होने पर कोई कानूनी रूप से अनिवार्य प्रतिधारण नहीं है।", "Support interactions are not a statutory record once closed.": "बंद होने के बाद सहायता बातचीत कानूनी रिकॉर्ड नहीं रहती।", "WORM snapshots cannot be edited in place. A suppression marker is registered so every restore re-applies the erasure; the marker expires with the snapshot.": "WORM स्नैपशॉट जगह पर बदले नहीं जा सकते। एक दमन-चिह्न दर्ज होता है ताकि हर रिस्टोर पर मिटाना फिर लागू हो; चिह्न स्नैपशॉट के साथ समाप्त होता है।", "Segment membership is derived marketing state with no retention duty.": "सेगमेंट सदस्यता व्युत्पन्न मार्केटिंग स्थिति है, इसका कोई प्रतिधारण कर्तव्य नहीं।", "DPDP Act 2023 s.17(1)(e): records needed for the establishment, exercise or defence of legal claims.": "DPDP अधिनियम 2023 धारा 17(1)(e): कानूनी दावों को स्थापित करने, लागू करने या बचाव के लिए आवश्यक रिकॉर्ड।", "The analytics identity duplicates the CRM identity and has no independent lawful basis.": "विश्लेषण पहचान CRM पहचान की प्रतिलिपि है और इसका कोई स्वतंत्र वैध आधार नहीं।", "DPDP Act 2023 s.17(1)(e) and an active investigation hold: retained until the hold is released.": "DPDP अधिनियम 2023 धारा 17(1)(e) और सक्रिय जाँच-रोक: रोक हटने तक रखा गया।", "The snapshot has passed its retention window, so the object is purged rather than suppressed.": "स्नैपशॉट अपनी प्रतिधारण अवधि पार कर चुका है, इसलिए ऑब्जेक्ट दबाने के बजाय हटाया गया।"};
+  var re = [[/(\d+) day\(s\) left of (\d+)/, function(m){return m[1]+' \u0926\u093f\u0928 \u0936\u0947\u0937, '+m[2]+' \u092e\u0947\u0902 \u0938\u0947';}]];
+  var nodes = [];
+  function walk(n){
+    if(n.nodeType===3){ if(n.nodeValue && n.nodeValue.trim()) nodes.push({n:n,en:n.nodeValue}); return; }
+    if(n.nodeType!==1) return;
+    if(n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
+    if(n.classList && n.classList.contains('lang')) return;
+    for(var c=n.firstChild;c;c=c.nextSibling) walk(c);
+  }
+  walk(document.body);
+  function hi(t){
+    var core=t.trim();
+    if(Object.prototype.hasOwnProperty.call(DICT,core)) return t.replace(core,DICT[core]);
+    for(var i=0;i<re.length;i++){ if(re[i][0].test(core)) return t.replace(core,core.replace(re[i][0],re[i][1])); }
+    return t;
+  }
+  var TITLES={en:'Erasure report DSR-2026-DF8D7E',hi:'\u0907\u0930\u0947\u091c\u0930 \u0930\u093f\u092a\u094b\u0930\u094d\u091f DSR-2026-DF8D7E'};
+  function apply(lang){
+    nodes.forEach(function(o){ o.n.nodeValue = lang==='hi' ? hi(o.en) : o.en; });
+    document.documentElement.lang = lang;
+    document.title = TITLES[lang] || TITLES.en;
+    var btns=document.querySelectorAll('.lang button');
+    for(var i=0;i<btns.length;i++){ var on=btns[i].getAttribute('data-lang')===lang;
+      btns[i].classList.toggle('on',on); btns[i].setAttribute('aria-pressed',on?'true':'false'); }
+    try{ localStorage.setItem('erasure.lang',lang); }catch(e){}
+  }
+  var btns=document.querySelectorAll('.lang button');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){ apply(this.getAttribute('data-lang')); });
+  var saved=null; try{ saved=localStorage.getItem('erasure.lang'); }catch(e){}
+  if(saved==='hi') apply('hi');
+  // the page opens offline too: the service worker keeps this receipt and its ledger
+  if('serviceWorker' in navigator){ addEventListener('load',function(){ navigator.serviceWorker.register('../sw.js').catch(function(){}); }); }
+})();
+</script>
 </body></html>
