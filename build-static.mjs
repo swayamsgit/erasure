@@ -107,6 +107,9 @@ html = html.replace('</body>', '<script>document.documentElement.setAttribute("d
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
 fs.copyFileSync(path.join(ROOT, 'public/v3/img/material.jpg'), path.join(DIST, 'img/material.jpg'));
 fs.cpSync(path.join(ROOT, 'public/assets'), path.join(DIST, 'assets'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'public/v3'))) {
+  if (f.endsWith('.json')) fs.copyFileSync(path.join(ROOT, 'public/v3', f), path.join(DIST, f));
+}
 
 console.log(JSON.stringify({
   ok: true,
