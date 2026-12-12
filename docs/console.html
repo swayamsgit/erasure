@@ -1844,6 +1844,16 @@ section{position:relative}
 
 /* display statements take default letter-spacing too; the ERASURE wordmark keeps its own */
 h1,h2,h3,h4,.giant h2,.giant .w,.final h2,.final h2 b,.ih,.panel h4,.statement .wrap,.statement h2{letter-spacing:normal!important}
+
+/* the landing page's field, ported whole: black ground, five blurred glows, lattice, grain, scrim */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#000}
+.field .b{position:absolute;display:block;border-radius:50%;filter:blur(120px)!important;opacity:.08;mix-blend-mode:screen!important;will-change:transform}
+.field .b1{width:58vw;height:58vw;left:-18vw;top:-22vw;background:radial-gradient(circle,#1230FF 0%,rgba(18,48,255,.26) 40%,transparent 66%)}
+.field .b2{width:34vw;height:34vw;right:6vw;top:-14vw;background:radial-gradient(circle,#00D5FF 0%,rgba(0,213,255,.12) 40%,transparent 66%)}
+.field .b3{width:44vw;height:44vw;right:-16vw;bottom:-20vw;background:radial-gradient(circle,#0A2AFF 0%,rgba(10,42,255,.20) 40%,transparent 66%)}
+.field .b4{width:26vw;height:26vw;left:44vw;bottom:-16vw;background:radial-gradient(circle,#FF7A1F 0%,rgba(255,122,31,.08) 40%,transparent 66%)}
+.field .b5{width:30vw;height:30vw;left:-18vw;bottom:-22vw;background:radial-gradient(circle,#0B3BFF 0%,rgba(11,59,255,.12) 40%,transparent 68%)}
+.field .scrim{position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.66) 11%,rgba(0,0,0,.12) 24%,transparent 34%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 18%)}
 </style>
 <script>
 
@@ -1853,6 +1863,11 @@ h1,h2,h3,h4,.giant h2,.giant .w,.final h2,.final h2 b,.ih,.panel h4,.statement .
     var d=document.createElement('div'); d.className='grid-bg'; d.setAttribute('aria-hidden','true');
     s.insertBefore(d, s.firstChild);
   });
+  if(!document.querySelector('.field')){
+    var f=document.createElement('div'); f.className='field'; f.setAttribute('aria-hidden','true');
+    f.innerHTML='<i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i><div class="scrim"></div>';
+    document.body.insertBefore(f, document.body.firstChild);
+  }
   if(!document.querySelector('.latticeover')){
     var l=document.createElement('div'); l.className='latticeover'; l.setAttribute('aria-hidden','true');
     document.body.insertBefore(l, document.body.firstChild);
