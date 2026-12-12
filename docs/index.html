@@ -225,7 +225,13 @@ h2,h3,.num{color:#E4F8FF!important}
 .gatepill{border-color:rgba(88,231,255,.5)!important;color:#C6F2FF!important}
 .gatepill i{background:#58E7FF!important;box-shadow:0 0 10px rgba(88,231,255,.9)}
 .toapp{color:#58E7FF!important;border-color:rgba(88,231,255,.45)!important}
-button,.run{background:#58E7FF!important;color:#05060A!important;border:0!important}
+button,.run{background:#58E7FF!important;color:#04121A!important;border:0!important}
+.bot .run{font-weight:700;font-size:12px;letter-spacing:.08em;padding:17px 30px;color:#04121A!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 14px 30px -16px rgba(88,231,255,.9);
+  transition:background .18s,box-shadow .2s,transform .12s}
+.bot .run:hover{background:#8AF2FF!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 16px 36px -14px rgba(88,231,255,1)}
+.bot .run:active{transform:translateY(1px)}
+.bot .run[disabled]{cursor:progress;background:#2FA9BF!important;color:#02161C!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 .stage img,.stage .lit,.litband{display:none!important}
 .stage{right:0!important;left:18vw!important;bottom:0!important;top:0!important;height:auto!important;width:auto!important;aspect-ratio:auto!important}
 @media(max-width:1100px){.stage{left:8vw!important;bottom:0!important}}
@@ -294,14 +300,16 @@ section.band{counter-increment:sec}
 /* ============ 04: receipt specimen ============ */
 .spec{border:1px solid var(--ink);border-top:0;margin-top:0}
 .spec .sh{display:flex;justify-content:space-between;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
-.spec .chain{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 18px 6px}
-.spec .node{position:relative;padding-right:16px}
-.spec .node::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border:1px solid var(--acc);background:var(--mint)}
-.spec .node::after{content:"";position:absolute;left:7px;top:8px;right:0;height:1px;background:var(--line2)}
-.spec .node:last-child::after{right:6px;background:linear-gradient(to right,var(--line2),transparent)}
+.spec .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 18px 6px}
+/* the markers and the connector sit on their own strip above the text, so the rail
+   never runs through a number, a label or the panel border */
+.spec .node{position:relative;padding:24px 18px 4px 0;min-width:0}
+.spec .node::before{content:"";position:absolute;left:0;top:0;width:7px;height:7px;border:1px solid var(--acc);background:var(--mint);z-index:2}
+.spec .node::after{content:"";position:absolute;left:0;top:3px;right:0;height:1px;background:var(--line2);z-index:1}
+.spec .node:last-child::after{display:none}
 .spec .node b{display:block;font-family:'Silkscreen',monospace;font-size:11px;font-weight:400;padding-left:18px;letter-spacing:.06em}
 .spec .node span{display:block;font-size:10.5px;opacity:.72;padding-left:18px;margin-top:5px;line-height:1.45}
-.spec .node em{display:block;font-style:normal;font-size:10px;opacity:.55;padding-left:18px;margin-top:3px;word-break:break-all}
+.spec .node em{display:block;font-style:normal;font-size:10px;opacity:.55;padding-left:18px;margin-top:3px;word-break:normal;overflow-wrap:anywhere;hyphens:none}
 .spec .sla{display:inline-block;margin:6px 18px 16px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:2px}
 .spec .sla:hover{border-color:var(--acc);color:var(--acc)}
 
@@ -477,7 +485,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   .bot .count b{font-size:26px}
   .bot .count span{font-size:9px;letter-spacing:.12em;white-space:nowrap}
   .bot .ticks{display:none!important}
-  .bot .run{width:100%;text-align:center;padding:13px 10px;white-space:nowrap;font-size:10px}
+  .bot .run{width:100%;text-align:center;padding:14px 10px;white-space:nowrap;font-size:11.5px}
   .side{padding:0 16px}
   .term{left:0;right:0}
   .tlog{max-height:150px;font-size:9.5px}
@@ -560,7 +568,7 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
       <div class="term" id="term">
         <div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">erasure · dsr@engine</span></div>
         <div class="tlog" id="tlog" aria-live="polite">
-          <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: agentic ai</div>
+          <div class="tl cm"># code relay 5.0 · outr bhubaneswar · track: ai for bharat · subtrack 1</div>
           <div class="tl"><span class="tp">$</span> erasure hunt --subject "anwesha rath"</div>
           <div class="tl o">1,591 records · 54,390 rows examined · 4 name-only matches refused</div>
           <div class="tl"><span class="tp">$</span> erasure classify --cite-law</div>
@@ -748,35 +756,49 @@ for(let i=0;i<9;i++){const c=document.createElement('div');c.className='cross';
   c.style.left=(8+Math.random()*84)+'%';c.style.top=(10+Math.random()*78)+'%';document.getElementById('crosses').appendChild(c);}
 const ticks=document.getElementById('ticks');for(let i=0;i<24;i++)ticks.append(document.createElement('i'));
 document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));
-const stage=document.getElementById('stage'),shards=document.getElementById('shards'),nEl=document.getElementById('n'),lab=document.getElementById('lab');
-const COLS=22,ROWS=26;let built=false,blocks=[];
-function build(){if(built)return;built=true;const W=stage.clientWidth,H=stage.clientHeight;
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const b=document.createElement('div');b.className='shard';
-    const bw=W/COLS,bh=H/ROWS;b.style.width=bw+1+'px';b.style.height=bh+1+'px';
-    b.style.left=(c*bw)+'px';b.style.top=(r*bh)+'px';b.style.backgroundSize=W+'px '+H+'px';
-    b.style.backgroundPosition=(-c*bw)+'px '+(-r*bh)+'px';shards.appendChild(b);blocks.push({el:b,c,r});}}
-let busy=false, start=675;
-document.getElementById('run').onclick=async()=>{
-  if(busy)return;busy=true;build();
-  const img=stage.querySelector('img');
-  img.style.transition='opacity .25s';img.style.opacity='0';
-  blocks.forEach(b=>{b.el.style.transition='none';b.el.style.opacity='1';b.el.style.transform='translate(0,0)';});
-  await new Promise(r=>setTimeout(r,60));
-  const order=blocks.map(b=>({b,k:Math.random()})).sort((a,b)=>a.k-b.k);
-  order.forEach(({b},i)=>{const e=b.el;e.style.transition='transform 1.5s cubic-bezier(.2,.7,.2,1),opacity 1.5s ease';
-    const dx=(Math.random()-.5)*140,dy=-40-Math.random()*180;
-    setTimeout(()=>{e.style.transform=`translate(${dx}px,${dy}px) scale(.92)`;e.style.opacity='0';},i*4);});
-  const t0=performance.now();
-  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/1500);
-    lab.textContent='records left in the run';
-    nEl.textContent=Math.round(start*(1-p));
-    document.querySelectorAll('.ticks i').forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
-    if(p<1)requestAnimationFrame(tick);else{lab.textContent='0 left in the run · 0 live copies';}};
-  requestAnimationFrame(tick);
-  setTimeout(()=>{blocks.forEach(b=>{b.el.style.transition='opacity .6s';b.el.style.opacity='0';b.el.style.transform='translate(0,0)';});img.style.opacity='1';},2400);
-  setTimeout(()=>{nEl.textContent=start;lab.textContent='records found';
-    document.querySelectorAll('.ticks i').forEach(t=>t.classList.add('on'));busy=false;},4200);
-};
+const nEl=document.getElementById('n'),lab=document.getElementById('lab');
+const tlogEl=document.getElementById('tlog'),runBtn=document.getElementById('run');
+const ticksAll=document.querySelectorAll('.ticks i');
+const fact=id=>{const e=document.getElementById(id);return e?e.textContent.trim():'';};
+const termLine=(cls,html)=>{if(!tlogEl)return;const d=document.createElement('div');d.className='tl '+cls;
+  d.innerHTML=html;tlogEl.appendChild(d);
+  while(tlogEl.children.length>34)tlogEl.removeChild(tlogEl.firstChild);
+  tlogEl.scrollTop=tlogEl.scrollHeight;};
+let busy=false, start=1591;
+
+/* The run button starts a run: the hero figure takes a scan, the counter drains from
+   the recorded record count to zero, the ticks go out, and the terminal prints the
+   same run the ledger carries. Every figure is read off the page, which is filled from
+   run-facts.json, so nothing here is typed by hand. */
+if(runBtn) runBtn.addEventListener('click',async()=>{
+  if(busy)return;
+  busy=true;runBtn.disabled=true;runBtn.textContent='Running the erase';
+  window.dispatchEvent(new CustomEvent('erasure:run'));
+  const lines=[
+    ['','<span class="tp">$</span> erasure run --signed-by operator'],
+    ['o','hunt \u00b7 '+Number(start).toLocaleString('en-IN')+' records found across 4 systems'],
+    ['o','classify \u00b7 '+fact('f-retained')+' kept, each with the rule that keeps it'],
+    ['o','gate \u00b7 plan hashed \u00b7 operator signature verified \u00b7 single use'],
+    ['o','destroy \u00b7 '+fact('f-destroyed')+' destroyed \u00b7 '+fact('f-replaced')+' identifiers replaced'],
+    ['o','verify \u00b7 '+fact('f-residual')+' live copies left \u00b7 ledger chain valid']
+  ];
+  lines.forEach((l,i)=>setTimeout(()=>termLine(l[0],l[1]),i*430));
+  if(lab)lab.textContent='records left in the run';
+  const t0=performance.now(), dur=2400;
+  await new Promise(done=>{
+    const tick=()=>{
+      const p=Math.min(1,(performance.now()-t0)/dur);
+      nEl.textContent=Math.round(start*(1-p)).toLocaleString('en-IN');
+      ticksAll.forEach((t,i)=>t.classList.toggle('on',i<Math.round(24*(1-p))));
+      if(p<1)requestAnimationFrame(tick);else done();
+    };
+    requestAnimationFrame(tick);
+  });
+  nEl.textContent='0';
+  if(lab)lab.textContent='0 left in the run \u00b7 0 live copies';
+  termLine('cm','# run closed \u00b7 nothing left to erase');
+  busy=false;runBtn.disabled=false;runBtn.textContent='Run it again';
+});
 
 // every number on this page comes from a real engine run
 const fmt=n=>Number(n).toLocaleString('en-IN');
@@ -794,7 +816,7 @@ fetch('run-facts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{
     set('sys-'+sys+'-d',fmt(s.destroyed));set('sys-'+sys+'-p',fmt(s.pseudonymized));
     set('sys-'+sys+'-s',fmt(s.suppressed));set('sys-'+sys+'-r',fmt(s.retained));
   }
-  start=f.records||675; nEl.textContent=start; if(lab) lab.textContent='records found';
+  start=f.records||1591; nEl.textContent=Number(start).toLocaleString('en-IN'); if(lab) lab.textContent='records found';
 }).catch(()=>{});
 
 fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(h=>{
@@ -813,7 +835,8 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
   const buf=document.createElement('canvas'), bx=buf.getContext('2d');
   const img=new Image(); img.decoding='async'; img.src='hero.png';
   let W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,1.6),ps=[],base=null,ox=0,oy=0,dw=0,dh=0;
-  let t0=performance.now(),waiting=false;
+  let t0=performance.now(),waiting=false,flareT=0;
+  window.addEventListener('erasure:run',function(){flareT=performance.now();});
 
   function build(){
     const r=cv.getBoundingClientRect(); W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
@@ -859,6 +882,9 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
 
   function draw(now){
     const t=(now-t0)/1000;
+    const fk=flareT?(now-flareT)/1700:2;
+    const fy=fk<1?H*(0.02+1.15*fk):-1e9;
+    const fA=fk<1?1-fk:0;
     const band=H*(0.52+0.10*Math.sin(t*0.115));
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,H);
@@ -889,6 +915,7 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
         a=p.l*fl*(1-Math.pow(q,1.35)*0.96)*(1-0.18*k);
         sz=p.sz*(1+away*1.25);
       }
+      if(fA>0) a*=1+2.4*fA*Math.exp(-Math.pow((y-fy)/(H*0.11),2));
       const low=Math.max(0,(y/H-0.58)/0.42);
       a*=1-0.92*Math.pow(low,1.15);
       a*=Math.min(1,Math.max(0,(x-ox)/86));

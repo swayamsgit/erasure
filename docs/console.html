@@ -1512,6 +1512,7 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
 (function(){
   const f=document.getElementById('intake'),box=document.getElementById('ireceipt');
   if(!f||!box) return;
+  let F=null;   // the published run's own receipt, once run-facts.json lands
   const D=window.__STATIC||{}; const items=(D.plan&&D.plan.items)||[];
   function hash(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,'0').slice(0,6);}
   function open(q,scope){
@@ -1522,7 +1523,19 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
     const scoped=(sc&&sc!=='everything')?items.filter(it=>((it.system||'')+' '+(it.table||'')).toLowerCase().includes(sc)):items;
     const hits=scoped.filter(it=>{const hay=((it.summary||'')+' '+(it.ref||'')).toLowerCase();return toks.every(t=>hay.includes(t));});
     const who=((D.hunt&&D.hunt.identity&&D.hunt.identity.name)||'').toLowerCase();
-    const id=(who&&toks.every(t=>who.includes(t))&&D.hunt.requestId)?D.hunt.requestId:'DSR-2026-'+hash(needle+items.length);
+    const isSubject=!!(who&&toks.every(t=>who.includes(t)));
+    const id=(isSubject&&D.hunt.requestId)?D.hunt.requestId:'DSR-2026-'+hash(needle+items.length);
+    // the run's own subject is not a name search inside the run: every record the run
+    // decided is theirs, so the receipt under the form is the run's receipt, with the
+    // same figures the published report carries.
+    if(isSubject&&F){
+      const bySys={};items.forEach(h=>{const k=h.system||'other';bySys[k]=(bySys[k]||0)+1;});
+      const sysRows=Object.entries(bySys).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>'<div class="ir"><span>'+Core.esc(k)+' · '+Core.esc((items.find(h=>h.system===k)||{}).table||'')+'</span><b>'+v.toLocaleString('en-IN')+' records</b></div>').join('');
+      const sample=items.slice(0,4).map(h=>'<div class="ir"><span>'+Core.esc(h.summary||h.ref)+'</span><b>'+(h.verdict==='DESTROY'?'destroy':'keep')+' · '+Core.esc(h.ruleId||'')+'</b></div>').join('');
+      box.hidden=false;
+      box.innerHTML='<div class="ihd"><span>'+F.requestId+'</span><span>'+Number(F.records).toLocaleString('en-IN')+' records · '+F.destroyed+' destroy · '+F.pseudonymized+' replace · '+F.retained+' keep · '+F.residual+' left</span></div>'+sysRows+sample+'<div class="ir" style="border-bottom:0"><span>signed receipt</span><b>'+F.destroyed+' deletions</b></div>';
+      return;
+    }
     if(!hits.length){
       box.hidden=false;
       box.innerHTML='<div class="ihd"><span>'+id+'</span><span>0 records</span></div><div class="inone">No record in this run matches “'+Core.esc(q.trim())+'”. The ledger would record a nil return, not a deletion.</div>';
@@ -1539,6 +1552,8 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   f.addEventListener('submit',e=>{e.preventDefault();run();});
   document.getElementById('what').addEventListener('change',run);
   open('Anwesha Rath');
+  // the run's own receipt figures, so this preview and the published report agree
+  fetch('run-facts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f&&f.requestId){F=f;run();}}).catch(()=>{});
 })();
 
 // the clock: counted from the request the ledger recorded, not from today's page view
