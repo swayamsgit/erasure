@@ -1101,7 +1101,7 @@ function lightWords(){
     const ws=[...g.querySelectorAll('.w')];
     const r=g.getBoundingClientRect();
     const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height*0.9)));
-    ws.forEach((w,i)=>{ const t=Math.min(1,Math.max(0,p*1.9 - (i/ws.length)*0.9)); w.style.opacity=(0.18+t*0.82).toFixed(2); w.classList.toggle('on',t>0.55); });
+    ws.forEach((w,i)=>{ const t=Math.min(1,Math.max(0,p*1.9 - (i/ws.length)*0.9)); w.style.opacity=(0.58+t*0.42).toFixed(2); w.classList.toggle('on',t>0.55); });
   });
 }
 addEventListener('scroll',lightWords,{passive:true}); addEventListener('load',lightWords);
