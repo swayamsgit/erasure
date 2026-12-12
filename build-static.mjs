@@ -101,9 +101,12 @@ fs.writeFileSync(path.join(DIST, 'core-static.js'), coreStatic);
 let html = fs.readFileSync(path.join(ROOT, 'public/v3/index.html'), 'utf8');
 html = html.replace('<script src="/core.js"></script>', '<script src="./static-data.js"></script>\n<script src="./core-static.js"></script>');
 html = html.replace(/\/v3\/img\//g, './img/');
+html = html.replace(/url\('\/assets\//g, "url('./assets/");
+html = html.replace(/url\("\/assets\//g, 'url("./assets/');
 html = html.replace('</body>', '<script>document.documentElement.setAttribute("data-build","static-export");</script>\n</body>');
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
 fs.copyFileSync(path.join(ROOT, 'public/v3/img/material.jpg'), path.join(DIST, 'img/material.jpg'));
+fs.cpSync(path.join(ROOT, 'public/assets'), path.join(DIST, 'assets'), { recursive: true });
 
 console.log(JSON.stringify({
   ok: true,
