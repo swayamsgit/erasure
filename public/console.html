@@ -1202,18 +1202,20 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
 })();
 </script>
 <script>
-// nothing empty gets a border: a panel with no words in it is hidden, not left as a dead rectangle
+// nothing empty gets a border: a panel with no words in it is hidden, and shown again the moment it fills
 (function(){
-  const SEL='.panel,.paneL,.paneR,.detail,.rows,.harness,.rtable,.scap,.ireceipt';
+  const SEL='.panel,.paneL,.paneR,.detail,.rows,.harness,.rtable,.scap,.ireceipt,.toolout';
   function sweep(){
     document.querySelectorAll(SEL).forEach(el=>{
       if(el.hidden) return;
       const txt=(el.innerText||'').replace(/\s+/g,'');
       const media=el.querySelector('canvas,img,svg,table,pre,code,input,button');
-      if(!txt && !media) el.style.display='none';
+      const empty = !txt && !media;
+      if(empty && el.style.display!=='none') el.style.display='none';
+      else if(!empty && el.style.display==='none') el.style.display='';
     });
   }
-  const go=()=>{sweep();setTimeout(sweep,900);setTimeout(sweep,2600);};
+  const go=()=>{sweep();setTimeout(sweep,900);setTimeout(sweep,2600);setInterval(sweep,1200);};
   if(document.readyState==='complete') go(); else window.addEventListener('load',go);
 })();
 </script>
