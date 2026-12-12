@@ -17,6 +17,8 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
 #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#hero3d{position:fixed;top:0;right:0;width:52vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%)}
+#hero3d.on{opacity:.92}
 .wrap{max-width:1420px;margin:0 auto;padding:0 40px;position:relative;z-index:3}
 .cur{position:fixed;width:28px;height:28px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:screen}
 .curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:1000}
@@ -103,7 +105,8 @@ h1 b{color:var(--mint);font-weight:500}
 .panel h4{font-size:clamp(30px,4vw,62px);line-height:.98;letter-spacing:-.035em;font-weight:500;max-width:18ch}
 .panel h4 b{color:var(--mint);font-weight:500}
 .panel .body{max-width:44ch;margin-top:20px;color:var(--dim);font-size:14.5px;line-height:1.65}
-.stats{display:flex;gap:60px;margin-top:36px;font-family:var(--mono)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;font-family:var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{padding:16px 0}
 .stats .n{font-size:clamp(30px,3.4vw,52px);color:var(--mint);letter-spacing:-.02em}
 .stats .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.42);margin-top:8px}
 
@@ -120,7 +123,7 @@ h1 b{color:var(--mint);font-weight:500}
 footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);padding:34px 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
 
 .stageGrid{display:grid;grid-template-columns:104px minmax(320px,40%) 1fr;gap:40px;align-items:start;padding-top:40px}
-.cardCol{position:relative}
+.cardCol{position:relative;align-self:stretch}
 .sticky{position:sticky;top:96px;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.97),rgba(11,25,27,.99));box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .paneL{padding:30px 26px;border-bottom:1px solid var(--line)}
 .paneL h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
@@ -132,9 +135,9 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .panel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0;border-bottom:1px solid rgba(238,247,242,.07)}
 .panel:last-child{border-bottom:0}
 .pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
-.panel h4{font-size:clamp(28px,3.4vw,52px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
+.panel h4{font-size:clamp(26px,3vw,46px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
 .panel h4 b{color:var(--mint);font-weight:500}
-.panel .body{max-width:46ch;margin-top:18px;color:var(--dim);font-size:14px;line-height:1.65}
+.panel .body{max-width:52ch;margin-top:18px;color:var(--dim);font-size:14px;line-height:1.65}
 .mini{margin-top:26px;border-top:1px solid var(--line)}
 .mrow2{display:grid;grid-template-columns:1.2fr 1fr 70px 90px;gap:12px;padding:11px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.6)}
 .mrow2 b{color:var(--mint);font-weight:400;text-align:right}
@@ -237,6 +240,21 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .gfill{position:absolute;inset:0;width:0;background:rgba(var(--accent-rgb),.25)}
 .gs span{position:relative}
 .gnote{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,247,242,.35);margin-top:12px;line-height:1.7}
+
+.rulesBand{position:relative;z-index:3;padding:110px 0;border-top:1px solid rgba(238,247,242,.07)}
+.rtable{border-top:1px solid var(--line)}
+.rr{display:grid;grid-template-columns:64px 1.15fr 120px 1.9fr;gap:18px;padding:13px 0;border-bottom:1px solid rgba(238,247,242,.07);font-size:13px;align-items:baseline}
+.rr .rid{font-family:var(--mono);font-size:10.5px;color:rgb(var(--accent-rgb))}
+.rr .rscope{font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.75)}
+.rr .rverd{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;text-align:right}
+.rr .rbasis{font-size:12.5px;line-height:1.55;color:var(--dim)}
+.rr[data-v="DESTROY"] .rverd{color:rgb(var(--r6))}
+.rr[data-v="RETAIN"] .rverd{color:rgb(var(--r1))}
+.rr[data-v="PSEUDONYMIZE"] .rverd{color:rgb(var(--r3))}
+.rr[data-v="SUPPRESS"] .rverd{color:rgb(var(--r5))}
+.rr[data-v="ASK"] .rverd{color:rgb(var(--r4))}
+.rloading{font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.4);padding:16px 0}
+@media(max-width:1100px){.rr{grid-template-columns:48px 1fr}.rr .rverd,.rr .rbasis{grid-column:2}}
 @media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.lrow2{grid-template-columns:30px 1fr}}
 @media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
 @media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
@@ -244,6 +262,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 </head>
 <body>
 <canvas id="field"></canvas>
+<canvas id="hero3d"></canvas>
 <div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
 
 <header>
@@ -315,7 +334,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
           <p>Type the person. Erasure searches every database, then lists each record it found and what the rules say to do with it. Nothing is deleted here.</p>
           <div class="subj"><span>person</span><b>ananya.rao@gmail.com</b></div>
           <button class="run" id="run">Search every system ↵</button>
-          <div class="tiny" id="status">ready · nothing searched yet</div>
+          <div class="tiny" id="status">running the live search…</div>
         </div>
         <div class="paneR">
           <div class="termBar"><i></i><span id="termTitle">records found</span><span id="termCount" style="margin-left:auto"></span></div>
@@ -417,6 +436,15 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 </section>
 
 
+
+<section class="rulesBand" data-accent="r3">
+  <div class="wrap">
+    <div class="pk">the thirteen rules, in full</div>
+    <h2 class="ih">Every decision cites <b>the law behind it</b>.</h2>
+    <div class="rtable" id="rulesTable"><div class="rloading">loading the rule set from the engine…</div></div>
+  </div>
+</section>
+
 <section class="impact" data-accent="r2">
   <div class="wrap">
     <div class="pk">what you get at the end</div>
@@ -492,6 +520,81 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
   if(k&&P[k]){ document.documentElement.style.setProperty('--accent-rgb',P[k]); window.__accent=P[k]; }
 })();
 </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function hero3d(){
+  const cv=document.getElementById('hero3d');
+  if(!window.THREE||!cv) return;
+  let renderer,scene,camera,mesh,geo,mat,dummy,inst=[],clock;
+  const RAMP=[[1,.84,.36],[1,.76,.3],[1,.64,.24],[1,.49,.21],[1,.37,.26],[1,.21,.21]];
+  function init(){
+    renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+    camera.position.set(3.2,0,21);
+    geo=new THREE.IcosahedronGeometry(0.07,0);
+    mat=new THREE.MeshBasicMaterial({transparent:true,opacity:0.95});
+    const N=675;
+    mesh=new THREE.InstancedMesh(geo,mat,N);
+    dummy=new THREE.Object3D();
+    const cols=[[1,.84,.36],[1,.64,.24],[1,.37,.26],[1,.21,.21]];
+    for(let i=0;i<N;i++){
+      const cluster=Math.floor(i/170); const within=i%170;
+      const ang=(within/170)*Math.PI*2*3; const rad=1.9+cluster*0.5;
+      const x=Math.cos(ang+cluster)*rad + (cluster-1.5)*2.1;
+      const y=Math.sin(ang*0.7+cluster)*1.5 + (Math.random()-0.5)*0.9;
+      const z=Math.sin(ang)*rad*0.6;
+      inst.push({x,y,z,base:{x,y,z},c:cols[cluster%4],alive:true,ign:0,seed:Math.random()*99});
+      dummy.position.set(x,y,z); dummy.updateMatrix();
+      mesh.setMatrixAt(i,dummy.matrix);
+      const col=new THREE.Color(cols[cluster%4][0]*0.45,cols[cluster%4][1]*0.45,cols[cluster%4][2]*0.45);
+      mesh.setColorAt(i,col);
+    }
+    mesh.instanceColor.needsUpdate=true;
+    scene.add(mesh);
+    clock=new THREE.Clock();
+    resize(); animate();
+    cv.classList.add('on');
+  }
+  function resize(){
+    const w=cv.clientWidth||window.innerWidth*0.62, h=cv.clientHeight||window.innerHeight;
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize);
+  const col=new THREE.Color();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    for(let i=0;i<inst.length;i++){
+      const p=inst[i];
+      if(!p.alive){ continue; }
+      const bob=Math.sin(t*0.6+p.seed)*0.06;
+      dummy.position.set(p.x, p.y+bob, p.z);
+      const s=p.ign>0?1.0+0.5*Math.sin(t*3+p.seed):1.0;
+      dummy.scale.setScalar(s*(0.6+0.4*p.ign));
+      dummy.rotation.y=t*0.4+p.seed; dummy.rotation.x=t*0.2;
+      dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
+      const base=p.c, k=0.35+0.65*p.ign;
+      col.setRGB(base[0]*k, base[1]*k, base[2]*k);
+      mesh.setColorAt(i,col);
+    }
+    mesh.instanceMatrix.needsUpdate=true;
+    if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
+    scene.rotation.y=Math.sin(t*0.15)*0.25;
+    scene.rotation.x=Math.sin(t*0.1)*0.08;
+    renderer.render(scene,camera);
+  }
+  window.__hero3d={
+    ignite(progress){ inst.forEach((p,i)=>{ if(i/inst.length<=progress) p.ign=1; }); },
+    erase(){ inst.forEach((p,i)=>{ if(i<275) setTimeout(()=>{p.alive=false; dummy.position.set(0,0,0); dummy.scale.setScalar(0); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix); mesh.instanceMatrix.needsUpdate=true;}, i*1.6); }); },
+    reset(){ inst.forEach((p,i)=>{ p.alive=true; p.ign=0; dummy.position.set(p.base.x,p.base.y,p.base.z); dummy.scale.setScalar(1); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix); }); mesh.instanceMatrix.needsUpdate=true; }
+  };
+  try{ init(); }catch(e){ cv.style.display='none'; }
+})();
+</script>
+
 <script src="/core.js"></script>
 <script>
 const $=(id)=>document.getElementById(id);
@@ -525,6 +628,7 @@ async function runHunt(){
     renderRows();
     if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
     $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
+    if(window.__hero3d){ window.__hero3d.reset(); window.__hero3d.ignite(1); }
     await buildPlan();
   }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
 }
@@ -604,6 +708,7 @@ async function executePlan(){
     $('btnReceipt').disabled=false;
     $('p5checks').closest('.panel').setAttribute('data-accent','r5');
     status(`done · ${r.totals.destroyed} records deleted · ${r.totals.pseudonymized} identifiers replaced · 0 copies left`);
+    if(window.__hero3d) window.__hero3d.erase();
     toolOut(`executed · ledger entry ${r.ledger.seq} · ${r.ledger.hash.slice(0,24)}…`);
     document.querySelectorAll('.r').forEach((n,i)=>{ if(n.querySelector('.v')&&n.querySelector('.v').textContent.trim()==='destroy') setTimeout(()=>n.style.opacity=.25,i*8); });
     refreshGate();
@@ -624,7 +729,38 @@ document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',async()
 }));
 
 $('run').addEventListener('click',runHunt);
-$('askBtn').addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);});
+
+async function loadRules(){
+  try{
+    const d=await Core.systems();
+    const rules=d.rules||[];
+    $('rulesTable').innerHTML=rules.map(r=>`<div class="rr" data-v="${r.verdict}"><span class="rid">${Core.esc(r.id)}</span><span class="rscope">${Core.esc(r.scope)}</span><span class="rverd">${plainVerdict(r.verdict)}</span><span class="rbasis">${Core.esc(r.basis)}</span></div>`).join('');
+  }catch(e){ $('rulesTable').innerHTML='<div class="rloading">could not load the rule set</div>'; }
+}
+loadRules();
+const subjInput=document.getElementById('subj');
+const runWithSubject=async()=>{
+  const v=(subjInput.value||'').trim();
+  document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+  await Core.sleep(400);
+  if(v && v!==Core.DEFAULT_SUBJECT.emails[0]){
+    status('searching for '+v);
+    try{
+      const h2=await Core.hunt(Object.assign({},Core.DEFAULT_SUBJECT,{emails:[v],phones:[]}));
+      S.hunt=h2; S.records=h2.records; renderRows();
+      if($('s1'))$('s1').textContent=h2.records.length;
+      $('termTitle').textContent=`${h2.records.length} records · ${h2.rejected} refused`;
+      status(h2.records.length? `${h2.records.length} records found for ${v}` : `no records found for ${v} · nothing to erase`);
+      toolOut(h2.records.length?`${h2.records.length} records across ${h2.systems.length} systems for ${v}`:`0 records for ${v}. A name alone is not enough; Erasure matches on email, phone or customer number.`);
+      await buildPlan();
+      return;
+    }catch(e){ status('search failed: '+e.message); }
+  }
+  await runHunt();
+};
+document.getElementById('askBtn').addEventListener('click',runWithSubject);
+if(subjInput) subjInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter') runWithSubject(); });
+
 ['cta','cta2'].forEach(id=>$(id).addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);}));
 function lightWords(){
   document.querySelectorAll('.giant').forEach((g)=>{
@@ -640,7 +776,7 @@ const rail=$('rail');
   const n=document.getElementById(id); if(!n) return;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,j)=>c.classList.toggle('on',j===i));}}),{threshold:.35}).observe(n);
 });
-if(new URLSearchParams(location.search).get('auto')){(async()=>{await Core.sleep(800);await runHunt();})();}
+if(!new URLSearchParams(location.search).get('rec')){(async()=>{await Core.sleep(700);await runHunt();})();}
 if(new URLSearchParams(location.search).get('rec')){(async()=>{
   const to=(id,b)=>{const n=document.getElementById(id); if(n) n.scrollIntoView({behavior:'smooth',block:b||'start'});};
   await Core.sleep(1800);
@@ -656,6 +792,7 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   await Core.sleep(4200);
   to('p5','center'); await Core.sleep(3000);
   document.querySelector('.impact').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3000);
+  document.querySelector('.rulesBand').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3200);
   document.querySelector('.ledgerStrip').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2400);
   document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2000);
   window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
