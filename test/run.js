@@ -501,3 +501,33 @@ test('a destroyed record cannot be brought back, and the probe proves it can fin
     assert.ok(probe.control.rows >= 1, 'the probe can find data when data is there');
   });
 });
+
+test('a run that dies mid-flight can say exactly what landed, and the request is not left locked', async () => {
+  freshWorld();
+  const hunt = agent.runHunt(subject);
+  const plan = agent.buildPlan(hunt, {});
+  const claim = gate.claimRequest(hunt.requestId, 'Swayams Mohanty');
+  assert.strictEqual(claim.ok, true, 'the run takes the claim before it starts mutating');
+
+  // stand in for a process that stopped after three items and died inside the fourth
+  const dir = path.join(process.env.DATA_DIR, 'journal');
+  fs.mkdirSync(dir, { recursive: true });
+  const rows = [];
+  for (let i = 0; i < 3; i += 1) {
+    rows.push({ i, phase: 'begin', ref: plan.items[i].ref, verdict: plan.items[i].verdict, at: new Date().toISOString() });
+    rows.push({ i, phase: 'done', ref: plan.items[i].ref, verdict: plan.items[i].verdict, at: new Date().toISOString() });
+  }
+  rows.push({ i: 3, phase: 'begin', ref: plan.items[3].ref, verdict: plan.items[3].verdict, at: new Date().toISOString() });
+  fs.writeFileSync(path.join(dir, `${hunt.requestId}.jsonl`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+
+  const rec = agent.recoverRun(hunt.requestId);
+  assert.strictEqual(rec.ok, true);
+  assert.strictEqual(rec.applied, 3, 'three items landed');
+  assert.strictEqual(rec.inFlight, 1, 'one item was begun and never confirmed');
+  assert.strictEqual(rec.resumeFrom, 4, 'the run resumes at the item that died');
+  assert.strictEqual(rec.status, 'interrupted');
+  assert.strictEqual(rec.resumeRequiresFreshSignature, true, 'a resumed run needs a new operator signature');
+
+  const again = gate.claimRequest(hunt.requestId, 'Swayams Mohanty');
+  assert.strictEqual(again.ok, true, 'a recovered request can be claimed again instead of staying locked forever');
+});
