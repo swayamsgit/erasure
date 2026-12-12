@@ -1,0 +1,12 @@
+{
+  "name": "erasure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Erasure - a right-to-be-forgotten agent: hunts a person across four live systems, classifies every record against retention law, and cannot destroy anything without a signed human approval.",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "seed": "node --experimental-sqlite lib/seed.js",
+    "test": "node --experimental-sqlite --test test/"
+  }
+}
