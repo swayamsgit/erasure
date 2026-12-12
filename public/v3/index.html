@@ -17,8 +17,8 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
 #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#hero3d{position:fixed;top:0;right:0;width:52vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%)}
-#hero3d.on{opacity:.92}
+#hero3d{position:fixed;top:0;right:0;width:56vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%);mask-image:linear-gradient(90deg,transparent 0%,#000 15%)}
+#hero3d.on{opacity:1}
 .wrap{max-width:1420px;margin:0 auto;padding:0 40px;position:relative;z-index:3}
 .cur{position:fixed;width:28px;height:28px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:screen}
 .curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:1000}
@@ -33,15 +33,17 @@ nav a:hover{color:var(--mint)}
 .pill:hover{background:var(--mint2)}
 
 /* hero */
-.hero{position:relative;min-height:100vh;padding-top:74px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px;overflow:hidden}
+.hero{position:relative;min-height:100vh;padding-top:74px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:96px;overflow:hidden}
 .heroArt{position:absolute;inset:0;z-index:1;background:
   radial-gradient(80% 60% at 70% 20%,rgba(var(--accent-rgb),.12),transparent 60%),
+  radial-gradient(26% 34% at 74% 52%,rgba(154,92,240,.16),transparent 70%),
   radial-gradient(50% 50% at 20% 80%,rgba(var(--accent-rgb),.06),transparent 60%);
 }
 .heroMeta{position:absolute;top:150px;left:40px;z-index:4;display:flex;flex-direction:column;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45)}
 .heroMeta b{color:var(--mint);font-weight:400}
-.heroRight{position:absolute;top:150px;right:40px;z-index:4;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
-h1{position:relative;z-index:4;font-size:clamp(46px,6.4vw,104px);line-height:.94;letter-spacing:-.035em;font-weight:500;max-width:15ch}
+.heroRight{position:absolute;top:150px;right:40px;z-index:4;text-align:right;background:rgba(9,20,22,.62);backdrop-filter:blur(3px);padding:14px 16px;border:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45);max-width:280px;line-height:1.9}
+h1{position:relative;z-index:4;text-shadow:0 3px 40px rgba(9,20,22,.95),0 0 18px rgba(9,20,22,.8);font-size:clamp(26px,3.55vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500}
+h1 .l1{white-space:nowrap}
 h1 b{color:var(--mint);font-weight:500}
 .heroFoot{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin-top:44px;gap:24px;flex-wrap:wrap}
 .scrollcue{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.4);display:flex;align-items:center;gap:10px}
@@ -259,6 +261,18 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 @media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
 @media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
 </style>
+<script>
+(function(){
+  const P={
+    violet:['255,224,102','255,201,77','255,159,74','201,140,240','154,92,240','109,40,217'],
+    indigo:['255,224,102','255,201,77','255,159,74','143,168,255','79,99,224','30,42,120'],
+    magenta:['255,224,102','255,201,77','255,159,74','255,111,176','224,57,154','168,20,122'],
+    teal:['255,224,102','255,201,77','255,176,74','110,224,200','31,179,163','11,107,107']
+  };
+  const k=new URLSearchParams(location.search).get('pal');
+  if(k&&P[k]){ const r=P[k]; ['--r1','--r2','--r3','--r4','--r5','--r6'].forEach((v,i)=>document.documentElement.style.setProperty(v,r[i])); window.__ramp=r; }
+})();
+</script>
 </head>
 <body>
 <canvas id="field"></canvas>
@@ -283,11 +297,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
   </div>
   <div class="heroRight">A person asks a company to delete their data. Erasure finds every copy of them across four separate databases, checks each record against India's retention rules, and refuses to delete anything until a named employee signs off. Then it proves the data is gone.</div>
   <div class="wrap">
-    <h1>Delete a person's data.<br/><b>Prove it is gone.</b></h1>
-    <div class="heroFoot">
-      <div class="scrollcue"><i></i>scroll to run it on real records</div>
-      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.4)">675 records found · 6 refused · 0 copies left</div>
-    </div>
+    <h1><span class="l1">Delete a person's data.</span><br/><b>Prove it is gone.</b></h1>
   </div>
 </section>
 
@@ -526,30 +536,74 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 (function hero3d(){
   const cv=document.getElementById('hero3d');
   if(!window.THREE||!cv) return;
-  let renderer,scene,camera,mesh,geo,mat,dummy,inst=[],clock;
-  const RAMP=[[1,.84,.36],[1,.76,.3],[1,.64,.24],[1,.49,.21],[1,.37,.26],[1,.21,.21]];
+  let renderer,scene,camera,mesh,geo,mat,dummy,inst=[],clock,mouse={x:0,y:0};
+  const RAMP=(window.__ramp||['255,224,102','255,201,77','255,159,74','255,126,54','255,94,66','255,54,54']).map(s=>s.split(',').map(n=>Number(n)/255));
+  const CLUSTER_COL=[RAMP[0],RAMP[1],[201/255,140/255,240/255],[154/255,92/255,240/255]];
   function init(){
     renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+    renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));
+    renderer.outputEncoding=THREE.sRGBEncoding;
     scene=new THREE.Scene();
-    camera=new THREE.PerspectiveCamera(42,1,0.1,100);
-    camera.position.set(3.2,0,21);
-    geo=new THREE.IcosahedronGeometry(0.07,0);
-    mat=new THREE.MeshBasicMaterial({transparent:true,opacity:0.95});
+    scene.fog=new THREE.FogExp2(0x0a1416,0.055);
+    camera=new THREE.PerspectiveCamera(40,1,0.1,120);
+    camera.position.set(0.72,0.12,7.2);
+    camera.lookAt(0.72,0.02,0);
+    scene.add(new THREE.AmbientLight(0xffffff,0.45));
+    const key=new THREE.DirectionalLight(0xffffff,0.9); key.position.set(6,9,8); scene.add(key);
+    const warm=new THREE.PointLight(0xffc14d,1.6,26); warm.position.set(-4,2,5); scene.add(warm);
+    const cold=new THREE.PointLight(0x9a5cf0,2.2,26); cold.position.set(4.5,-1,3.5); scene.add(cold);
+    const rim=new THREE.PointLight(0xffd166,1.8,20); rim.position.set(-1.5,3,2.5); scene.add(rim);
+    geo=new THREE.BoxGeometry(0.058,0.058,0.10);
+    mat=new THREE.MeshStandardMaterial({metalness:0.4,roughness:0.3,transparent:true,opacity:1,emissive:0x140c04,emissiveIntensity:0.9});
     const N=675;
     mesh=new THREE.InstancedMesh(geo,mat,N);
     dummy=new THREE.Object3D();
-    const cols=[[1,.84,.36],[1,.64,.24],[1,.37,.26],[1,.21,.21]];
+    let idx=0;
+    const rnd=(function(){let s=1337;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};})();
+    const inCapsule=(p,a,b,r)=>{const abx=b[0]-a[0],aby=b[1]-a[1],abz=b[2]-a[2];
+      const apx=p[0]-a[0],apy=p[1]-a[1],apz=p[2]-a[2];
+      const t=Math.max(0,Math.min(1,(apx*abx+apy*aby+apz*abz)/(abx*abx+aby*aby+abz*abz)));
+      const dx=apx-abx*t,dy=apy-aby*t,dz=apz-abz*t;return dx*dx+dy*dy+dz*dz<=r*r;};
+    const V1=[201/255,140/255,240/255], V2=[154/255,92/255,240/255];
+    const torsoW=(y)=>0.32+0.20*Math.min(1,Math.max(0,(y-0.55)/1.07));
+    const parts=[
+      {w:12,f:p=>{const dx=p[0],dy=p[1]-2.00,dz=p[2];return dx*dx+dy*dy+dz*dz<=0.275*0.275;}},  // head
+      {w:3,f:p=>inCapsule(p,[0,1.90,0],[0,1.62,0],0.072)},                                     // neck
+      {w:26,f:p=>p[1]<=1.66&&p[1]>=0.52&&Math.abs(p[0])<=torsoW(p[1])&&Math.abs(p[2])<=0.17},   // torso
+      {w:10,f:p=>inCapsule(p,[-0.52,1.58,0],[-0.68,1.00,0],0.120)},                             // arm L upper
+      {w:9,f:p=>inCapsule(p,[-0.68,1.00,0],[-0.72,0.44,0],0.105)},                              // arm L fore
+      {w:10,f:p=>inCapsule(p,[0.52,1.58,0],[0.68,1.00,0],0.120)},
+      {w:9,f:p=>inCapsule(p,[0.68,1.00,0],[0.72,0.44,0],0.105)},
+      {w:5,f:p=>p[1]<=0.56&&p[1]>=0.28&&Math.abs(p[0])<=0.30&&Math.abs(p[2])<=0.15},            // hips
+      {w:13,f:p=>inCapsule(p,[-0.15,0.34,0],[-0.17,-0.62,0],0.135)},                            // thigh L
+      {w:10,f:p=>inCapsule(p,[-0.17,-0.62,0],[-0.19,-1.34,0],0.100)},                           // shin L
+      {w:13,f:p=>inCapsule(p,[0.15,0.34,0],[0.17,-0.62,0],0.135)},
+      {w:10,f:p=>inCapsule(p,[0.17,-0.62,0],[0.19,-1.34,0],0.100)},
+    ];
+    const totalW=parts.reduce((a,b)=>a+b.w,0);
+    const bodyPts=[];
+    while(bodyPts.length<N){
+      let pick=rnd()*totalW, part=parts[0];
+      for(const pt of parts){ if(pick<pt.w){part=pt;break;} pick-=pt.w; }
+      const p=[(rnd()-0.5)*1.9,(rnd()-0.5)*4.7,(rnd()-0.5)*0.7];
+      if(part.f(p)) bodyPts.push(p);
+    }
+    (function(){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(const p of bodyPts){for(let k=0;k<3;k++){b[k]=Math.min(b[k],p[k]);b[k+3]=Math.max(b[k+3],p[k]);}}window.__heroDbg={n:bodyPts.length,box:b};})();
+    const clusterOf=(p)=>{
+      if(p[1]>1.74) return 0;                          // head
+      if(p[1]>0.44&&Math.abs(p[0])>0.46) return 2;      // arms
+      if(p[1]>=0.30) return 1;                          // torso + hips
+      return 3;                                        // legs
+    };
     for(let i=0;i<N;i++){
-      const cluster=Math.floor(i/170); const within=i%170;
-      const ang=(within/170)*Math.PI*2*3; const rad=1.9+cluster*0.5;
-      const x=Math.cos(ang+cluster)*rad + (cluster-1.5)*2.1;
-      const y=Math.sin(ang*0.7+cluster)*1.5 + (Math.random()-0.5)*0.9;
-      const z=Math.sin(ang)*rad*0.6;
-      inst.push({x,y,z,base:{x,y,z},c:cols[cluster%4],alive:true,ign:0,seed:Math.random()*99});
-      dummy.position.set(x,y,z); dummy.updateMatrix();
+      const p=bodyPts[i];
+      const ang=Math.random()*6.283, rad=1.4+Math.random()*1.7;
+      const start=new THREE.Vector3(0.80+Math.cos(ang)*rad,-1.0+(Math.random()-0.5)*3.0,(Math.random()-0.5)*1.8);
+      const c=clusterOf(p);
+      inst.push({tx:0.80+p[0]*0.82,ty:-1.05+p[1]*0.82,tz:p[2]*0.82,sx:start.x,sy:start.y,sz:start.z,t:1,alive:true,kind:i<275?'d':'k',fall:0,seed:Math.random()*99,vy:0,c});
+      dummy.position.set(start.x,start.y,start.z); dummy.scale.setScalar(0.001); dummy.updateMatrix();
       mesh.setMatrixAt(i,dummy.matrix);
-      const col=new THREE.Color(cols[cluster%4][0]*0.45,cols[cluster%4][1]*0.45,cols[cluster%4][2]*0.45);
+      const col=new THREE.Color(CLUSTER_COL[c][0]*0.72,CLUSTER_COL[c][1]*0.72,CLUSTER_COL[c][2]*0.72);
       mesh.setColorAt(i,col);
     }
     mesh.instanceColor.needsUpdate=true;
@@ -557,41 +611,57 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     clock=new THREE.Clock();
     resize(); animate();
     cv.classList.add('on');
-    const fade=()=>{ const y=window.scrollY||0; const hgt=window.innerHeight; cv.style.opacity = Math.max(0, 0.92*(1 - y/(hgt*0.9))).toFixed(3); };
+    const fade=()=>{ const y=window.scrollY||0; cv.style.opacity=Math.max(0,0.92*(1-y/(window.innerHeight*0.9))).toFixed(3); };
     addEventListener('scroll',fade,{passive:true}); fade();
+    addEventListener('mousemove',(e)=>{ mouse.x=(e.clientX/window.innerWidth-0.5); mouse.y=(e.clientY/window.innerHeight-0.5); });
   }
   function resize(){
-    const w=cv.clientWidth||window.innerWidth*0.62, h=cv.clientHeight||window.innerHeight;
-    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+    const w=cv.clientWidth||window.innerWidth*0.56, hgt=cv.clientHeight||window.innerHeight;
+    renderer.setSize(w,hgt,false); camera.aspect=w/hgt; camera.updateProjectionMatrix();
   }
   addEventListener('resize',resize);
   const col=new THREE.Color();
   function animate(){
     requestAnimationFrame(animate);
-    const t=clock.getElapsedTime();
+    const dt=Math.min(0.05,clock.getDelta()); const t=clock.elapsedTime;
+    camera.position.x += (0.72 + mouse.x*0.55 - camera.position.x)*0.03;
+    camera.position.y += (0.12 - mouse.y*0.30 - camera.position.y)*0.03;
+    camera.lookAt(0.72,0.02,0);
+    const scanY = -2.3 + ((t*0.62)%4.6);
     for(let i=0;i<inst.length;i++){
       const p=inst[i];
       if(!p.alive){ continue; }
-      const bob=Math.sin(t*0.6+p.seed)*0.06;
-      dummy.position.set(p.x, p.y+bob, p.z);
-      const s=p.ign>0?1.0+0.5*Math.sin(t*3+p.seed):1.0;
-      dummy.scale.setScalar(s*(0.6+0.4*p.ign));
-      dummy.rotation.y=t*0.4+p.seed; dummy.rotation.x=t*0.2;
+      if(p.fall>0){
+        p.vy -= 0.055; p.ty += p.vy*0.5; p.tx += 0.01*Math.sin(p.seed+t);
+        p.fall -= 0.012;
+        if(p.fall<=0){ p.alive=false; dummy.scale.setScalar(0); dummy.position.set(0,-999,0); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix); continue; }
+      }
+      p.t = Math.min(1, p.t + dt*2.4);
+      if(p.flash>0) p.flash=Math.max(0,p.flash-dt*1.6);
+      const e = 1-Math.pow(1-p.t,3);
+      const x = p.sx + (p.tx-p.sx)*e, y = p.sy + (p.ty-p.sy)*e, z = p.sz + (p.tz-p.sz)*e;
+      dummy.position.set(x,y,z);
+      dummy.rotation.set(Math.sin(p.seed+t*0.4)*0.05, Math.sin(p.seed*1.3+t*0.3)*0.08, 0);
+      const s = 0.001 + e*(p.fall>0?Math.max(0,p.fall):1);
+      dummy.scale.setScalar(s);
       dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
-      const base=p.c, k=0.35+0.65*p.ign;
-      col.setRGB(base[0]*k, base[1]*k, base[2]*k);
+      const dy=p.ty-scanY, scan=Math.exp(-(dy*dy)/0.02);
+      const k = p.fall>0 ? 0.95 : Math.min(1.45,0.5+0.5*e+(p.flash||0)*0.45+scan*0.6);
+      const cc = CLUSTER_COL[p.c]||CLUSTER_COL[0];
+      col.setRGB(Math.min(1,cc[0]*k), Math.min(1,cc[1]*k), Math.min(1,cc[2]*k));
       mesh.setColorAt(i,col);
     }
     mesh.instanceMatrix.needsUpdate=true;
     if(mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
-    scene.rotation.y=Math.sin(t*0.15)*0.25;
-    scene.rotation.x=Math.sin(t*0.1)*0.08;
+    scene.rotation.y = Math.sin(t*0.12)*0.10;
+    mesh.position.y = Math.sin(t*0.75)*0.028;
     renderer.render(scene,camera);
   }
   window.__hero3d={
-    ignite(progress){ inst.forEach((p,i)=>{ if(i/inst.length<=progress) p.ign=1; }); },
-    erase(){ inst.forEach((p,i)=>{ if(i<275) setTimeout(()=>{p.alive=false; dummy.position.set(0,0,0); dummy.scale.setScalar(0); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix); mesh.instanceMatrix.needsUpdate=true;}, i*1.6); }); },
-    reset(){ inst.forEach((p,i)=>{ p.alive=true; p.ign=0; dummy.position.set(p.base.x,p.base.y,p.base.z); dummy.scale.setScalar(1); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix); }); mesh.instanceMatrix.needsUpdate=true; }
+    ignite(){ inst.forEach(p=>{p.t=0;}); },
+    pulse(){ inst.forEach(p=>{p.flash=1;}); },
+    erase(){ inst.forEach((p,i)=>{ if(p.kind==='d'&&p.alive) setTimeout(()=>{p.fall=1;p.vy=-0.02;}, i*1.4); }); },
+    reset(){ inst.forEach((p,i)=>{ p.alive=true;p.t=0;p.fall=0;p.vy=0;p.tx=p.tx;p.ty=p.ty; }); }
   };
   try{ init(); }catch(e){ cv.style.display='none'; }
 })();
@@ -630,7 +700,7 @@ async function runHunt(){
     renderRows();
     if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
     $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
-    if(window.__hero3d){ window.__hero3d.reset(); window.__hero3d.ignite(1); }
+    if(window.__hero3d){ if(!window.__heroBuilt){ window.__heroBuilt=true; window.__hero3d.pulse(); } else { window.__hero3d.reset(); window.__hero3d.ignite(1); } }
     await buildPlan();
   }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
 }
