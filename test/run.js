@@ -184,6 +184,58 @@ test('after execution', async (t) => {
   });
 });
 
+test('the statutory clock and the rule ledger', async (t) => {
+  freshWorld();
+  const hunt = agent.runHunt(subject);
+  const plan = agent.buildPlan(hunt, {});
+  const decisions = {};
+  for (const i of plan.items.filter((x) => x.verdict === 'ASK')) decisions[i.ref] = 'DESTROY';
+  const signedPlan = agent.buildPlan(hunt, decisions);
+
+  await t.test('the deadline is thirty days from intake', () => {
+    assert.ok(hunt.deadline, 'the hunt must carry the clock');
+    assert.strictEqual(hunt.deadline.slaDays, 30);
+    const days = (new Date(hunt.deadline.dueAt) - new Date(hunt.deadline.receivedAt)) / 86400000;
+    assert.strictEqual(Math.round(days), 30);
+    assert.strictEqual(hunt.deadline.overdue, false);
+  });
+
+  await t.test('the receipt carries the same deadline and a rule breakdown', () => {
+    const approval = gate.mintApproval({ planHashValue: signedPlan.hash, operator: 'Swayams Mohanty', requestId: hunt.requestId });
+    const out = agent.executePlan({ requestId: hunt.requestId, plan: signedPlan, approvalToken: approval.token, operator: 'Swayams Mohanty' });
+    assert.strictEqual(out.ok, true, out.error || '');
+    const r = out.receipt;
+    assert.ok(r.deadline && r.deadline.dueAt, 'the receipt must state the statutory deadline');
+    assert.strictEqual(r.deadline.slaDays, 30);
+    assert.ok(Array.isArray(r.coverage) && r.coverage.length > 0, 'every outcome must be traceable to a rule');
+    const covered = r.coverage.reduce((a, c) => a + c.total, 0);
+    assert.strictEqual(covered, signedPlan.items.length, 'every item in the plan is accounted for by a rule');
+    for (const c of r.coverage) {
+      const counted = Object.values(c.verdicts).reduce((a, n) => a + n, 0);
+      assert.strictEqual(counted, c.total, 'a rule row must add up to its own total');
+    }
+  });
+});
+
+test('bad input is refused with a sentence, not a crash', async (t) => {
+  const { validateSubject } = require('../server');
+  await t.test('nothing at all is refused', () => {
+    assert.match(validateSubject({}) || '', /name, an email address or a phone/i);
+  });
+  await t.test('a malformed email is refused', () => {
+    assert.match(validateSubject({ fullName: 'A Person', emails: ['not-an-email'] }) || '', /does not look like an email/i);
+  });
+  await t.test('a stub phone number is refused', () => {
+    assert.match(validateSubject({ fullName: 'A Person', phones: ['12'] }) || '', /does not look like a phone/i);
+  });
+  await t.test('a real subject passes', () => {
+    assert.strictEqual(validateSubject({ fullName: 'A Person', emails: ['a@b.co'], phones: ['+919999888877'] }), null);
+  });
+  await t.test('an absurdly long name is refused', () => {
+    assert.match(validateSubject({ fullName: 'x'.repeat(200) }) || '', /too long/i);
+  });
+});
+
 test('identity normalisation', async (t) => {
   await t.test('phone numbers compare on the last ten digits', () => {
     assert.strictEqual(normalizePhone('+91 98450 21734'), '9845021734');
@@ -195,5 +247,50 @@ test('identity normalisation', async (t) => {
   await t.test('a name alone is never a strong match', () => {
     const id = buildIdentity(subject);
     assert.ok(id.nameVariants.includes('ananya r.'));
+  });
+});
+
+test('a tool dying mid-run aborts the run instead of faking a finish', async (t) => {
+  freshWorld();
+  const hunt = agent.runHunt(subject);
+  const decisions = {};
+  for (const i of hunt.records.filter((x) => x.verdict === 'ASK')) decisions[i.ref] = 'DESTROY';
+  const plan = agent.buildPlan(hunt, decisions);
+  const approval = gate.mintApproval({ planHashValue: plan.hash, operator: 'Swayams Mohanty', requestId: hunt.requestId });
+
+  process.env.ERASURE_FAULT = 'warehouse_down';
+  let out;
+  try {
+    out = agent.executePlan({ requestId: hunt.requestId, plan, approvalToken: approval.token, operator: 'Swayams Mohanty' });
+  } finally {
+    delete process.env.ERASURE_FAULT;
+  }
+
+  await t.test('the run is refused, not reported as complete', () => {
+    assert.strictEqual(out.ok, false);
+    assert.strictEqual(out.aborted, true);
+    assert.match(out.error, /warehouse stopped responding/i);
+    assert.match(out.error, /never attempted/i);
+  });
+
+  await t.test('the request is left aborted, so it can be resumed rather than replayed', () => {
+    const req = gate.getRequest(hunt.requestId);
+    assert.strictEqual(req.status, 'aborted');
+  });
+
+  await t.test('the ledger records the exact point it stopped, not a completion', () => {
+    const entries = gate.readLedger();
+    const aborted = entries.filter((e) => e.type === 'erasure.aborted');
+    assert.strictEqual(aborted.length, 1);
+    assert.strictEqual(aborted[0].payload.stoppedAt.system, 'warehouse');
+    assert.ok(aborted[0].payload.applied < aborted[0].payload.ofTotal);
+    assert.strictEqual(entries.filter((e) => e.type === 'erasure.executed').length, 0);
+    assert.strictEqual(gate.verifyChain().ok, true);
+  });
+
+  await t.test('what already landed is counted honestly and the rest is untouched', () => {
+    const v = agent.verifyErasure(hunt.requestId, subject, { items: plan.items });
+    assert.ok(v.residual > 0, 'the warehouse copies are still there and the report must say so');
+    assert.strictEqual(v.clean, false);
   });
 });

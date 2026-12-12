@@ -14,6 +14,26 @@ const PORT = Number(process.env.PORT || 8080);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const huntCache = new Map();
 const planCache = new Map();
+const receiptCache = new Map();
+
+// A hunt is only worth running on a subject that could exist. Bad input is refused
+// here with a sentence a person can act on, not a stack trace from the engine.
+function validateSubject(body) {
+  if (!body || typeof body !== 'object') return 'the request body must be a JSON object';
+  const name = typeof body.fullName === 'string' ? body.fullName.trim() : '';
+  const emails = Array.isArray(body.emails) ? body.emails.filter((e) => typeof e === 'string' && e.trim()) : [];
+  const phones = Array.isArray(body.phones) ? body.phones.filter((p) => typeof p === 'string' && p.trim()) : [];
+  if (!name && !emails.length && !phones.length) return 'give at least a name, an email address or a phone number';
+  if (name.length > 120) return 'that name is too long to be a person';
+  for (const e of emails) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim())) return `"${e}" does not look like an email address`;
+  }
+  for (const p of phones) {
+    const digits = String(p).replace(/[^0-9]/g, '');
+    if (digits.length < 7 || digits.length > 15) return `"${p}" does not look like a phone number`;
+  }
+  return null;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -73,9 +93,8 @@ const routes = {
   }),
 
   'POST /api/hunt': async (body) => {
-    if (!body.fullName && !(body.emails || []).length && !(body.phones || []).length) {
-      return { status: 400, body: { error: 'a name, an email or a phone is required' } };
-    }
+    const invalid = validateSubject(body);
+    if (invalid) return { status: 400, body: { error: invalid, field: 'subject' } };
     const hunt = agent.runHunt(body);
     huntCache.set(hunt.requestId, hunt);
     return { hunt: publicHunt(hunt) };
@@ -102,11 +121,18 @@ const routes = {
   },
 
   'POST /api/execute': async (body) => {
+    const done = receiptCache.get(body.requestId);
+    if (done) return { receipt: done, idempotent: true, note: 'this request was already executed; the receipt below is the one written at the time' };
     const plan = planCache.get(body.requestId);
-    if (!plan) return { status: 404, body: { error: 'plan not found; build the plan first' } };
+    if (!plan) {
+      const known = gate.getRequest(body.requestId);
+      if (known && known.status === 'completed') return { status: 409, body: { error: 'this request is already completed; open it in the ledger to read its receipt' } };
+      return { status: 404, body: { error: 'plan not found; build the plan first' } };
+    }
     const out = agent.executePlan({ requestId: body.requestId, plan, approvalToken: body.token, operator: body.operator });
     if (!out.ok) return { status: 409, body: out };
     planCache.delete(body.requestId);
+    receiptCache.set(body.requestId, out.receipt);
     return { receipt: out.receipt };
   },
 
@@ -140,6 +166,7 @@ function publicHunt(hunt) {
     scanned: hunt.scanned,
     rejected: hunt.rejected,
     huntedAt: hunt.huntedAt,
+    deadline: hunt.deadline,
     records: hunt.records.map((r) => ({
       ref: r.ref, system: r.system, table: r.table, summary: r.summary, ts: r.ts,
       verdict: r.verdict, ruleId: r.ruleId, basis: r.basis, note: r.note, matched: r.matched, meta: r.meta,
@@ -203,4 +230,4 @@ function boot() {
 
 if (require.main === module) boot();
 
-module.exports = { server, boot };
+module.exports = { server, boot, validateSubject };

@@ -75,17 +75,17 @@ box = find(s3, 'Slide guidance (replace)')
 box.width = Inches(5.9)
 set_box(box, [
     ('Erasure is an agent that finds every copy of one person across four systems, decides each record against the retention rules, and cannot destroy anything until a named employee signs.', True, 0, 0),
-    ('1. Hunt. Name, emails and phones in, records out. A name alone is a candidate, not a match.', False, 0, 14),
-    ('2. Classify. Each record is weighed against 13 retention rules, each citing the statute behind it.', False, 0, 8),
-    ('3. Gate. The plan is hashed. A named operator signs; that mints a single-use approval tied to that hash.', False, 0, 8),
-    ('4. Execute. Refuses if the plan changed, the signature is stale, or the rows drifted.', False, 0, 8),
-    ('5. Verify. It hunts again and reports what is left: 0 live copies, 17 retained, ledger chain valid.', False, 0, 8),
-], size=14)
-prs.slides[2].shapes.add_picture('/downloads/shots/site/pages-1440.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
-cap = s3.shapes.add_textbox(Inches(6.75), Inches(5.85), Inches(6.0), Inches(0.5))
+    ('1. Hunt. Name, emails and phones in, records out. A name alone is a candidate, not a match.', False, 0, 11),
+    ('2. Classify. Each record is weighed against 13 retention rules, each citing its statute.', False, 0, 5),
+    ('3. Gate. The plan is hashed; a named operator signs, minting a single-use approval tied to that hash.', False, 0, 6),
+    ('4. Execute. Refuses if the plan changed, the signature is stale, or the rows drifted.', False, 0, 6),
+    ('5. Verify. It hunts again and reports what is left: 0 live copies, 17 retained, chain valid.', False, 0, 6),
+], size=11.5)
+prs.slides[2].shapes.add_picture('/downloads/shots/site/hero-final-1440.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
+cap = s3.shapes.add_textbox(Inches(6.75), Inches(6.35), Inches(6.0), Inches(0.5))
 cap.text_frame.word_wrap = True
 r = cap.text_frame.paragraphs[0].add_run()
-r.text = 'The live page: the 675 records it found, cut away as the erase runs.'
+r.text = 'The live page, as it ships.'
 r.font.size = Pt(11)
 r.font.italic = True
 
@@ -95,16 +95,16 @@ box = find(s4, 'Slide guidance (replace)')
 box.width = Inches(5.9)
 set_box(box, [
     ('Deletion tools delete and keep no defensible record. GRC platforms record decisions and never touch the data. Erasure does both in one chain, and the chain can be checked afterwards.', True, 0, 0),
-    ('Every decision cites the rule that forced it: DPDP 2023 s.12, s.8(7), s.17(1)(e); CGST 2017 s.36; Companies Act 2013 s.128. "We kept it" is an answer with a statute behind it, not a policy.', False, 0, 14),
-    ('Destruction needs a single-use HMAC approval bound to the plan hash, signed by a named operator, valid 10 minutes. Alter one row after signing and execution refuses.', False, 0, 12),
-    ('The ledger is append-only, hash-chained, and database triggers block UPDATE and DELETE on it.', False, 0, 12),
-    ('After the run: 275 destroyed, 380 identifiers replaced, 17 retained and still present, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 12),
-], size=14)
-prs.slides[3].shapes.add_picture('/downloads/shots/site/pages-after.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
-cap = s4.shapes.add_textbox(Inches(6.75), Inches(5.85), Inches(6.0), Inches(0.5))
+    ('Every decision cites the rule that forced it: DPDP 2023 s.12, s.8(7), s.17(1)(e); CGST 2017 s.36; Companies Act 2013 s.128. "We kept it" carries a statute, not a policy.', False, 0, 10),
+    ('Destruction needs a single-use HMAC approval bound to the plan hash, signed by a named operator, valid 10 minutes. Alter one row after signing and execution refuses.', False, 0, 9),
+    ('The ledger is append-only and hash-chained; triggers block UPDATE and DELETE on it.', False, 0, 10),
+    ('After the run: 275 destroyed, 380 identifiers replaced, 17 retained, 3 suppressed in backups, 0 live copies left, chain valid.', False, 0, 10),
+], size=11.5)
+prs.slides[3].shapes.add_picture('/downloads/shots/site/gate-clip-still.png', Inches(6.75), Inches(2.45), width=Inches(6.0))
+cap = s4.shapes.add_textbox(Inches(6.75), Inches(6.35), Inches(6.0), Inches(0.5))
 cap.text_frame.word_wrap = True
 r = cap.text_frame.paragraphs[0].add_run()
-r.text = 'The same page after the erase: 0 live copies left, the etch cut away behind the seam.'
+r.text = 'The gate holding in the live console: plan hashed, operator named, approval single use.'
 r.font.size = Pt(11)
 r.font.italic = True
 
@@ -112,18 +112,23 @@ r.font.italic = True
 s5 = S[4]
 set_box(find(s5, 'Slide guidance (replace)'), [
     ('Node 22, zero runtime dependencies. node:sqlite holds all four systems: a CRM, an analytics warehouse, a log store, and a backup catalogue whose object bodies are real files on disk and are really scanned.', True, 0, 0),
-    ('The gate is HMAC-SHA256 over a canonical plan hash, with a hash-chained ledger and triggers that block UPDATE and DELETE on it.', False, 0, 14),
-    ('The interface is one page of plain HTML, CSS and JavaScript. No framework, no build step.', False, 0, 12),
-    ('Deployment: the interface ships as a static export, one recorded run with no server, on GitHub Pages. The full agent runs locally with npm start.', False, 0, 12),
-    ('Prototype: https://swayamsgit.github.io/erasure/   ·   Source: https://github.com/swayamsgit/erasure', True, 0, 14),
-    ('27 tests, all passing. The engine, the gate and the ledger are the same code the deck was generated from.', False, 0, 12),
-], size=15)
+    ('The gate is HMAC-SHA256 over a canonical plan hash, with a hash-chained ledger and triggers that block UPDATE and DELETE on it.', False, 0, 11),
+    ('The interface is one page of plain HTML, CSS and JavaScript. No framework, no build step.', False, 0, 10),
+    ('Deployment: the interface ships as a static export with one recorded run, on GitHub Pages. The full agent runs locally with npm start.', False, 0, 10),
+    ('Prototype: https://swayamsgit.github.io/erasure/   ·   Source: https://github.com/swayamsgit/erasure', True, 0, 12),
+    ('27 tests, all passing. The engine, the gate and the ledger are the code this deck came from.', False, 0, 10),
+    ('TrueForge harness runs locally with five tools behind MCP. Wired and demonstrated: Tool Approval, Sub-Agents, Memory, MCP Tools and Skills. Sandboxed code execution is pending: the provider rejected our key, so we declare it rather than claim it.', False, 0, 10),
+], size=12.5)
 
 # ---------- slide 6: team ----------
 s6 = S[5]
 def team(box_name, role, name, email, phone, year):
     box = find(s6, box_name)
     tf = box.text_frame
+    for para in list(tf.paragraphs)[1:]:
+        para._p.getparent().remove(para._p)
+    for r_ in list(tf.paragraphs[0].runs):
+        r_._r.getparent().remove(r_._r)
     lines = [role, f'Name: {name}', f'Email: {email}', f'Phone: {phone}     Year: {year}']
     for i, line in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
@@ -132,7 +137,7 @@ def team(box_name, role, name, email, phone, year):
         else:
             r = p.add_run(); r.text = line
 
-team('TEAM LEAD details', 'TEAM LEAD', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
+team('TEAM LEAD details', 'TEAM LEAD', 'Swayams Mohanty', 'swayamsdeep444@gmail.com', '+91 76810 01527', '4th year, 2027 batch, B.Tech Mechanical (Robotics & AI), OUTR')
 team('MEMBER 1 details', 'MEMBER 1', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
 team('MEMBER 2 (OPTIONAL) details', 'MEMBER 2 (OPTIONAL)', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
 team('MEMBER 3 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL)', '[ name — to fill ]', '[ email — to fill ]', '[ phone — to fill ]', '[ year ]')
