@@ -218,21 +218,22 @@ test('the statutory clock and the rule ledger', async (t) => {
 });
 
 test('bad input is refused with a sentence, not a crash', async (t) => {
-  const { validateSubject } = require('../server');
+  const { validateSubject } = require('../lib/validate');
+  const first = (body) => { const r = validateSubject(body); return r.ok ? null : r.errors[0].message; };
   await t.test('nothing at all is refused', () => {
-    assert.match(validateSubject({}) || '', /name, an email address or a phone/i);
+    assert.match(first({}) || '', /name, an email address or a phone/i);
   });
   await t.test('a malformed email is refused', () => {
-    assert.match(validateSubject({ fullName: 'A Person', emails: ['not-an-email'] }) || '', /does not look like an email/i);
+    assert.match(first({ fullName: 'A Person', emails: ['not-an-email'] }) || '', /does not look like an email/i);
   });
   await t.test('a stub phone number is refused', () => {
-    assert.match(validateSubject({ fullName: 'A Person', phones: ['12'] }) || '', /does not look like a phone/i);
+    assert.match(first({ fullName: 'A Person', phones: ['12'] }) || '', /does not look like a phone/i);
   });
   await t.test('a real subject passes', () => {
-    assert.strictEqual(validateSubject({ fullName: 'A Person', emails: ['a@b.co'], phones: ['+919999888877'] }), null);
+    assert.strictEqual(validateSubject({ fullName: 'A Person', emails: ['a@b.co'], phones: ['+919999888877'] }).ok, true);
   });
   await t.test('an absurdly long name is refused', () => {
-    assert.match(validateSubject({ fullName: 'x'.repeat(200) }) || '', /too long/i);
+    assert.match(first({ fullName: 'x'.repeat(200) }) || '', /too long/i);
   });
 });
 
@@ -422,5 +423,49 @@ test('the engine holds under load and failure', async (t) => {
     const out = agent.callSystem(() => { calls += 1; return 'ok'; }, 'crm');
     assert.strictEqual(out, 'ok');
     assert.strictEqual(calls, 1);
+  });
+});
+
+test('input at the boundary is validated in one place, with codes', async (t) => {
+  const v = require('../lib/validate');
+  const codes = (r) => r.errors.map((e) => e.code);
+
+  await t.test('a good subject passes and is normalised', () => {
+    const r = v.validateSubject({ fullName: '  Anwesha Rath  ', emails: [' a.rath@northstar.co.in '], phones: ['+91 98450 21734'] });
+    assert.strictEqual(r.ok, true);
+    assert.strictEqual(r.value.fullName, 'Anwesha Rath');
+    assert.deepStrictEqual(r.value.emails, ['a.rath@northstar.co.in']);
+  });
+
+  await t.test('an unknown field is refused by name', () => {
+    const r = v.validateSubject({ fullName: 'Anwesha Rath', aadhaar: '1234' });
+    assert.strictEqual(r.ok, false);
+    assert.ok(codes(r).includes('E_UNKNOWN_FIELD'));
+    assert.ok(r.errors.some((e) => e.field === 'aadhaar'));
+  });
+
+  await t.test('an empty subject, a bad email and a stub phone each get their own code', () => {
+    assert.ok(codes(v.validateSubject({})).includes('E_SUBJECT_EMPTY'));
+    assert.ok(codes(v.validateSubject({ emails: ['not-an-email'] })).includes('E_EMAIL_FORMAT'));
+    assert.ok(codes(v.validateSubject({ phones: ['123'] })).includes('E_PHONE_FORMAT'));
+  });
+
+  await t.test('wrong types are refused rather than coerced', () => {
+    assert.ok(codes(v.validateSubject({ fullName: 42 })).includes('E_NAME_NOT_STRING'));
+    assert.ok(codes(v.validateSubject({ emails: 'a@b.co' })).includes('E_EMAILS_NOT_LIST'));
+    assert.ok(codes(v.validateSubject(null)).includes('E_BODY_NOT_OBJECT'));
+  });
+
+  await t.test('decisions must name real records and real verdicts', () => {
+    const refs = new Set(['r1', 'r2']);
+    assert.strictEqual(v.validateDecisions({ r1: 'KEEP' }, refs).ok, false);
+    assert.ok(v.validateDecisions({ r1: 'KEEP' }, refs).errors.some((e) => e.code === 'E_BAD_VERDICT'));
+    assert.ok(v.validateDecisions({ r9: 'RETAIN' }, refs).errors.some((e) => e.code === 'E_UNKNOWN_RECORD'));
+    assert.strictEqual(v.validateDecisions({ r1: 'RETAIN' }, refs).ok, true);
+  });
+
+  await t.test('an operator has to be a name', () => {
+    assert.strictEqual(v.validateOperator('  ab ').errors[0].code, 'E_OPERATOR_SHORT');
+    assert.strictEqual(v.validateOperator('Swayams Mohanty').value, 'Swayams Mohanty');
   });
 });

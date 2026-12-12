@@ -18,22 +18,7 @@ const receiptCache = new Map();
 
 // A hunt is only worth running on a subject that could exist. Bad input is refused
 // here with a sentence a person can act on, not a stack trace from the engine.
-function validateSubject(body) {
-  if (!body || typeof body !== 'object') return 'the request body must be a JSON object';
-  const name = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-  const emails = Array.isArray(body.emails) ? body.emails.filter((e) => typeof e === 'string' && e.trim()) : [];
-  const phones = Array.isArray(body.phones) ? body.phones.filter((p) => typeof p === 'string' && p.trim()) : [];
-  if (!name && !emails.length && !phones.length) return 'give at least a name, an email address or a phone number';
-  if (name.length > 120) return 'that name is too long to be a person';
-  for (const e of emails) {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim())) return `"${e}" does not look like an email address`;
-  }
-  for (const p of phones) {
-    const digits = String(p).replace(/[^0-9]/g, '');
-    if (digits.length < 7 || digits.length > 15) return `"${p}" does not look like a phone number`;
-  }
-  return null;
-}
+const { validateSubject } = require('./lib/validate');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -93,8 +78,8 @@ const routes = {
   }),
 
   'POST /api/hunt': async (body) => {
-    const invalid = validateSubject(body);
-    if (invalid) return { status: 400, body: { error: invalid, field: 'subject' } };
+    const check = validateSubject(body);
+    if (!check.ok) return { status: 400, body: { error: check.errors[0].message, code: check.errors[0].code, errors: check.errors, field: 'subject' } };
     const hunt = agent.runHunt(body);
     huntCache.set(hunt.requestId, hunt);
     return { hunt: publicHunt(hunt) };
