@@ -172,6 +172,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(150,225,255,.1);min
 .icard .in{font-size:clamp(30px,3.4vw,50px);letter-spacing:-.03em;color:rgb(var(--accent-rgb));line-height:1}
 .icard .ik{font-size:12.5px;line-height:1.5;color:var(--dim);margin-top:12px}
 .receiptBand{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.rblinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rblinks .tbtn{text-decoration:none;display:inline-block}
 .rbL,.rbR{background:#05060A;padding:24px 24px 26px}
 .rbh{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(215,242,250,.4);margin-bottom:16px}
 .rbjson{font-family:var(--mono);font-size:11px;line-height:1.65;color:rgba(215,242,250,.72);white-space:pre;overflow-x:auto}
@@ -688,6 +690,7 @@ nav a,.heroMeta,.heroRight,.scrollcue,.giant .sub,.rail span,.pk,.qh,.gh,.termBa
         </div>
         <button class="tbtn" id="btnReceipt" style="margin-top:16px" disabled>download the receipt json</button>
         <a class="tbtn tbtn-link" href="./v3/verify.html" style="margin-top:16px;margin-left:10px;display:inline-block;text-decoration:none">check a receipt</a>
+        <a class="tbtn tbtn-link" href="./v3/report-aborted.html" style="margin-top:16px;margin-left:10px;display:inline-block;text-decoration:none">see a run that was refused</a>
       </div>
       <div class="panel" data-accent="r2" id="p6">
         <div class="pk">06 — the resurrection attempt</div>
@@ -754,6 +757,10 @@ nav a,.heroMeta,.heroRight,.scrollcue,.giant .sub,.rail span,.pk,.qh,.gh,.termBa
         <div class="lrow"><span>chain</span><b>valid · append-only</b></div>
         <p class="rbnote">Updates and deletes on the ledger are blocked by database triggers, so the record of what was destroyed cannot be quietly rewritten.</p>
       </div>
+    </div>
+    <div class="rblinks">
+      <a class="tbtn tbtn-link" href="./v3/report.html">read this finished run &rarr;</a>
+      <a class="tbtn tbtn-link" href="./v3/report-aborted.html">read a run that was refused &rarr;</a>
     </div>
   </div>
 </section>
