@@ -789,11 +789,18 @@ if(new URLSearchParams(location.search).get('rec')){(async()=>{
   const etch=$i('etch'), seam=$i('seam'), cut=$i('cut'), countEl=$i('count'), labelEl=$i('statelabel'), runBtn=$i('runErase');
   let state='idle', total=0, ready=false;
   const PAD=(s,n)=>{s=String(s==null?'':s); return (s.length>n?s.slice(0,n):s+' '.repeat(n-s.length));};
+  const h32=(s)=>{let x=2166136261; for(let i=0;i<s.length;i++){x^=s.charCodeAt(i); x=Math.imul(x,16777619);} return (x>>>0).toString(16).padStart(8,'0');};
   function render(recs){
     total=recs.length;
-    etch.innerHTML=recs.slice(0,64).map(r=>{
+    const bySys={}, order=[];
+    recs.forEach(r=>{ const k=r.system||'other'; if(!bySys[k]){bySys[k]=[]; order.push(k);} bySys[k].push(r); });
+    const out=[]; let i=0;
+    while(out.length<64 && order.some(k=>bySys[k].length)){ const k=order[i%order.length]; const r=bySys[k].shift(); if(r) out.push(r); i++; }
+    etch.innerHTML=out.map(r=>{
       const sys=((r.system||'')+'.'+(r.table||'')).replace(/^\./,'');
-      return '<div>'+PAD(r.ref||r.pk,13)+PAD(sys,26)+'<b>'+PAD(r.verdict,14)+'</b>'+PAD(r.ruleId||'',9)+'</div>';
+      const raw=String(r.pk==null?'' : r.pk).replace(/[^A-Za-z0-9_.-]/g,'');
+      const id=raw.length>=6 ? raw.slice(-11) : h32([r.system,r.table,r.pk,r.summary,r.ts].join('|'));
+      return '<div>'+PAD(id,13)+PAD(sys,26)+'<b>'+PAD(r.verdict,14)+'</b>'+PAD(r.ruleId||'',9)+'</div>';
     }).join('');
     countEl.textContent=total;
   }
