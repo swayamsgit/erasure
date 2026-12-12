@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Erasure — AI Erasure. Proven, Continuous.</title>
+<style>
+@import url('./assets/fonts.css');
+:root{
+  --bg:#0b191b;--bg2:#0e2124;--accent-rgb:255,193,77;--mint:rgb(var(--accent-rgb));--mint2:rgba(var(--accent-rgb),.65);
+  --r1:255,214,92;--r2:255,193,77;--r3:255,162,62;--r4:255,126,54;--r5:255,94,66;--r6:255,54,54;
+  --amber:255,193,77;--red:255,54,54;--ice:255,214,92;--violet:255,126,54;--mintc:255,162,62;--ink:#eef7f2;
+  --dim:rgba(238,247,242,.55);--line:rgba(238,247,242,.14);--red:#ff6b6b;
+  --mono:'IBM Plex Mono',monospace;--disp:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{max-width:1420px;margin:0 auto;padding:0 40px;position:relative;z-index:3}
+.cur{position:fixed;width:28px;height:28px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:screen}
+.curdot{position:fixed;width:4px;height:4px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:1000}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:74px;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:linear-gradient(180deg,rgba(9,20,22,.98) 0%,rgba(9,20,22,.94) 62%,rgba(9,20,22,0) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,247,242,.07)}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+nav{display:flex;gap:34px;align-items:center}
+nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.72)}
+nav a:hover{color:var(--mint)}
+.pill{background:var(--mint);color:#04120b;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border-radius:999px;border:0}
+.pill:hover{background:var(--mint2)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding-top:74px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:96px;overflow:hidden}
+.heroArt{position:absolute;inset:0;z-index:1;background:
+  radial-gradient(80% 60% at 70% 20%,rgba(var(--accent-rgb),.12),transparent 60%),
+  radial-gradient(26% 34% at 74% 52%,rgba(154,92,240,.16),transparent 70%),
+  radial-gradient(50% 50% at 20% 80%,rgba(var(--accent-rgb),.06),transparent 60%);
+}
+.heroMeta{position:absolute;top:150px;left:40px;z-index:4;display:flex;flex-direction:column;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.heroMeta b{color:var(--mint);font-weight:400}
+@media (max-width:1000px){
+  .heroRight{position:static!important;bottom:auto!important;right:auto!important;margin:0 32px 18px 40px;max-width:none;text-align:left;order:2}
+  .hero .wrap{order:3}
+  .heroMeta{top:110px!important}
+}
+.heroRight{position:absolute;top:150px;right:40px;z-index:4;text-align:right;background:rgba(12,10,24,.72);backdrop-filter:blur(3px);padding:14px 16px;border:1px solid rgba(186,140,255,.16);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,240,255,.5);max-width:272px;line-height:1.9}
+h1{position:relative;z-index:4;text-shadow:0 3px 40px rgba(9,20,22,.95),0 0 18px rgba(9,20,22,.8);font-size:clamp(26px,3.55vw,56px);line-height:1.06;letter-spacing:-.035em;font-weight:500}
+h1 .l1{white-space:nowrap}
+h1 b{color:#ffb03a;font-weight:500}
+.heroFoot{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin-top:44px;gap:24px;flex-wrap:wrap}
+.scrollcue{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.4);display:flex;align-items:center;gap:10px}
+.scrollcue i{width:26px;height:1px;background:rgba(238,247,242,.35);display:block;animation:pull 2.2s ease-in-out infinite}
+@keyframes pull{0%,100%{transform:translateX(0);opacity:.4}50%{transform:translateX(8px);opacity:1}}
+
+/* statement */
+.statement{padding:190px 0 120px;text-align:center;position:relative;z-index:3}
+.statement p{font-size:clamp(26px,3.4vw,48px);line-height:1.18;letter-spacing:-.02em;max-width:22ch;margin:0 auto}
+.statement p b{color:var(--mint);font-weight:500}
+.ask{max-width:640px;margin:56px auto 0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;background:rgba(14,33,36,.7);backdrop-filter:blur(6px)}
+.ask input{flex:1;background:transparent;border:0;outline:none;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.ask input::placeholder{color:rgba(238,247,242,.4)}
+
+/* giant statements */
+.giant{position:relative;z-index:3;min-height:64vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.giant h2{font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
+.giant .w{color:rgba(238,247,242,.2);transition:color .5s ease;display:inline-block}
+.giant .w.acc{color:rgba(var(--accent-rgb),.22)}
+.giant .w.on{color:rgba(238,247,242,.95)}
+.giant .w.acc.on{color:rgb(var(--accent-rgb))}
+.giant .lit{color:var(--ink)}
+.giant .acc{color:var(--mint)}
+.giant .sub{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.42)}
+
+/* pinned console */
+.stage{position:relative;z-index:3;padding:40px 0 120px}
+.rail{position:sticky;top:110px;z-index:5;display:flex;flex-direction:column;gap:22px;align-self:start;padding-top:8px}
+.rail span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.28);transition:.35s;position:relative;padding-left:18px}
+.rail span:before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:rgba(238,247,242,.3)}
+.rail span.on{color:var(--mint)}
+.rail span.on:before{width:12px;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.sticky{position:sticky;top:96px;display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.96),rgba(11,25,27,.98));box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.paneL{padding:34px 30px;border-right:1px solid var(--line)}
+.paneL h3{font-size:clamp(24px,2.4vw,34px);line-height:1.06;letter-spacing:-.025em;margin-bottom:14px}
+.paneL h3 b{color:var(--mint);font-weight:500}
+.paneL p{font-size:13px;line-height:1.6;color:var(--dim);margin-bottom:22px}
+.subj{font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:rgba(238,247,242,.75);display:flex;justify-content:space-between}
+.subj b{color:var(--mint);font-weight:400}
+.run{width:100%;margin-top:14px;background:var(--mint);color:#04120b;border:0;border-radius:6px;padding:15px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.run:hover{background:var(--mint2)}
+.paneL .tiny{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.32);margin-top:14px;line-height:1.7}
+.paneR{padding:26px 26px 22px;display:flex;flex-direction:column;min-height:430px}
+.termBar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.4);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.termBar i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.rows{flex:1;overflow:hidden;font-family:var(--mono);font-size:11px;line-height:1.75}
+.r{display:grid;grid-template-columns:1fr 96px 60px;gap:10px;padding:4px 0;border-bottom:1px solid rgba(238,247,242,.05);opacity:0;transform:translateY(6px);transition:.3s}
+.r.in{opacity:1;transform:none}
+.r .v{color:var(--mint)}
+.r .v.ret{color:#ffd479}
+.r .v.sup{color:#7fb6ff}
+.r .v.ask{color:var(--red)}
+.r .s{color:rgba(238,247,242,.38);text-align:right}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:16px}
+.counts div{background:#0b1a1c;padding:12px 10px;font-family:var(--mono)}
+.counts .n{font-size:19px;color:var(--mint)}
+.counts .k{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,247,242,.4);margin-top:5px}
+
+/* panels behind the card */
+.panel{min-height:64vh;display:flex;align-items:center;padding:80px 0 80px 220px;position:relative;z-index:2}
+.panel h4{font-size:clamp(30px,4vw,62px);line-height:.98;letter-spacing:-.035em;font-weight:500;max-width:18ch}
+.panel h4 b{color:var(--mint);font-weight:500}
+.panel .body{max-width:44ch;margin-top:20px;color:var(--dim);font-size:14.5px;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;font-family:var(--mono);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{padding:16px 0}
+.stats .n{font-size:clamp(30px,3.4vw,52px);color:var(--mint);letter-spacing:-.02em}
+.stats .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.42);margin-top:8px}
+
+/* wordmark */
+.wordmark{position:relative;z-index:3;padding:120px 0;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.wordmark div{font-size:clamp(60px,15vw,220px);line-height:.8;letter-spacing:-.06em;font-weight:600;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(238,247,242,.25)}
+.wordmark div span{-webkit-text-stroke:0;color:var(--mint)}
+
+/* final */
+.final{position:relative;z-index:3;padding:160px 0 120px;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.final h2{font-size:clamp(44px,8vw,132px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;font-weight:600}
+.final h2 b{color:var(--mint);font-weight:600}
+.final p{color:var(--dim);margin:24px 0 34px;font-size:15px}
+footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);padding:34px 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
+
+.stageGrid{display:grid;grid-template-columns:104px minmax(320px,40%) 1fr;gap:40px;align-items:start;padding-top:40px}
+.cardCol{position:relative;align-self:stretch}
+.sticky{position:sticky;top:96px;display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,rgba(16,38,41,.97),rgba(11,25,27,.99));box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.paneL{padding:30px 26px;border-bottom:1px solid var(--line)}
+.paneL h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
+.paneL p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-bottom:18px}
+.paneR{padding:20px 22px 18px;min-height:0;display:flex;flex-direction:column}
+.sticky{max-height:calc(100vh - 130px)}
+.rows{max-height:180px}
+.panels{padding-bottom:80px;min-width:0}
+.panel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0;border-bottom:1px solid rgba(238,247,242,.07)}
+.panel:last-child{border-bottom:0}
+.pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+.panel h4{font-size:clamp(26px,3vw,46px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
+.panel h4 b{color:var(--mint);font-weight:500}
+.panel .body{max-width:52ch;margin-top:18px;color:var(--dim);font-size:14px;line-height:1.65}
+.mini{margin-top:26px;border-top:1px solid var(--line)}
+.mrow2{display:grid;grid-template-columns:1.2fr 1fr 70px 90px;gap:12px;padding:11px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.6)}
+.mrow2 b{color:var(--mint);font-weight:400;text-align:right}
+.mrow2 i{color:rgba(238,247,242,.32);font-style:normal;text-align:right;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.qcard,.gcard{margin-top:26px;border:1px solid rgba(var(--accent-rgb),.45);padding:18px 20px;background:rgba(var(--accent-rgb),.04)}
+.qh,.gh{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.qs{font-size:15px;margin-top:10px;line-height:1.4}
+.qb{display:flex;gap:10px;margin-top:14px}
+.qb span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(var(--accent-rgb),.4);color:var(--mint);padding:8px 12px}
+.gv{font-family:var(--mono);font-size:14px;color:var(--mint2);margin-top:10px}
+.gs{margin-top:16px;border:1px solid var(--mint);color:var(--mint);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px;text-align:center}
+
+
+.impact{position:relative;z-index:3;padding:120px 0;border-top:1px solid rgba(238,247,242,.07)}
+.ih{font-size:clamp(30px,4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:500;max-width:22ch;margin-bottom:46px}
+.ih b{color:rgb(var(--accent-rgb));font-weight:500}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-bottom:44px}
+.icard{background:#0b1a1c;padding:26px 22px}
+.icard .in{font-size:clamp(30px,3.4vw,50px);letter-spacing:-.03em;color:rgb(var(--accent-rgb));line-height:1}
+.icard .ik{font-size:12.5px;line-height:1.5;color:var(--dim);margin-top:12px}
+.receiptBand{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.rbL,.rbR{background:#0b1a1c;padding:24px 24px 26px}
+.rbh{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.4);margin-bottom:16px}
+.rbjson{font-family:var(--mono);font-size:11px;line-height:1.65;color:rgba(238,247,242,.72);white-space:pre;overflow-x:auto}
+.lrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.45)}
+.lrow b{color:rgb(var(--accent-rgb));font-weight:400}
+.rbnote{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.rules{margin-top:24px;border-top:1px solid var(--line)}
+.rl{display:grid;grid-template-columns:52px 1fr 120px;gap:12px;padding:10px 0;border-bottom:1px solid rgba(238,247,242,.06);font-size:12.5px;color:rgba(238,247,242,.7)}
+.rl span{font-family:var(--mono);font-size:10px;color:rgb(var(--accent-rgb))}
+.rl i{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,247,242,.35);font-style:normal;text-align:right}
+
+/* multicolour system: each section carries its own accent, components inherit it */
+[data-accent="r1"]{--accent-rgb:var(--r1)}
+[data-accent="r2"]{--accent-rgb:var(--r2)}
+[data-accent="r3"]{--accent-rgb:var(--r3)}
+[data-accent="r4"]{--accent-rgb:var(--r4)}
+[data-accent="r5"]{--accent-rgb:var(--r5)}
+[data-accent="r6"]{--accent-rgb:var(--r6)}
+.r .v{color:rgb(var(--r6))}
+.r .v.pse{color:rgb(var(--r3))}
+.r .v.ret{color:rgb(var(--r1))}
+.r .v.sup{color:rgb(var(--r5))}
+.r .v.ask{color:rgb(var(--r4))}
+.counts div:nth-child(1) .n{color:rgb(var(--r6))}
+.counts div:nth-child(2) .n{color:rgb(var(--r3))}
+.counts div:nth-child(3) .n{color:rgb(var(--r1))}
+.counts div:nth-child(4) .n{color:rgb(var(--r4))}
+.wordmark div{background:linear-gradient(100deg,rgb(var(--r1)),rgb(var(--r2)) 22%,rgb(var(--r3)) 40%,rgb(var(--r4)) 58%,rgb(var(--r5)) 78%,rgb(var(--r6)));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px rgba(238,247,242,.18);color:transparent}
+.wordmark div span{-webkit-text-stroke:0;color:transparent}
+.igrid .icard:nth-child(1) .in{color:rgb(var(--r1))}
+.igrid .icard:nth-child(2) .in{color:rgb(var(--r3))}
+.igrid .icard:nth-child(3) .in{color:rgb(var(--r5))}
+.igrid .icard:nth-child(4) .in{color:rgb(var(--r6))}
+
+.marquee{border-top:1px solid rgba(238,247,242,.1);border-bottom:1px solid rgba(238,247,242,.1);overflow:hidden;padding:18px 0;position:relative;z-index:3;background:rgba(14,33,36,.5)}
+.mrow{display:flex;gap:24px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.55);animation:slide 40s linear infinite;width:max-content}
+.mrow i{color:rgb(var(--r2));font-style:normal}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sysband{position:relative;z-index:3;padding:96px 0 40px}
+.pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--accent-rgb));margin-bottom:22px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.scard{background:#0b1a1c;padding:24px 20px 20px}
+.scard .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.scard .sn{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;margin:12px 0 10px;color:rgb(var(--accent-rgb))}
+.scard .sd{font-size:12px;line-height:1.5;color:var(--dim);min-height:44px}
+.scard .sf{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,247,242,.4);border-top:1px solid rgba(238,247,242,.08);padding-top:10px}
+.ledgerStrip{position:relative;z-index:3;padding:100px 0;border-top:1px solid rgba(238,247,242,.07)}
+.lwrap{border-top:1px solid var(--line)}
+.lrow2{display:grid;grid-template-columns:40px 1.1fr 1.4fr 110px;gap:16px;padding:13px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11.5px;color:rgba(238,247,242,.65)}
+.lrow2 span{color:rgb(var(--accent-rgb))}
+.lrow2 b{font-weight:400;color:var(--ink)}
+.lrow2 em{font-style:normal;color:rgba(238,247,242,.35);text-align:right}
+.lnote{margin-top:20px;font-size:13px;line-height:1.6;color:var(--dim);max-width:70ch}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fchip{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(238,247,242,.16);color:rgba(238,247,242,.5);padding:6px 9px}
+.fchip.on{border-color:rgb(var(--accent-rgb));color:rgb(var(--accent-rgb))}
+.fchip:hover{color:var(--ink)}
+.rows .r{cursor:none}
+.rows .r:hover{background:rgba(238,247,242,.04)}
+.detail{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:rgba(238,247,242,.7);flex:1;overflow:auto;max-height:180px}
+.detail .dk{color:rgba(238,247,242,.35);display:inline-block;min-width:74px}
+.detail .dv{color:var(--ink)}
+.detail .back{color:rgb(var(--accent-rgb));margin-bottom:8px;display:block;background:none;border:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:0}
+.tools{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.tbtn{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(238,247,242,.16);color:rgba(238,247,242,.6);padding:7px 10px}
+.tbtn:hover{border-color:rgb(var(--accent-rgb));color:rgb(var(--accent-rgb))}
+.toolout{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:rgba(238,247,242,.55);margin-top:10px;min-height:14px;white-space:pre-wrap}
+
+.qb button{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(var(--accent-rgb),.45);color:rgb(var(--accent-rgb));padding:9px 13px;background:transparent}
+.qb button.danger{border-color:rgba(255,54,54,.5);color:rgb(var(--r6))}
+.qb button:hover{background:rgba(238,247,242,.06)}
+.qres{margin-top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,247,242,.55)}
+.gop{display:flex;align-items:center;justify-content:space-between;margin-top:14px;border-bottom:1px solid rgba(238,247,242,.16);padding-bottom:8px}
+.gop input{background:transparent;border:0;outline:none;color:rgb(var(--accent-rgb));font-family:var(--mono);font-size:12px;flex:1}
+.gop span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,247,242,.35)}
+.gs{position:relative;overflow:hidden;width:100%;margin-top:16px;border:1px solid rgb(var(--accent-rgb));background:transparent;color:rgb(var(--accent-rgb));font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:15px;text-align:center}
+.gs[disabled]{opacity:.4;border-color:rgba(238,247,242,.18);color:rgba(238,247,242,.45)}
+.gfill{position:absolute;inset:0;width:0;background:rgba(var(--accent-rgb),.25)}
+.gs span{position:relative}
+.gnote{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(238,247,242,.35);margin-top:12px;line-height:1.7}
+
+.rulesBand{position:relative;z-index:3;padding:110px 0;border-top:1px solid rgba(238,247,242,.07)}
+.rtable{border-top:1px solid var(--line)}
+.rr{display:grid;grid-template-columns:64px 1.15fr 120px 1.9fr;gap:18px;padding:13px 0;border-bottom:1px solid rgba(238,247,242,.07);font-size:13px;align-items:baseline}
+.rr .rid{font-family:var(--mono);font-size:10.5px;color:rgb(var(--accent-rgb))}
+.rr .rscope{font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.75)}
+.rr .rverd{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;text-align:right}
+.rr .rbasis{font-size:12.5px;line-height:1.55;color:var(--dim)}
+.rr[data-v="DESTROY"] .rverd{color:rgb(var(--r6))}
+.rr[data-v="RETAIN"] .rverd{color:rgb(var(--r1))}
+.rr[data-v="PSEUDONYMIZE"] .rverd{color:rgb(var(--r3))}
+.rr[data-v="SUPPRESS"] .rverd{color:rgb(var(--r5))}
+.rr[data-v="ASK"] .rverd{color:rgb(var(--r4))}
+.rloading{font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.4);padding:16px 0}
+@media(max-width:1100px){.rr{grid-template-columns:48px 1fr}.rr .rverd,.rr .rbasis{grid-column:2}}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.lrow2{grid-template-columns:30px 1fr}}
+@media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
+@media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
+/* ---- hero: material slab, etched records, amber seam ---- */
+.hero{background:#05040a}
+.hero .slab{position:absolute;inset:0;z-index:0;background:url(./img/material.jpg) center 46%/cover no-repeat;filter:grayscale(1) contrast(1.28) brightness(.62)}
+.hero .slab::after{content:'';position:absolute;inset:0;background:radial-gradient(58% 70% at 72% 34%,rgba(var(--accent-rgb),.30),transparent 60%),radial-gradient(40% 50% at 20% 82%,rgba(255,165,60,.14),transparent 65%),linear-gradient(100deg,rgba(5,4,10,.99) 0%,rgba(5,4,10,.94) 34%,rgba(5,4,10,.42) 60%,rgba(5,4,10,.12) 100%)}
+.hero .panel{position:absolute;top:9%;bottom:9%;left:42%;right:3%;z-index:1;border:1px solid rgba(226,214,255,.13);border-radius:4px;pointer-events:none;box-shadow:inset 0 0 150px 20px rgba(4,3,10,.85),0 40px 110px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,0) 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.hero .panel::after{content:'';position:absolute;left:6%;right:6%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.hero .etch{position:absolute;top:9%;bottom:9%;left:42%;right:3%;z-index:2;overflow:hidden;font-family:var(--mono);font-size:10px;line-height:1.85;letter-spacing:.05em;white-space:pre;color:rgba(216,190,255,.62);text-shadow:0 1px 0 rgba(255,255,255,.10),0 -1px 0 rgba(0,0,0,.85),0 0 14px rgba(var(--accent-rgb),.55);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 92%,transparent 100%)}
+.hero .etch div{padding-left:26px}
+.hero .etch b{color:rgba(255,165,60,.6);font-weight:400}
+.hero .seam{position:absolute;top:0;bottom:0;width:2px;left:-4%;z-index:3;background:linear-gradient(180deg,transparent,rgba(255,190,110,.95) 18%,#fff 50%,rgba(255,190,110,.95) 82%,transparent);box-shadow:0 0 22px 6px rgba(255,165,60,.55),0 0 90px 24px rgba(var(--accent-rgb),.45);opacity:0;transition:opacity .3s}
+.hero .seam.on{opacity:1}
+.hero .cut{position:absolute;top:0;bottom:0;left:0;width:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 40%);pointer-events:none}
+.hero .grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='.5'/></svg>")}
+.hero .vig{position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 240px 70px rgba(3,2,7,.95)}
+.hero .wrap{z-index:5;max-width:640px;margin:0;padding-left:40px}
+.hero h1{font-size:clamp(28px,3.6vw,54px);line-height:1.04}
+.hero .heroP{margin-top:20px;max-width:430px;font-family:var(--mono);font-size:10.5px;line-height:2;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,241,255,.5)}
+.hero .heroMeta{z-index:5}
+.heroStage{position:absolute;right:40px;bottom:96px;z-index:6;text-align:right;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,241,255,.45)}
+.heroStage b{display:block;font-size:26px;letter-spacing:-.02em;color:rgb(var(--accent-rgb));font-family:var(--sans);margin-top:6px}
+.heroStage .run{margin-top:16px;background:transparent;border:1px solid rgba(var(--accent-rgb),.55);color:rgb(var(--accent-rgb));padding:11px 18px;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.heroStage .run:hover{background:rgba(var(--accent-rgb),.12)}
+@media (max-width:1000px){.hero .panel,.hero .etch{left:34%;right:3%;font-size:8px}.heroStage{right:24px;bottom:18px}.heroStage b{font-size:20px}.hero .heroP{display:none}}
+.harness{margin-top:14px;border-top:1px solid rgba(var(--accent-rgb),.18);padding-top:12px;font-family:var(--mono);font-size:10.5px;line-height:1.9;letter-spacing:.06em;color:rgba(238,241,255,.62);max-height:230px;overflow:auto}
+.harness .hh{color:rgb(var(--accent-rgb));letter-spacing:.18em;text-transform:uppercase;font-size:9.5px;margin-bottom:6px}
+.harness .st{display:flex;gap:12px;align-items:flex-start}
+.harness .st span{white-space:normal;flex:1}
+.harness .st b{color:rgba(255,165,60,.85);font-weight:400;min-width:112px}
+.harness .st.ref b{color:#ff6b6b}
+.harness .note{margin-top:8px;color:rgba(238,241,255,.42);white-space:normal;line-height:1.7}
+</style>
+<script>
+(function(){
+  const P={
+    violet:['255,224,102','255,201,77','255,159,74','201,140,240','154,92,240','109,40,217'],
+    indigo:['255,224,102','255,201,77','255,159,74','143,168,255','79,99,224','30,42,120'],
+    magenta:['255,224,102','255,201,77','255,159,74','255,111,176','224,57,154','168,20,122'],
+    teal:['255,224,102','255,201,77','255,176,74','110,224,200','31,179,163','11,107,107']
+  };
+  const k=new URLSearchParams(location.search).get('pal');
+  if(k&&P[k]){ const r=P[k]; ['--r1','--r2','--r3','--r4','--r5','--r6'].forEach((v,i)=>document.documentElement.style.setProperty(v,r[i])); window.__ramp=r; }
+})();
+</script>
+</head>
+<body>
+<canvas id="field"></canvas>
+<div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
+
+<header>
+  <div class="brand">erasure</div>
+  <nav>
+    <a href="#stage">How it works</a><a href="#p1">Systems</a><a href="#p4">The gate</a><a href="#p5">Receipt</a>
+    <button class="pill" id="cta">Try erasure</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="slab"></div>
+  <div class="panel"></div>
+  <div class="etch" id="etch"></div>
+  <div class="cut" id="cut"></div>
+  <div class="seam" id="seam"></div>
+  <div class="grain"></div>
+  <div class="vig"></div>
+  <div class="heroMeta">
+    <span>INDIA'S DATA LAW <b>§12</b></span>
+    <span>THE RIGHT TO BE FORGOTTEN</span>
+    <span>4 DATABASES <b>LIVE</b></span>
+    <span>13 RULES <b>APPLIED</b></span>
+  </div>
+  <div class="wrap">
+    <h1><span class="l1">Delete a person's data.</span><br/><b>Prove it is gone.</b></h1>
+    <p class="heroP">One person's records, cut out of four databases and checked against India's retention rules, until nothing of them is left to find.</p>
+  </div>
+  <div class="heroStage">
+    <span id="statelabel">records etched</span>
+    <b id="count">675</b>
+    <button class="run" id="runErase">Run the erase</button>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p>This is how a company proves it <b>deleted</b> someone's data.</p>
+    <div class="ask">
+      <input id="subj" value="ananya.rao@gmail.com" spellcheck="false" />
+      <button class="pill" id="askBtn">Run the hunt</button>
+    </div>
+  </div>
+</section>
+
+
+<div class="marquee"><div class="mrow"><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i></div></div>
+
+<section class="giant" data-accent="r1" id="hunt">
+  <div>
+    <h2><span class="w">The</span> <span class="w">same</span> <span class="w">person</span><br/><span class="w">is</span> <span class="w">in</span> <span class="w">four</span> <span class="w">databases</span></h2>
+    <div class="sub">a CRM · a warehouse · a log store · sealed backups</div>
+  </div>
+</section>
+
+
+<section class="sysband" data-accent="r3">
+  <div class="wrap">
+    <div class="pk">where the records actually live</div>
+    <div class="sgrid">
+      <div class="scard"><div class="st">CRM</div><div class="sn">13,697</div><div class="sd">PostgreSQL 15 · contacts, consent, notes, tickets</div><div class="sf"><span>15 records</span><span>3 refused</span></div></div>
+      <div class="scard"><div class="st">Warehouse</div><div class="sn">54,266</div><div class="sd">BigQuery · dim_customer and six fact tables</div><div class="sf"><span>396 records</span><span>3 refused</span></div></div>
+      <div class="scard"><div class="st">Log store</div><div class="sn">30,260</div><div class="sd">Elasticsearch · request payloads and actor refs</div><div class="sf"><span>260 records</span><span>0 refused</span></div></div>
+      <div class="scard"><div class="st">Backups</div><div class="sn">154</div><div class="sd">S3 and tape · WORM sealed, suppress only</div><div class="sf"><span>4 objects</span><span>sealed</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-accent="r3" id="stage">
+  <div class="wrap stageGrid">
+    <div class="rail" id="rail"><span class="on">find</span><span>decide</span><span>sign</span><span>prove</span></div>
+    <div class="cardCol">
+      <div class="sticky">
+        <div class="paneL">
+          <h3>Who asked to be <b>forgotten</b>?</h3>
+          <p>Type the person. Erasure searches every database, then lists each record it found and what the rules say to do with it. Nothing is deleted here.</p>
+          <div class="subj"><span>person</span><b>ananya.rao@gmail.com</b></div>
+          <button class="run" id="run">Search every system ↵</button>
+          <div class="tiny" id="status">running the live search…</div>
+        </div>
+        <div class="paneR">
+          <div class="termBar"><i></i><span id="termTitle">records found</span><span id="termCount" style="margin-left:auto"></span></div>
+          <div class="filters" id="filters">
+            <button class="fchip on" data-f="ALL">everything</button>
+            <button class="fchip" data-f="DESTROY">delete</button>
+            <button class="fchip" data-f="PSEUDONYMIZE">replace ids</button>
+            <button class="fchip" data-f="RETAIN">must keep</button>
+            <button class="fchip" data-f="SUPPRESS">backups</button>
+            <button class="fchip" data-f="ASK">needs a person</button>
+          </div>
+          <div class="rows" id="rows"></div>
+          <div class="detail" id="detail" hidden></div>
+          <div class="tools">
+            <button class="tbtn" id="btnVerify">check the ledger</button>
+            <button class="tbtn" id="btnRestore">what a restore would bring back</button>
+            <button class="tbtn" id="btnReset">start over</button>
+          </div>
+          <div class="toolout" id="toolout"></div>
+          <div class="harness" id="harness" hidden></div>
+          <div class="counts">
+            <div><div class="n" id="c-d">0</div><div class="k">delete</div></div>
+            <div><div class="n" id="c-p">0</div><div class="k">replace ids</div></div>
+            <div><div class="n" id="c-r">0</div><div class="k">must keep</div></div>
+            <div><div class="n" id="c-a">0</div><div class="k">needs a person</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel" data-accent="r2" id="p1">
+        <div class="pk">01 — find</div>
+        <h4>Four databases. <b>Every copy found.</b></h4>
+        <p class="body">Erasure queries each database for the person's email, phone and customer number. A matching name is not enough: two other people share this name, so both are refused and listed as refused.</p>
+        <div class="mini">
+          <div class="mrow2"><span>CRM</span><span>PostgreSQL 15</span><b>15</b><i>3 refused</i></div>
+          <div class="mrow2"><span>Warehouse</span><span>BigQuery</span><b>396</b><i>3 refused</i></div>
+          <div class="mrow2"><span>Log store</span><span>Elasticsearch</span><b>260</b><i>0 refused</i></div>
+          <div class="mrow2"><span>Backups</span><span>S3 + tape</span><b>4</b><i>0 refused</i></div>
+        </div>
+      </div>
+      <div class="panel" data-accent="r3" id="p2">
+        <div class="pk">02 — decide</div>
+        <h4>Thirteen rules decide <b>what may go.</b></h4>
+        <p class="body">An invoice has to be kept for eight years. Proof of consent has to be kept. A record inside an open dispute has to be kept. Analytics can stay if the identifiers are replaced. Sealed backups cannot be edited, so they are marked instead.</p>
+        <div class="stats">
+          <div><div class="n">275</div><div class="k">destroy</div></div>
+          <div><div class="n">380</div><div class="k">pseudonymise</div></div>
+          <div><div class="n">16</div><div class="k">retain</div></div>
+          <div><div class="n">1</div><div class="k">ask</div></div>
+        </div>
+        <div class="rules">
+          <div class="rl"><span>R-01</span><b>Invoices and tax records</b><i>retain · 8 years</i></div>
+          <div class="rl"><span>R-03</span><b>Consent and its withdrawal</b><i>retain · as proof</i></div>
+          <div class="rl"><span>R-05</span><b>Analytics events</b><i>pseudonymise</i></div>
+          <div class="rl"><span>R-07</span><b>Sealed backup objects</b><i>suppress</i></div>
+          <div class="rl"><span>R-08</span><b>Support ticket mentioning chargeback</b><i>ask the operator</i></div>
+          <div class="rl"><span>R-11</span><b>Closed support interactions</b><i>destroy</i></div>
+        </div>
+      </div>
+      <div class="panel" data-accent="r4" id="p3">
+        <div class="pk">03 — one record needs a person</div>
+        <h4>The rules stop here. <b>Someone has to choose.</b></h4>
+        <p class="body">This support ticket mentions a chargeback, which might mean a legal dispute. The rules will not decide it alone, so nothing can be signed until someone chooses.</p>
+        <div class="qcard" id="qcard"><div class="qh">warehouse · support ticket · rule R-08</div><div class="qs" id="qtext">Damaged coffee table, asks for written response · chargeback filed with bank</div><div class="qb"><button class="qbtn" data-k="RETAIN" id="qKeep">keep it</button><button class="qbtn danger" data-d="DESTROY" id="qDestroy">destroy it</button></div><div class="qres" id="qres"></div></div>
+      </div>
+      <div class="panel" data-accent="r6" id="p4">
+        <div class="pk">04 — a human signs</div>
+        <h4>Nothing is deleted <b>without a name.</b></h4>
+        <p class="body">The plan is fingerprinted. Signing creates a one-time approval tied to that exact fingerprint, good for ten minutes. If the plan changes, the approval expires, a different person tries to use it, or someone replays it, execution is refused.</p>
+        <div class="gcard">
+          <div class="gh">plan hash</div>
+          <div class="gv" id="gHash">run the hunt to build a plan</div>
+          <div class="gop"><input id="gOperator" placeholder="your full name" autocomplete="off" spellcheck="false" /><span>operator</span></div>
+          <button class="gs" id="gSign" disabled><span class="gfill" id="gFill"></span><span id="gLabel">hold to sign and destroy</span></button>
+          <div class="gnote" id="gNote">the approval is bound to the plan hash, single use, ten minutes</div>
+        </div>
+      </div>
+      <div class="panel" data-accent="r5" id="p5">
+        <div class="pk">05 — the proof</div>
+        <h4>Then it looks <b>again.</b></h4>
+        <p class="body">After deleting, Erasure searches for the same person a second time, checks every record it kept row by row, and writes a receipt you can download.</p>
+        <div class="mini" id="p5checks">
+          <div class="mrow2"><span>live copies remaining</span><span>after re-hunt</span><b id="rResidual">—</b><i>pending</i></div>
+          <div class="mrow2"><span>retained still present</span><span>checked row by row</span><b id="rRetained">—</b><i>pending</i></div>
+          <div class="mrow2"><span>suppression markers</span><span>sealed backups</span><b id="rSuppressed">—</b><i>pending</i></div>
+          <div class="mrow2"><span>ledger chain</span><span>append-only</span><b id="rChain">—</b><i>pending</i></div>
+        </div>
+        <button class="tbtn" id="btnReceipt" style="margin-top:16px" disabled>download the receipt json</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="giant" data-accent="r2">
+  <div>
+    <h2><span class="w">Some</span> <span class="w">of</span> <span class="w">it</span> <span class="w">must</span><br/><span class="w acc">be</span> <span class="w acc">kept</span></h2>
+    <div class="sub">invoices for eight years · proof of consent · open disputes · legal holds</div>
+  </div>
+</section>
+
+
+
+<section class="rulesBand" data-accent="r3">
+  <div class="wrap">
+    <div class="pk">the thirteen rules, in full</div>
+    <h2 class="ih">Every decision cites <b>the law behind it</b>.</h2>
+    <div class="rtable" id="rulesTable"><div class="rloading">loading the rule set from the engine…</div></div>
+  </div>
+</section>
+
+<section class="impact" data-accent="r2">
+  <div class="wrap">
+    <div class="pk">what you get at the end</div>
+    <h2 class="ih">A finished erasure <b>leaves a paper trail</b>.</h2>
+    <div class="igrid">
+      <div class="icard"><div class="in">675</div><div class="ik">records located across four systems</div></div>
+      <div class="icard"><div class="in">6</div><div class="ik">name-only matches refused, not merged</div></div>
+      <div class="icard"><div class="in">0</div><div class="ik">live copies of the subject after execution</div></div>
+      <div class="icard"><div class="in">17/17</div><div class="ik">retained records still present, checked row by row</div></div>
+    </div>
+    <div class="receiptBand">
+      <div class="rbL">
+        <div class="rbh">the receipt, verbatim</div>
+        <pre class="rbjson">{
+  "requestId": "req_9f2c41",
+  "operator": "Swayams Mohanty",
+  "planHash": "0e1b9c4a7d5f...",
+  "totals": { "destroyed": 275,
+              "pseudonymized": 380,
+              "retained": 17,
+              "suppressed": 3 },
+  "verification": { "residual": 0,
+                    "retainedPresent": 17,
+                    "retained": 17,
+                    "ledgerChain": "valid" }
+}</pre>
+      </div>
+      <div class="rbR">
+        <div class="rbh">and the ledger entry behind it</div>
+        <div class="lrow"><span>seq</span><b>4</b></div>
+        <div class="lrow"><span>event</span><b>erase.executed</b></div>
+        <div class="lrow"><span>operator</span><b>swayams</b></div>
+        <div class="lrow"><span>prev hash</span><b>3d81…c40</b></div>
+        <div class="lrow"><span>this hash</span><b>9ca6…e72</b></div>
+        <div class="lrow"><span>chain</span><b>valid · append-only</b></div>
+        <p class="rbnote">Updates and deletes on the ledger are blocked by database triggers, so the record of what was destroyed cannot be quietly rewritten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ledgerStrip" data-accent="r5">
+  <div class="wrap">
+    <div class="pk">every step is written down, in order</div>
+    <div class="lwrap">
+      <div class="lrow2"><span>1</span><b>hunt.completed</b><i>675 records · 6 refused</i><em>genesis</em></div>
+      <div class="lrow2"><span>2</span><b>plan.built</b><i>275 / 380 / 16 / 3 / 1</i><em>hash 0e1b…</em></div>
+      <div class="lrow2"><span>3</span><b>approval.minted</b><i>operator swayams · 10 min TTL</i><em>single use</em></div>
+      <div class="lrow2"><span>4</span><b>erase.executed</b><i>275 destroyed · 380 replaced</i><em>9ca6…</em></div>
+      <div class="lrow2"><span>5</span><b>verify.completed</b><i>0 residual · 17/17 retained</i><em>chain valid</em></div>
+    </div>
+    <p class="lnote">Each entry is chained to the one before it, and the database itself refuses edits or deletions on that table. The record of what was destroyed cannot be quietly rewritten later.</p>
+  </div>
+</section>
+
+<div class="wordmark"><div>era<span>sure</span></div></div>
+
+<section class="final" data-accent="r4" id="sign">
+  <div class="wrap">
+    <h2>Run it<br/><b>yourself</b></h2>
+    <p>One request. One search. One signature. One receipt.</p>
+    <button class="pill" id="cta2">Run the hunt</button>
+  </div>
+</section>
+
+<footer><span>erasure · DPDP Act 2023 §12</span><span>find · decide · sign · prove</span><span>built for Code Relay 5.0</span></footer>
+
+<script>
+(function(){
+  const PALS={
+    violet:{a:'186,140,255',r:['214,180,255','186,140,255','154,92,240','124,58,237','96,44,196','64,26,140']},
+    amber:{a:'255,193,77',r:['255,214,92','255,193,77','255,162,62','255,126,54','255,94,66','255,54,54']},
+    indigo:{a:'129,140,248',r:['199,210,254','165,180,252','129,140,248','99,102,241','67,56,202','49,46,129']},
+    magenta:{a:'244,114,182',r:['251,207,232','244,114,182','236,72,153','219,39,119','190,24,93','131,24,67']},
+    teal:{a:'94,234,212',r:['204,251,241','153,246,228','94,234,212','45,212,191','13,148,136','17,94,89']}
+  };
+  const key=(new URLSearchParams(location.search).get('pal')||'violet').toLowerCase();
+  const p=PALS[key]||PALS.violet;
+  const st=document.documentElement.style;
+  p.r.forEach((c,i)=>st.setProperty('--r'+(i+1),c));
+  st.setProperty('--accent-rgb',p.a);
+  window.__accent=p.a;
+})();
+</script>
+
+
+<script src="./static-data.js"></script>
+<script src="./core-static.js"></script>
+<script>
+const $=(id)=>document.getElementById(id);
+const S={hunt:null,plan:null,filter:'ALL',records:[],decisions:{},receipt:null};
+window.onerror=(m,s,l)=>{const st=document.getElementById('status'); if(st) st.textContent='ERR '+m+' @'+l;};
+(function cursor(){const c=$('cur'),d=$('curdot');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;});
+ (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();})();
+(function field(){const cv=$('field'),ctx=cv.getContext('2d');let W,H,pts=[],t0=performance.now();
+ const build=()=>{pts=[];for(let i=0;i<520;i++){const c=i%40,r=Math.floor(i/40);pts.push({bx:(c+.5)/40,by:(r+.5)/13,s:Math.random()*999,sp:.3+Math.random()*.7});}};
+ const resize=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
+ const draw=(now)=>{const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+  for(const p of pts){const x=(p.bx+Math.sin(t*.3*p.sp+p.s)*.014)*W,y=(p.by+Math.cos(t*.24*p.sp+p.s*1.6)*.01)*H;
+   const a=.12+.3*(.5+.5*Math.sin(t*1.05*p.sp+p.s));ctx.beginPath();ctx.fillStyle=`rgba(${window.__accent||'255,193,77'},${a})`;ctx.arc(x,y,1.7,0,6.283);ctx.fill();}
+  requestAnimationFrame(draw);};
+ addEventListener('resize',resize);resize();build();requestAnimationFrame(draw);})();
+function status(t){$('status').textContent=t;}
+async function buildPlan(){
+  if(!S.hunt) return;
+  const p=await Core.plan(S.hunt.requestId,S.decisions); S.plan=p;
+  $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
+  status(`plan locked · ${p.counts.DESTROY} records to delete · ${p.unresolved} waiting on you`);
+  refreshGate();
+  toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} to delete · ${p.counts.PSEUDONYMIZE} with identifiers replaced · ${p.counts.RETAIN} the law keeps · ${p.counts.SUPPRESS} marked in backups · ${p.counts.ASK} waiting on you`);
+}
+async function runHunt(){
+  $('run').disabled=true; status('hunting · four systems');
+  try{
+    const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
+    S.records=h.records;
+    renderRows();
+    if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
+    $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
+    if(window.__hero&&window.__hero.renderFrom){ window.__hero.reset(); window.__hero.renderFrom(); }
+    await buildPlan();
+  }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
+}
+
+function plainVerdict(v){return v==='DESTROY'?'delete':v==='PSEUDONYMIZE'?'replace id':v==='RETAIN'?'keep':v==='SUPPRESS'?'mark':v==='ASK'?'needs you':v.toLowerCase();}
+function verdictClass(v){return v==='PSEUDONYMIZE'?'pse':v==='RETAIN'?'ret':v==='SUPPRESS'?'sup':v==='ASK'?'ask':'';}
+function renderRows(){
+  const f=S.filter;
+  const list=S.records.filter(r=>f==='ALL'||r.verdict===f);
+  $('detail').hidden=true; $('rows').hidden=false;
+  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span>${Core.esc((r.summary||r.ref).slice(0,58))}</span><span class="v ${verdictClass(r.verdict)}">${plainVerdict(r.verdict)}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
+  document.querySelectorAll('.r[data-i]').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),28*i));
+  $('termCount').textContent=`${list.length} shown`;
+}
+function showRecord(i){
+  const r=S.records[i]; if(!r) return;
+  const rows=[['system',r.system],['table',r.table],['key',r.pk],['summary',r.summary],['verdict',r.verdict],['rule',r.ruleId],['basis',r.basis],['note',r.note||'—'],['when',r.ts||'—']];
+  $('rows').hidden=true; const d=$('detail'); d.hidden=false;
+  d.innerHTML='<button class="back" id="backBtn">← back to records</button>'+rows.map(([k,v])=>`<div><span class="dk">${k}</span><span class="dv">${Core.esc(String(v))}</span></div>`).join('');
+  document.getElementById('backBtn').addEventListener('click',renderRows);
+}
+$('rows').addEventListener('click',(e)=>{const row=e.target.closest('.r[data-i]'); if(row) showRecord(Number(row.dataset.i));});
+document.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x===b));
+  S.filter=b.dataset.f; renderRows();
+}));
+function toolOut(t){ $('toolout').textContent=t; }
+$('btnVerify').addEventListener('click',async()=>{
+  try{ const l=await Core.ledger(); toolOut(`ledger · ${l.entries.length} entries · chain ${l.chain.ok?'valid':'BROKEN'} · last ${(l.entries[l.entries.length-1]||{}).hash||'—'}`);}
+  catch(e){toolOut('verify failed: '+e.message);}
+});
+$('btnRestore').addEventListener('click',async()=>{
+  try{ const r=await Core.restorePreview(); const s=r.restore||{}; toolOut(`restore preview · ${s.objects||0} sealed objects · ${s.suppressed||0} suppression markers re-applied · ${s.wouldResurrect||0} records would come back`);}
+  catch(e){toolOut('restore preview failed: '+e.message);}
+});
+$('btnReset').addEventListener('click',async()=>{
+  try{ await Core.reset(); toolOut('demo reset · stores reseeded · run the hunt again'); S.receipt=null; S.records=[]; $('rows').innerHTML=''; }
+  catch(e){toolOut('reset failed: '+e.message);}
+});
+
+
+function refreshGate(){
+  const p=S.plan;
+  if(!p){ $('gHash').textContent='run the hunt to build a plan'; $('gSign').disabled=true; return; }
+  $('gHash').textContent=p.hash;
+  const op=($('gOperator').value||'').trim();
+  $('gSign').disabled = !(p.unresolved===0 && op.length>=3) || !!S.receipt;
+  $('gNote').textContent = p.unresolved ? `${p.unresolved} record needs an operator decision first` : (S.receipt ? 'signed and executed · approval spent' : 'the approval is bound to the plan hash, single use, ten minutes');
+  if(S.receipt) $('gLabel').textContent='signed · executed';
+}
+$('gOperator').addEventListener('input',refreshGate);
+let gHold=null;
+$('gSign').addEventListener('pointerdown',(e)=>{
+  if($('gSign').disabled) return; e.preventDefault();
+  const t0=performance.now();
+  (function tick(){
+    const pr=Math.min(1,(performance.now()-t0)/1200);
+    $('gFill').style.width=(pr*100)+'%';
+    $('gLabel').textContent = pr<1?'signing…':'signed';
+    if(pr<1) gHold=requestAnimationFrame(tick); else { gHold=null; executePlan(); }
+  })();
+});
+addEventListener('pointerup',()=>{ if(gHold){cancelAnimationFrame(gHold);gHold=null; if(!S.receipt){$('gFill').style.width='0%';$('gLabel').textContent='hold to sign and destroy';}} });
+
+async function executePlan(){
+  try{
+    const op=($('gOperator').value||'').trim();
+    status('approval minted · executing');
+    const approval=await Core.approve(S.plan,op);
+    const r=await Core.execute(S.plan,approval,op);
+    S.receipt=r;
+    const v=r.verification;
+    const chain=(await Core.ledger()).chain;
+    $('rResidual').textContent=v.residual; $('rRetained').textContent=`${v.retainedPresent}/${v.retained}`;
+    $('rSuppressed').textContent=v.suppressed; $('rChain').textContent=chain.ok?'valid':'broken';
+    document.querySelectorAll('#p5checks i').forEach(i=>i.textContent='ok');
+    $('btnReceipt').disabled=false;
+    $('p5checks').closest('.panel').setAttribute('data-accent','r5');
+    status(`done · ${r.totals.destroyed} records deleted · ${r.totals.pseudonymized} identifiers replaced · 0 copies left`);
+    if(window.__hero) window.__hero.erase();
+    toolOut(`executed · ledger entry ${r.ledger.seq} · ${r.ledger.hash.slice(0,24)}…`);
+    document.querySelectorAll('.r').forEach((n,i)=>{ if(n.querySelector('.v')&&n.querySelector('.v').textContent.trim()==='destroy') setTimeout(()=>n.style.opacity=.25,i*8); });
+    refreshGate();
+  }catch(e){ status('refused: '+e.message); $('gLabel').textContent=e.message; toolOut('refused: '+e.message); }
+}
+$('btnReceipt').addEventListener('click',()=>{
+  if(!S.receipt) return;
+  const payload={receipt:S.receipt, subject:S.hunt&&S.hunt.identity, plan:S.plan&&{hash:S.plan.hash,counts:S.plan.counts}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`erasure-receipt-${S.receipt.requestId||'run'}.json`; a.click();
+});
+document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',async()=>{
+  const ask=S.plan&&S.plan.items.find(i=>i.verdict==='ASK'); if(!ask) return;
+  S.decisions[ask.ref]=b.dataset.k?'RETAIN':'DESTROY';
+  await buildPlan();
+  $('qres').textContent=`decided by operator · ${b.dataset.k?'keep':'destroy'} · plan re-hashed`;
+  document.querySelectorAll('.qbtn').forEach(x=>x.style.opacity=.4);
+}));
+
+$('run').addEventListener('click',runHunt);
+
+async function loadRules(){
+  try{
+    const d=await Core.systems();
+    const rules=d.rules||[];
+    $('rulesTable').innerHTML=rules.map(r=>`<div class="rr" data-v="${r.verdict}"><span class="rid">${Core.esc(r.id)}</span><span class="rscope">${Core.esc(r.scope)}</span><span class="rverd">${plainVerdict(r.verdict)}</span><span class="rbasis">${Core.esc(r.basis)}</span></div>`).join('');
+  }catch(e){ $('rulesTable').innerHTML='<div class="rloading">could not load the rule set</div>'; }
+}
+loadRules();
+const subjInput=document.getElementById('subj');
+const runWithSubject=async()=>{
+  const v=(subjInput.value||'').trim();
+  document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+  await Core.sleep(400);
+  if(v && v!==Core.DEFAULT_SUBJECT.emails[0]){
+    status('searching for '+v);
+    try{
+      const h2=await Core.hunt(Object.assign({},Core.DEFAULT_SUBJECT,{emails:[v],phones:[]}));
+      S.hunt=h2; S.records=h2.records; renderRows();
+      if($('s1'))$('s1').textContent=h2.records.length;
+      $('termTitle').textContent=`${h2.records.length} records · ${h2.rejected} refused`;
+      status(h2.records.length? `${h2.records.length} records found for ${v}` : `no records found for ${v} · nothing to erase`);
+      toolOut(h2.records.length?`${h2.records.length} records across ${h2.systems.length} systems for ${v}`:`0 records for ${v}. A name alone is not enough; Erasure matches on email, phone or customer number.`);
+      await buildPlan();
+      return;
+    }catch(e){ status('search failed: '+e.message); }
+  }
+  await runHunt();
+};
+document.getElementById('askBtn').addEventListener('click',runWithSubject);
+if(subjInput) subjInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter') runWithSubject(); });
+
+['cta','cta2'].forEach(id=>$(id).addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);}));
+function lightWords(){
+  document.querySelectorAll('.giant').forEach((g)=>{
+    const ws=[...g.querySelectorAll('.w')];
+    const r=g.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height*0.9)));
+    ws.forEach((w,i)=>{ const t=Math.min(1,Math.max(0,p*1.9 - (i/ws.length)*0.9)); w.style.opacity=(0.18+t*0.82).toFixed(2); w.classList.toggle('on',t>0.55); });
+  });
+}
+addEventListener('scroll',lightWords,{passive:true}); addEventListener('load',lightWords);
+const rail=$('rail');
+[['stage',0],['p2',1],['p4',2],['p5',3]].forEach(([id,i])=>{
+  const n=document.getElementById(id); if(!n) return;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,j)=>c.classList.toggle('on',j===i));}}),{threshold:.35}).observe(n);
+});
+if(!new URLSearchParams(location.search).get('rec')){(async()=>{await Core.sleep(700);await runHunt();})();}
+if(new URLSearchParams(location.search).get('rec')){(async()=>{
+  const to=(id,b)=>{const n=document.getElementById(id); if(n) n.scrollIntoView({behavior:'smooth',block:b||'start'});};
+  await Core.sleep(1800);
+  document.getElementById('hunt').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2600);
+  to('stage'); await Core.sleep(1200); await runHunt(); await Core.sleep(2800);
+  to('p1','center'); await Core.sleep(2400);
+  to('p2','center'); await Core.sleep(2400);
+  to('p3','center'); await Core.sleep(1800);
+  const qk=document.getElementById('qKeep'); if(qk) qk.click(); await Core.sleep(1800);
+  to('p4','center'); await Core.sleep(1400);
+  const op=document.getElementById('gOperator'); op.value='Swayams Mohanty'; op.dispatchEvent(new Event('input',{bubbles:true})); await Core.sleep(900);
+  document.getElementById('gSign').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+  await Core.sleep(4200);
+  to('p5','center'); await Core.sleep(3000);
+  document.querySelector('.impact').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3000);
+  document.querySelector('.rulesBand').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3200);
+  document.querySelector('.ledgerStrip').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2400);
+  document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2000);
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
+})();}
+</script>
+<script>
+(function heroB(){
+  const $i=(id)=>document.getElementById(id);
+  const etch=$i('etch'), seam=$i('seam'), cut=$i('cut'), countEl=$i('count'), labelEl=$i('statelabel'), runBtn=$i('runErase');
+  let state='idle', total=0, ready=false;
+  const PAD=(s,n)=>{s=String(s==null?'':s); return (s.length>n?s.slice(0,n):s+' '.repeat(n-s.length));};
+  const h32=(s)=>{let x=2166136261; for(let i=0;i<s.length;i++){x^=s.charCodeAt(i); x=Math.imul(x,16777619);} return (x>>>0).toString(16).padStart(8,'0');};
+  function render(recs){
+    total=recs.length;
+    const bySys={}, order=[];
+    recs.forEach(r=>{ const k=r.system||'other'; if(!bySys[k]){bySys[k]=[]; order.push(k);} bySys[k].push(r); });
+    const out=[]; let i=0;
+    while(out.length<64 && order.some(k=>bySys[k].length)){ const k=order[i%order.length]; const r=bySys[k].shift(); if(r) out.push(r); i++; }
+    etch.innerHTML=out.map(r=>{
+      const sys=((r.system||'')+'.'+(r.table||'')).replace(/^\./,'');
+      const raw=String(r.pk==null?'' : r.pk).replace(/[^A-Za-z0-9_.-]/g,'');
+      const id=raw.length>=6 ? raw.slice(-11) : h32([r.system,r.table,r.pk,r.summary,r.ts].join('|'));
+      return '<div>'+PAD(id,13)+PAD(sys,26)+'<b>'+PAD(r.verdict,14)+'</b>'+PAD(r.ruleId||'',9)+'</div>';
+    }).join('');
+    countEl.textContent=total;
+  }
+  function erase(){
+    if(state==='cut'||!ready) return; state='cut';
+    labelEl.textContent='live copies left';
+    seam.classList.add('on');
+    const t0=performance.now(), dur=2600;
+    (function step(){
+      const e=Math.min(1,(performance.now()-t0)/dur), x=(e*112)-6;
+      seam.style.left=x+'%';
+      cut.style.width=Math.max(0,x)+'%';
+      const m='linear-gradient(90deg,transparent 0%,transparent '+Math.max(0,x-1)+'%,#000 '+Math.min(100,x+4)+'%,#000 100%)';
+      etch.style.maskImage=m; etch.style.webkitMaskImage=m;
+      countEl.textContent=Math.max(0,Math.round(total*(1-e)));
+      if(e<1) requestAnimationFrame(step); else seam.classList.remove('on');
+    })();
+  }
+  function reset(){
+    state='idle'; countEl.textContent=total||675; labelEl.textContent='records etched';
+    seam.classList.remove('on'); seam.style.left='-4%'; cut.style.width='0';
+    etch.style.maskImage=''; etch.style.webkitMaskImage='';
+  }
+  function renderFrom(){ try{ if(S&&S.records&&S.records.length){ render(S.records); ready=true; window.__heroEraseReady=true; } }catch(_){} }
+  window.__hero={erase:erase,reset:reset,renderFrom:renderFrom};
+  runBtn.addEventListener('click',()=>{ if(state==='cut'){ reset(); setTimeout(erase,260); } else erase(); });
+  (async function(){
+    try{
+      const h=await Core.hunt(Core.DEFAULT_SUBJECT);
+      render(h.records||[]); ready=true; window.__heroEraseReady=true;
+      try{ S.hunt=h; S.records=h.records||[]; }catch(_){}
+      setTimeout(erase,9000);
+    }catch(e){
+      etch.innerHTML='<div>hunt unavailable: '+(e&&e.message||e)+'</div>';
+    }
+  })();
+})();
+</script>
+<script>
+(async function(){
+  const el=document.getElementById('harness'); if(!el) return;
+  let d=null;
+  for(const u of ['./harness-run.json','/v3/harness-run.json']){ try{ const r=await fetch(u); if(r.ok){ d=await r.json(); break; } }catch(_){} }
+  if(!d) return;
+  const esc=(s)=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  el.innerHTML='<div class="hh">TrueForge run · '+esc(d.model)+' · agent '+esc(d.agent)+'</div>'
+    + d.steps.map(s=>'<div class="st'+(s.label==='refused'?' ref':'')+'"><b>'+esc(s.label)+'</b><span>'+esc(s.detail)+'</span></div>').join('')
+    + '<div class="note">'+esc(d.status)+'</div>';
+  el.hidden=false;
+})();
+</script>
+<script>document.documentElement.setAttribute("data-build","static-export");</script>
+</body>
+</html>

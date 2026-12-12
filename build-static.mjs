@@ -67,6 +67,13 @@ const payload = {
   systems,
 };
 
+// The export owns only the files it writes. Everything else in docs/ (the console, the
+// report pages, the app, the recorded refusal set) is hand-built and must survive a rebuild,
+// so take a copy first and put back anything the build did not regenerate.
+const KEEP = path.join(ROOT, '.dist-keep');
+fs.rmSync(KEEP, { recursive: true, force: true });
+if (fs.existsSync(DIST)) fs.cpSync(DIST, KEEP, { recursive: true });
+
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'img'), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
@@ -109,6 +116,22 @@ fs.copyFileSync(path.join(ROOT, 'public/v3/img/material.jpg'), path.join(DIST, '
 fs.cpSync(path.join(ROOT, 'public/assets'), path.join(DIST, 'assets'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'public/v3'))) {
   if (f.endsWith('.json')) fs.copyFileSync(path.join(ROOT, 'public/v3', f), path.join(DIST, f));
+}
+
+// restore the hand-built files the build did not write
+const written = new Set(['static-data.js', 'core-static.js', 'index.html', '.nojekyll', 'img/material.jpg']);
+if (fs.existsSync(KEEP)) {
+  const walk = (dir, base = '') => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const rel = base ? base + '/' + e.name : e.name;
+      const from = path.join(dir, e.name);
+      const to = path.join(DIST, rel);
+      if (e.isDirectory()) { fs.mkdirSync(to, { recursive: true }); walk(from, rel); }
+      else if (!written.has(rel) && !fs.existsSync(to)) fs.copyFileSync(from, to);
+    }
+  };
+  walk(KEEP);
+  fs.rmSync(KEEP, { recursive: true, force: true });
 }
 
 console.log(JSON.stringify({

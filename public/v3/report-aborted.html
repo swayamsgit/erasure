@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Erasure report DSR-2026-A1B293</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:12.5px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:#06110E;background:#C6F3E1;max-width:860px;margin:0 auto;padding:26px 26px 40px;
+       background-image:linear-gradient(to right,rgba(6,17,14,.10) 1px,transparent 1px);background-size:64px 100%}
+  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #06110E;padding-bottom:10px}
+  h1{font-family:'Silkscreen',monospace;font-size:20px;letter-spacing:.01em}
+  .sub{font-size:10.5px;color:rgba(6,17,14,.66);margin-top:4px;font-variant-numeric:tabular-nums}
+  .stamp{text-align:right;font-size:10px;color:rgba(6,17,14,.66);line-height:1.7;font-variant-numeric:tabular-nums}
+  .ok,.stop{margin:16px 0 18px;padding:13px 15px;border:1px solid #06110E}
+  .ok{background:#C6F3E1}
+  .stop{background:#F3E4DC;border-color:#9E3A20}
+  .ok-h{font-family:'Silkscreen',monospace;color:#0C6B44;margin-bottom:5px;font-size:12px}
+  .stop-h{font-family:'Silkscreen',monospace;color:#9E3A20;margin-bottom:5px;font-size:12px}
+  .act{margin-top:7px}
+  h2{font-family:'Silkscreen',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(6,17,14,.7);margin:18px 0 7px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th,td{text-align:left;padding:6px;border-bottom:1px solid rgba(6,17,14,.16)}
+  th{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(6,17,14,.7);border-bottom:1px solid #06110E}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:700;border-top:1px solid #06110E;border-bottom:0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;font-size:11.5px}
+  .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(6,17,14,.16);padding:5px 0}
+  .kv span:first-child{color:rgba(6,17,14,.66)}
+  code{font:11px 'IBM Plex Mono',ui-monospace,monospace}
+  .sig{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .sig div{border-top:1px solid #06110E;padding-top:6px;font-size:10.5px;color:rgba(6,17,14,.7)}
+  footer{margin-top:20px;border-top:1px solid rgba(6,17,14,.16);padding-top:8px;font-size:10px;color:rgba(6,17,14,.7)}
+</style></head><body>
+<header>
+  <div>
+    <h1>Right-to-be-forgotten report</h1>
+    <div class="sub">DSR-2026-A1B293 &middot; DPDP Act 2023 s.12 &middot; subject Ananya Rao</div>
+  </div>
+  <div class="stamp">
+    executed 2026-12-12T11:47:34.562Z<br>
+    operator Swayams Mohanty<br>
+    113 ms
+  </div>
+</header>
+
+<div class="stop">
+        <div class="stop-h">This run did not finish</div>
+        <p>logs stopped responding at record <code>logs:log_events:L-88213-0</code>.
+        411 of 675 items were applied before the run was aborted.
+        264 items were never attempted.</p>
+        <p class="act">To act on this: restore the logs connection and resume this request.
+        The approval is spent, so a resume needs a fresh signature over the same plan hash.
+        Do not re-run the hunt blind: 411 items are already gone and will not come back.</p>
+      </div>
+
+<h2>What was done, by system</h2>
+<table>
+  <thead><tr><th>System</th><th class="n">Destroyed</th><th class="n">Identifiers replaced</th><th class="n">Suppressed in backup</th><th class="n">Kept</th></tr></thead>
+  <tbody>
+      <tr><td>crm</td><td class="n">11</td><td class="n">0</td>
+      <td class="n">0</td><td class="n">4</td></tr>
+      <tr><td>warehouse</td><td class="n">5</td><td class="n">380</td>
+      <td class="n">0</td><td class="n">11</td></tr>
+      <tr><td>logs</td><td class="n">0</td><td class="n">0</td>
+      <td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>backups</td><td class="n">0</td><td class="n">0</td>
+      <td class="n">0</td><td class="n">0</td></tr></tbody>
+  <tfoot><tr><td>Total</td><td class="n">16</td><td class="n">380</td><td class="n">0</td><td class="n">15</td></tr></tfoot>
+</table>
+
+<h2>What was kept, and the rule that forces it</h2>
+<table>
+  <thead><tr><th>Record</th><th>Rule</th></tr></thead>
+  <tbody>
+      <tr><td>crm.consent_records</td><td>DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.</td></tr>
+      <tr><td>crm.consent_records</td><td>DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.</td></tr>
+      <tr><td>crm.consent_records</td><td>DPDP Act 2023 s.8(7): the controller must be able to demonstrate compliance, so consent and its withdrawal are kept as evidence.</td></tr>
+      <tr><td>crm.tickets</td><td>DPDP Act 2023 s.17(1)(e): records needed for the establishment, exercise or defence of legal claims.</td></tr>
+      <tr><td>warehouse.fct_orders</td><td>CGST Act 2017 s.36 and Companies Act 2013 s.128: invoices and books of account kept 8 years.</td></tr>
+      <tr><td>warehouse.fct_orders</td><td>CGST Act 2017 s.36 and Companies Act 2013 s.128: invoices and books of account kept 8 years.</td></tr></tbody>
+</table>
+
+<h2>The run</h2>
+<div class="grid">
+  <div class="kv"><span>Rows examined</span><span>39,032</span></div>
+  <div class="kv"><span>Candidates refused (name only)</span><span>6</span></div>
+  <div class="kv"><span>Records found</span><span>675</span></div>
+  <div class="kv"><span>Live copies left</span><span>113</span></div>
+  <div class="kv"><span>Plan hash</span><span><code>7ffda44eeff28965…</code></span></div>
+  <div class="kv"><span>Ledger entry</span><span>#4 &middot; chain valid</span></div>
+</div>
+
+<div class="sig">
+  <div>Signed by (operator)<br><strong>Swayams Mohanty</strong></div>
+  <div>Approval bound to plan hash<br><strong><code>7ffda44eeff28965757f0190…</code></strong></div>
+</div>
+
+<footer>
+  Generated from the engine's own receipt, not retyped. The ledger is append-only and hash-chained;
+  every row above is reproduced from it. Verification ran after the abort and reports the residual it found.
+</footer>
+</body></html>
