@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
 #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{max-width:1420px;margin:0 auto;padding:0 40px;position:relative;z-index:3}
 .cur{position:fixed;width:28px;height:28px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:normal}
@@ -1724,7 +1724,7 @@ section:not(.hero)>.wrap,section:not(.hero)>.stageGrid{position:relative}
 @media (max-width:760px){.sgrid6{grid-template-columns:1fr;gap:12px}.score{padding:72px 0}}
 
 /* ===== correction pass: one ground, centred column, nothing clipped ===== */
-html{overflow-x:hidden}
+html{overflow-x:clip}
 body{
   background-color:#05060A!important;
   background-image:
