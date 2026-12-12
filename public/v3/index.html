@@ -7,7 +7,9 @@
 <style>
 @import url('/assets/fonts.css');
 :root{
-  --bg:#0b191b;--bg2:#0e2124;--accent-rgb:94,255,136;--mint:rgb(var(--accent-rgb));--mint2:rgba(var(--accent-rgb),.65);--ink:#eef7f2;
+  --bg:#0b191b;--bg2:#0e2124;--accent-rgb:255,193,77;--mint:rgb(var(--accent-rgb));--mint2:rgba(var(--accent-rgb),.65);
+  --r1:255,214,92;--r2:255,193,77;--r3:255,162,62;--r4:255,126,54;--r5:255,94,66;--r6:255,54,54;
+  --amber:255,193,77;--red:255,54,54;--ice:255,214,92;--violet:255,126,54;--mintc:255,162,62;--ink:#eef7f2;
   --dim:rgba(238,247,242,.55);--line:rgba(238,247,242,.14);--red:#ff6b6b;
   --mono:'IBM Plex Mono',monospace;--disp:'Inter Tight',system-ui,sans-serif;
 }
@@ -53,10 +55,12 @@ h1 b{color:var(--mint);font-weight:500}
 .ask input::placeholder{color:rgba(238,247,242,.4)}
 
 /* giant statements */
-.giant{position:relative;z-index:3;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
+.giant{position:relative;z-index:3;min-height:64vh;display:flex;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(238,247,242,.07)}
 .giant h2{font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
-.giant .fade{color:rgba(238,247,242,.22);transition:color 1.1s cubic-bezier(.16,1,.3,1)}
-.giant.on .fade{color:rgba(238,247,242,.92)}
+.giant .w{color:rgba(238,247,242,.2);transition:color .5s ease;display:inline-block}
+.giant .w.acc{color:rgba(var(--accent-rgb),.22)}
+.giant .w.on{color:rgba(238,247,242,.95)}
+.giant .w.acc.on{color:rgb(var(--accent-rgb))}
 .giant .lit{color:var(--ink)}
 .giant .acc{color:var(--mint)}
 .giant .sub{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(238,247,242,.42)}
@@ -121,10 +125,11 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .paneL{padding:30px 26px;border-bottom:1px solid var(--line)}
 .paneL h3{font-size:clamp(22px,2.1vw,30px);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px}
 .paneL p{font-size:12.5px;line-height:1.6;color:var(--dim);margin-bottom:18px}
-.paneR{padding:20px 22px 18px;min-height:300px;display:flex;flex-direction:column}
-.rows{max-height:240px}
+.paneR{padding:20px 22px 18px;min-height:0;display:flex;flex-direction:column}
+.sticky{max-height:calc(100vh - 130px)}
+.rows{max-height:180px}
 .panels{padding-bottom:80px}
-.panel{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-bottom:1px solid rgba(238,247,242,.07)}
+.panel{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:64px 0;border-bottom:1px solid rgba(238,247,242,.07)}
 .panel:last-child{border-bottom:0}
 .pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
 .panel h4{font-size:clamp(28px,3.4vw,52px);line-height:1.0;letter-spacing:-.035em;font-weight:500;max-width:20ch}
@@ -134,7 +139,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .mrow2{display:grid;grid-template-columns:1.2fr 1fr 70px 90px;gap:12px;padding:11px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.6)}
 .mrow2 b{color:var(--mint);font-weight:400;text-align:right}
 .mrow2 i{color:rgba(238,247,242,.32);font-style:normal;text-align:right;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
-.qcard,.gcard{margin-top:26px;border:1px solid rgba(var(--accent-rgb),.3);padding:18px 20px;background:rgba(var(--accent-rgb),.04)}
+.qcard,.gcard{margin-top:26px;border:1px solid rgba(var(--accent-rgb),.45);padding:18px 20px;background:rgba(var(--accent-rgb),.04)}
 .qh,.gh{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.45)}
 .qs{font-size:15px;margin-top:10px;line-height:1.4}
 .qb{display:flex;gap:10px;margin-top:14px}
@@ -142,6 +147,85 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 .gv{font-family:var(--mono);font-size:14px;color:var(--mint2);margin-top:10px}
 .gs{margin-top:16px;border:1px solid var(--mint);color:var(--mint);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px;text-align:center}
 
+
+.impact{position:relative;z-index:3;padding:120px 0;border-top:1px solid rgba(238,247,242,.07)}
+.ih{font-size:clamp(30px,4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:500;max-width:22ch;margin-bottom:46px}
+.ih b{color:rgb(var(--accent-rgb));font-weight:500}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-bottom:44px}
+.icard{background:#0b1a1c;padding:26px 22px}
+.icard .in{font-size:clamp(30px,3.4vw,50px);letter-spacing:-.03em;color:rgb(var(--accent-rgb));line-height:1}
+.icard .ik{font-size:12.5px;line-height:1.5;color:var(--dim);margin-top:12px}
+.receiptBand{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.rbL,.rbR{background:#0b1a1c;padding:24px 24px 26px}
+.rbh{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.4);margin-bottom:16px}
+.rbjson{font-family:var(--mono);font-size:11px;line-height:1.65;color:rgba(238,247,242,.72);white-space:pre;overflow-x:auto}
+.lrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11px;color:rgba(238,247,242,.45)}
+.lrow b{color:rgb(var(--accent-rgb));font-weight:400}
+.rbnote{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.rules{margin-top:24px;border-top:1px solid var(--line)}
+.rl{display:grid;grid-template-columns:52px 1fr 120px;gap:12px;padding:10px 0;border-bottom:1px solid rgba(238,247,242,.06);font-size:12.5px;color:rgba(238,247,242,.7)}
+.rl span{font-family:var(--mono);font-size:10px;color:rgb(var(--accent-rgb))}
+.rl i{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,247,242,.35);font-style:normal;text-align:right}
+
+/* multicolour system: each section carries its own accent, components inherit it */
+[data-accent="r1"]{--accent-rgb:var(--r1)}
+[data-accent="r2"]{--accent-rgb:var(--r2)}
+[data-accent="r3"]{--accent-rgb:var(--r3)}
+[data-accent="r4"]{--accent-rgb:var(--r4)}
+[data-accent="r5"]{--accent-rgb:var(--r5)}
+[data-accent="r6"]{--accent-rgb:var(--r6)}
+.r .v{color:rgb(var(--r6))}
+.r .v.pse{color:rgb(var(--r3))}
+.r .v.ret{color:rgb(var(--r1))}
+.r .v.sup{color:rgb(var(--r5))}
+.r .v.ask{color:rgb(var(--r4))}
+.counts div:nth-child(1) .n{color:rgb(var(--r6))}
+.counts div:nth-child(2) .n{color:rgb(var(--r3))}
+.counts div:nth-child(3) .n{color:rgb(var(--r1))}
+.counts div:nth-child(4) .n{color:rgb(var(--r4))}
+.wordmark div{background:linear-gradient(100deg,rgb(var(--r1)),rgb(var(--r2)) 22%,rgb(var(--r3)) 40%,rgb(var(--r4)) 58%,rgb(var(--r5)) 78%,rgb(var(--r6)));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px rgba(238,247,242,.18);color:transparent}
+.wordmark div span{-webkit-text-stroke:0;color:transparent}
+.igrid .icard:nth-child(1) .in{color:rgb(var(--r1))}
+.igrid .icard:nth-child(2) .in{color:rgb(var(--r3))}
+.igrid .icard:nth-child(3) .in{color:rgb(var(--r5))}
+.igrid .icard:nth-child(4) .in{color:rgb(var(--r6))}
+
+.marquee{border-top:1px solid rgba(238,247,242,.1);border-bottom:1px solid rgba(238,247,242,.1);overflow:hidden;padding:18px 0;position:relative;z-index:3;background:rgba(14,33,36,.5)}
+.mrow{display:flex;gap:24px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,247,242,.55);animation:slide 40s linear infinite;width:max-content}
+.mrow i{color:rgb(var(--r2));font-style:normal}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sysband{position:relative;z-index:3;padding:96px 0 40px}
+.pk{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--accent-rgb));margin-bottom:22px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.scard{background:#0b1a1c;padding:24px 20px 20px}
+.scard .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(238,247,242,.45)}
+.scard .sn{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;margin:12px 0 10px;color:rgb(var(--accent-rgb))}
+.scard .sd{font-size:12px;line-height:1.5;color:var(--dim);min-height:44px}
+.scard .sf{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(238,247,242,.4);border-top:1px solid rgba(238,247,242,.08);padding-top:10px}
+.ledgerStrip{position:relative;z-index:3;padding:100px 0;border-top:1px solid rgba(238,247,242,.07)}
+.lwrap{border-top:1px solid var(--line)}
+.lrow2{display:grid;grid-template-columns:40px 1.1fr 1.4fr 110px;gap:16px;padding:13px 0;border-bottom:1px solid rgba(238,247,242,.07);font-family:var(--mono);font-size:11.5px;color:rgba(238,247,242,.65)}
+.lrow2 span{color:rgb(var(--accent-rgb))}
+.lrow2 b{font-weight:400;color:var(--ink)}
+.lrow2 em{font-style:normal;color:rgba(238,247,242,.35);text-align:right}
+.lnote{margin-top:20px;font-size:13px;line-height:1.6;color:var(--dim);max-width:70ch}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fchip{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(238,247,242,.16);color:rgba(238,247,242,.5);padding:6px 9px}
+.fchip.on{border-color:rgb(var(--accent-rgb));color:rgb(var(--accent-rgb))}
+.fchip:hover{color:var(--ink)}
+.rows .r{cursor:none}
+.rows .r:hover{background:rgba(238,247,242,.04)}
+.detail{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:rgba(238,247,242,.7);flex:1;overflow:auto;max-height:180px}
+.detail .dk{color:rgba(238,247,242,.35);display:inline-block;min-width:74px}
+.detail .dv{color:var(--ink)}
+.detail .back{color:rgb(var(--accent-rgb));margin-bottom:8px;display:block;background:none;border:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:0}
+.tools{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.tbtn{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(238,247,242,.16);color:rgba(238,247,242,.6);padding:7px 10px}
+.tbtn:hover{border-color:rgb(var(--accent-rgb));color:rgb(var(--accent-rgb))}
+.toolout{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:rgba(238,247,242,.55);margin-top:10px;min-height:14px;white-space:pre-wrap}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,1fr)}.lrow2{grid-template-columns:30px 1fr}}
+@media(max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.receiptBand{grid-template-columns:1fr}}
 @media(max-width:1100px){.stageGrid{grid-template-columns:1fr}.rail{display:none}.sticky{position:relative;top:0}}
 </style>
 </head>
@@ -185,14 +269,30 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
   </div>
 </section>
 
-<section class="giant" id="hunt">
+
+<div class="marquee"><div class="mrow"><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i><span>675 RECORDS FOUND</span><i>◆</i><span>39,032 ROWS EXAMINED</span><i>◆</i><span>6 NAME-ONLY MATCHES REFUSED</span><i>◆</i><span>275 TO DESTROY</span><i>◆</i><span>380 IDENTIFIERS REPLACED</span><i>◆</i><span>17 RETAINED BY LAW</span><i>◆</i><span>0 LIVE COPIES LEFT</span><i>◆</i><span>LEDGER CHAIN VALID</span><i>◆</i></div></div>
+
+<section class="giant" data-accent="r1" id="hunt">
   <div>
-    <h2><span class="fade">Copies keep</span><br/><span class="lit">multiplying</span></h2>
+    <h2><span class="w">Copies</span> <span class="w">keep</span><br/><span class="w">multiplying</span></h2>
     <div class="sub">four systems · four databases · one identity</div>
   </div>
 </section>
 
-<section class="stage" id="stage">
+
+<section class="sysband" data-accent="r3">
+  <div class="wrap">
+    <div class="pk">where the records actually live</div>
+    <div class="sgrid">
+      <div class="scard"><div class="st">CRM</div><div class="sn">13,697</div><div class="sd">PostgreSQL 15 · contacts, consent, notes, tickets</div><div class="sf"><span>15 records</span><span>3 refused</span></div></div>
+      <div class="scard"><div class="st">Warehouse</div><div class="sn">54,266</div><div class="sd">BigQuery · dim_customer and six fact tables</div><div class="sf"><span>396 records</span><span>3 refused</span></div></div>
+      <div class="scard"><div class="st">Log store</div><div class="sn">30,260</div><div class="sd">Elasticsearch · request payloads and actor refs</div><div class="sf"><span>260 records</span><span>0 refused</span></div></div>
+      <div class="scard"><div class="st">Backups</div><div class="sn">154</div><div class="sd">S3 and tape · WORM sealed, suppress only</div><div class="sf"><span>4 objects</span><span>sealed</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-accent="r3" id="stage">
   <div class="rail" id="rail"><span class="on">hunt</span><span>weigh</span><span>sign</span><span>prove</span></div>
   <div class="wrap stageGrid">
     <div class="cardCol">
@@ -205,8 +305,23 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
           <div class="tiny" id="status">idle · awaiting operator</div>
         </div>
         <div class="paneR">
-          <div class="termBar"><i></i><span id="termTitle">records · live</span></div>
+          <div class="termBar"><i></i><span id="termTitle">records · live</span><span id="termCount" style="margin-left:auto"></span></div>
+          <div class="filters" id="filters">
+            <button class="fchip on" data-f="ALL">all</button>
+            <button class="fchip" data-f="DESTROY">destroy</button>
+            <button class="fchip" data-f="PSEUDONYMIZE">pseudonymise</button>
+            <button class="fchip" data-f="RETAIN">retain</button>
+            <button class="fchip" data-f="SUPPRESS">suppress</button>
+            <button class="fchip" data-f="ASK">ask</button>
+          </div>
           <div class="rows" id="rows"></div>
+          <div class="detail" id="detail" hidden></div>
+          <div class="tools">
+            <button class="tbtn" id="btnVerify">verify chain</button>
+            <button class="tbtn" id="btnRestore">restore preview</button>
+            <button class="tbtn" id="btnReset">reset demo</button>
+          </div>
+          <div class="toolout" id="toolout"></div>
           <div class="counts">
             <div><div class="n" id="c-d">0</div><div class="k">destroy</div></div>
             <div><div class="n" id="c-p">0</div><div class="k">pseudonymise</div></div>
@@ -217,7 +332,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
       </div>
     </div>
     <div class="panels">
-      <div class="panel" id="p1">
+      <div class="panel" data-accent="r2" id="p1">
         <div class="pk">01 — hunt</div>
         <h4>Four systems, <b>four databases</b>, one identity.</h4>
         <p class="body">Real SQL against the CRM, the warehouse, the log store and the sealed backups, matched on email, phone and customer key. A name on its own is a candidate, never an identity.</p>
@@ -228,7 +343,7 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
           <div class="mrow2"><span>Backups</span><span>S3 + tape</span><b>4</b><i>0 refused</i></div>
         </div>
       </div>
-      <div class="panel" id="p2">
+      <div class="panel" data-accent="r3" id="p2">
         <div class="pk">02 — weigh</div>
         <h4>Thirteen rules, <b>each citing the obligation</b> behind it.</h4>
         <p class="body">Invoices survive eight years. Consent and its withdrawal survive as proof. An open dispute and an investigation hold survive. Analytics keep their purpose with identifiers stripped. Sealed backups are suppressed, never edited.</p>
@@ -238,24 +353,33 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
           <div><div class="n">16</div><div class="k">retain</div></div>
           <div><div class="n">1</div><div class="k">ask</div></div>
         </div>
+        <div class="rules">
+          <div class="rl"><span>R-01</span><b>Invoices and tax records</b><i>retain · 8 years</i></div>
+          <div class="rl"><span>R-03</span><b>Consent and its withdrawal</b><i>retain · as proof</i></div>
+          <div class="rl"><span>R-05</span><b>Analytics events</b><i>pseudonymise</i></div>
+          <div class="rl"><span>R-07</span><b>Sealed backup objects</b><i>suppress</i></div>
+          <div class="rl"><span>R-08</span><b>Support ticket mentioning chargeback</b><i>ask the operator</i></div>
+          <div class="rl"><span>R-11</span><b>Closed support interactions</b><i>destroy</i></div>
+        </div>
       </div>
-      <div class="panel" id="p3">
+      <div class="panel" data-accent="r4" id="p3">
         <div class="pk">03 — the open question</div>
         <h4>The rules stop. <b>A person decides.</b></h4>
         <p class="body">One warehouse support ticket mentions a chargeback. Rule R-08 will not decide that alone, so the plan stays unsigned until an operator picks.</p>
         <div class="qcard"><div class="qh">warehouse · fct_support · R-08</div><div class="qs">Damaged coffee table, asks for written response · chargeback filed with bank</div><div class="qb"><span>keep it</span><span>destroy it</span></div></div>
       </div>
-      <div class="panel" id="p4">
+      <div class="panel" data-accent="r6" id="p4">
         <div class="pk">04 — the gate</div>
         <h4>Nothing is destroyed <b>without a name</b>.</h4>
         <p class="body">The plan is hashed. A single-use approval is minted only when a named operator signs, bound to that exact plan, expiring in ten minutes. A stale plan, an altered plan, a different operator or a replay is refused.</p>
         <div class="gcard"><div class="gh">plan hash</div><div class="gv">0e1b9c4a7d…</div><div class="gs">hold to sign and destroy</div></div>
       </div>
-      <div class="panel" id="p5">
+      <div class="panel" data-accent="r5" id="p5">
         <div class="pk">05 — the receipt</div>
         <h4>Proof, <b>not a promise</b>.</h4>
         <p class="body">The agent hunts the same identifiers again after execution and checks every retained record row by row.</p>
         <div class="mini">
+          <div class="mrow2"><span>re-hunt after execution</span><span>same identifiers</span><b>0</b><i>ok</i></div>
           <div class="mrow2"><span>live copies remaining</span><span></span><b>0</b><i>ok</i></div>
           <div class="mrow2"><span>retained still present</span><span></span><b>17/17</b><i>ok</i></div>
           <div class="mrow2"><span>suppression markers</span><span></span><b>3</b><i>ok</i></div>
@@ -266,16 +390,73 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
   </div>
 </section>
 
-<section class="giant">
+<section class="giant" data-accent="r2">
   <div>
-    <h2><span class="fade">The law keeps</span><br/><span class="acc">some of it</span></h2>
+    <h2><span class="w">The</span> <span class="w">law</span> <span class="w">keeps</span><br/><span class="w acc">some</span> <span class="w acc">of</span> <span class="w acc">it</span></h2>
     <div class="sub">invoices eight years · consent as proof · live disputes · investigation holds</div>
+  </div>
+</section>
+
+
+<section class="impact" data-accent="r2">
+  <div class="wrap">
+    <div class="pk">measured impact</div>
+    <h2 class="ih">What a finished erasure <b>actually leaves behind</b>.</h2>
+    <div class="igrid">
+      <div class="icard"><div class="in">675</div><div class="ik">records located across four systems</div></div>
+      <div class="icard"><div class="in">6</div><div class="ik">name-only matches refused, not merged</div></div>
+      <div class="icard"><div class="in">0</div><div class="ik">live copies of the subject after execution</div></div>
+      <div class="icard"><div class="in">17/17</div><div class="ik">retained records still present, checked row by row</div></div>
+    </div>
+    <div class="receiptBand">
+      <div class="rbL">
+        <div class="rbh">the receipt, verbatim</div>
+        <pre class="rbjson">{
+  "requestId": "req_9f2c41",
+  "operator": "Swayams Mohanty",
+  "planHash": "0e1b9c4a7d5f...",
+  "totals": { "destroyed": 275,
+              "pseudonymized": 380,
+              "retained": 17,
+              "suppressed": 3 },
+  "verification": { "residual": 0,
+                    "retainedPresent": 17,
+                    "retained": 17,
+                    "ledgerChain": "valid" }
+}</pre>
+      </div>
+      <div class="rbR">
+        <div class="rbh">and the ledger entry behind it</div>
+        <div class="lrow"><span>seq</span><b>4</b></div>
+        <div class="lrow"><span>event</span><b>erase.executed</b></div>
+        <div class="lrow"><span>operator</span><b>swayams</b></div>
+        <div class="lrow"><span>prev hash</span><b>3d81…c40</b></div>
+        <div class="lrow"><span>this hash</span><b>9ca6…e72</b></div>
+        <div class="lrow"><span>chain</span><b>valid · append-only</b></div>
+        <p class="rbnote">Updates and deletes on the ledger are blocked by database triggers, so the record of what was destroyed cannot be quietly rewritten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ledgerStrip" data-accent="r5">
+  <div class="wrap">
+    <div class="pk">the ledger, entry by entry</div>
+    <div class="lwrap">
+      <div class="lrow2"><span>1</span><b>hunt.completed</b><i>675 records · 6 refused</i><em>genesis</em></div>
+      <div class="lrow2"><span>2</span><b>plan.built</b><i>275 / 380 / 16 / 3 / 1</i><em>hash 0e1b…</em></div>
+      <div class="lrow2"><span>3</span><b>approval.minted</b><i>operator swayams · 10 min TTL</i><em>single use</em></div>
+      <div class="lrow2"><span>4</span><b>erase.executed</b><i>275 destroyed · 380 replaced</i><em>9ca6…</em></div>
+      <div class="lrow2"><span>5</span><b>verify.completed</b><i>0 residual · 17/17 retained</i><em>chain valid</em></div>
+    </div>
+    <p class="lnote">Every entry is hash-chained to the one before it. Database triggers refuse UPDATE and DELETE on the ledger table, so the record of what was destroyed cannot be rewritten after the fact.</p>
   </div>
 </section>
 
 <div class="wordmark"><div>era<span>sure</span></div></div>
 
-<section class="final" id="sign">
+<section class="final" data-accent="r4" id="sign">
   <div class="wrap">
     <h2>Activate<br/><b>erasure</b></h2>
     <p>One request, one hunt, one signature, one receipt anyone can verify.</p>
@@ -295,7 +476,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
 <script src="/core.js"></script>
 <script>
 const $=(id)=>document.getElementById(id);
-const S={hunt:null,plan:null};
+const S={hunt:null,plan:null,filter:'ALL',records:[],decisions:{},receipt:null};
+window.onerror=(m,s,l)=>{const st=document.getElementById('status'); if(st) st.textContent='ERR '+m+' @'+l;};
 (function cursor(){const c=$('cur'),d=$('curdot');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;});
  (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();})();
@@ -304,7 +486,7 @@ const S={hunt:null,plan:null};
  const resize=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);};
  const draw=(now)=>{const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
   for(const p of pts){const x=(p.bx+Math.sin(t*.3*p.sp+p.s)*.014)*W,y=(p.by+Math.cos(t*.24*p.sp+p.s*1.6)*.01)*H;
-   const a=.12+.3*(.5+.5*Math.sin(t*1.05*p.sp+p.s));ctx.beginPath();ctx.fillStyle=`rgba(${window.__accent||'94,255,136'},${a})`;ctx.arc(x,y,1.7,0,6.283);ctx.fill();}
+   const a=.12+.3*(.5+.5*Math.sin(t*1.05*p.sp+p.s));ctx.beginPath();ctx.fillStyle=`rgba(${window.__accent||'255,193,77'},${a})`;ctx.arc(x,y,1.7,0,6.283);ctx.fill();}
   requestAnimationFrame(draw);};
  addEventListener('resize',resize);resize();build();requestAnimationFrame(draw);})();
 function status(t){$('status').textContent=t;}
@@ -312,27 +494,79 @@ async function runHunt(){
   $('run').disabled=true; status('hunting · four systems');
   try{
     const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
-    $('rows').innerHTML=h.records.slice(0,14).map(r=>`<div class="r"><span>${Core.esc((r.summary||r.ref).slice(0,54))}</span><span class="v ${r.verdict==='DESTROY'?'':r.verdict==='RETAIN'?'ret':r.verdict==='SUPPRESS'?'sup':'ask'}">${r.verdict.toLowerCase()}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('');
-    document.querySelectorAll('.r').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),70*i));
+    S.records=h.records;
+    renderRows();
     const p=await Core.plan(h.requestId,{}); S.plan=p;
     $('c-d').textContent=p.counts.DESTROY;$('c-p').textContent=p.counts.PSEUDONYMIZE;$('c-r').textContent=p.counts.RETAIN;$('c-a').textContent=p.counts.ASK;
-    $('s1').textContent=h.records.length;$('s2').textContent=h.scanned.toLocaleString('en-IN');
+    if($('s1'))$('s1').textContent=h.records.length; if($('s2'))$('s2').textContent=h.scanned.toLocaleString('en-IN');
     $('termTitle').textContent=`${h.records.length} records · ${h.rejected} refused`;
     status(`plan ${p.hash.slice(0,12)} · ${p.counts.DESTROY} to destroy · ${p.unresolved} open`);
+    toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} destroy · ${p.counts.PSEUDONYMIZE} pseudonymise · ${p.counts.RETAIN} retain · ${p.counts.SUPPRESS} suppress · ${p.counts.ASK} ask`);
   }catch(e){status('hunt failed: '+e.message);}finally{$('run').disabled=false;}
 }
+
+function verdictClass(v){return v==='PSEUDONYMIZE'?'pse':v==='RETAIN'?'ret':v==='SUPPRESS'?'sup':v==='ASK'?'ask':'';}
+function renderRows(){
+  const f=S.filter;
+  const list=S.records.filter(r=>f==='ALL'||r.verdict===f);
+  $('detail').hidden=true; $('rows').hidden=false;
+  $('rows').innerHTML=list.slice(0,40).map((r,i)=>`<div class="r" data-i="${S.records.indexOf(r)}"><span>${Core.esc((r.summary||r.ref).slice(0,58))}</span><span class="v ${verdictClass(r.verdict)}">${r.verdict.toLowerCase()}</span><span class="s">${Core.esc(r.system)}</span></div>`).join('') || '<div class="r in"><span>no records with that verdict</span><span></span><span></span></div>';
+  document.querySelectorAll('.r[data-i]').forEach((n,i)=>setTimeout(()=>n.classList.add('in'),28*i));
+  $('termCount').textContent=`${list.length} shown`;
+}
+function showRecord(i){
+  const r=S.records[i]; if(!r) return;
+  const rows=[['system',r.system],['table',r.table],['key',r.pk],['summary',r.summary],['verdict',r.verdict],['rule',r.ruleId],['basis',r.basis],['note',r.note||'—'],['when',r.ts||'—']];
+  $('rows').hidden=true; const d=$('detail'); d.hidden=false;
+  d.innerHTML='<button class="back" id="backBtn">← back to records</button>'+rows.map(([k,v])=>`<div><span class="dk">${k}</span><span class="dv">${Core.esc(String(v))}</span></div>`).join('');
+  document.getElementById('backBtn').addEventListener('click',renderRows);
+}
+$('rows').addEventListener('click',(e)=>{const row=e.target.closest('.r[data-i]'); if(row) showRecord(Number(row.dataset.i));});
+document.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x===b));
+  S.filter=b.dataset.f; renderRows();
+}));
+function toolOut(t){ $('toolout').textContent=t; }
+$('btnVerify').addEventListener('click',async()=>{
+  try{ const l=await Core.ledger(); toolOut(`ledger · ${l.entries.length} entries · chain ${l.chain.ok?'valid':'BROKEN'} · last ${(l.entries[l.entries.length-1]||{}).hash||'—'}`);}
+  catch(e){toolOut('verify failed: '+e.message);}
+});
+$('btnRestore').addEventListener('click',async()=>{
+  try{ const r=await Core.restorePreview(); const s=r.restore||{}; toolOut(`restore preview · ${s.objects||0} sealed objects · ${s.suppressed||0} suppression markers re-applied · ${s.wouldResurrect||0} records would come back`);}
+  catch(e){toolOut('restore preview failed: '+e.message);}
+});
+$('btnReset').addEventListener('click',async()=>{
+  try{ await Core.reset(); toolOut('demo reset · stores reseeded · run the hunt again'); S.receipt=null; S.records=[]; $('rows').innerHTML=''; }
+  catch(e){toolOut('reset failed: '+e.message);}
+});
+
 $('run').addEventListener('click',runHunt);
 $('askBtn').addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);});
 ['cta','cta2'].forEach(id=>$(id).addEventListener('click',()=>{document.getElementById('stage').scrollIntoView({behavior:'smooth'});setTimeout(runHunt,600);}));
-document.querySelectorAll('.giant').forEach((g,i)=>{new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),120*i);}),{threshold:.45}).observe(g);});
+function lightWords(){
+  document.querySelectorAll('.giant').forEach((g)=>{
+    const ws=[...g.querySelectorAll('.w')];
+    const r=g.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height*0.9)));
+    ws.forEach((w,i)=>{ const t=Math.min(1,Math.max(0,p*1.9 - (i/ws.length)*0.9)); w.style.opacity=(0.18+t*0.82).toFixed(2); w.classList.toggle('on',t>0.55); });
+  });
+}
+addEventListener('scroll',lightWords,{passive:true}); addEventListener('load',lightWords);
 const rail=$('rail');
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===0));}}),{threshold:.4}).observe(document.getElementById('stage'));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===1));}}),{threshold:.4}).observe(document.getElementById('weigh'));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,i)=>c.classList.toggle('on',i===2));}}),{threshold:.4}).observe(document.getElementById('sign'));
+[['stage',0],['p2',1],['p4',2],['p5',3]].forEach(([id,i])=>{
+  const n=document.getElementById(id); if(!n) return;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...rail.children].forEach((c,j)=>c.classList.toggle('on',j===i));}}),{threshold:.35}).observe(n);
+});
+if(new URLSearchParams(location.search).get('auto')){(async()=>{await Core.sleep(800);await runHunt();})();}
 if(new URLSearchParams(location.search).get('rec')){(async()=>{
-  await Core.sleep(1600); await runHunt(); await Core.sleep(2400);
-  for (const id of ['p1','p2','p3','p4','p5']) { document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2200); }
-  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(2600);
+  const to=(id,b)=>{const n=document.getElementById(id); if(n) n.scrollIntoView({behavior:'smooth',block:b||'start'});};
+  await Core.sleep(1800);
+  document.getElementById('hunt').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2600);
+  to('stage'); await Core.sleep(1200); await runHunt(); await Core.sleep(2600);
+  for (const id of ['p1','p2','p3','p4','p5']) { to(id,'center'); await Core.sleep(2400); }
+  document.querySelector('.impact').scrollIntoView({behavior:'smooth',block:'start'}); await Core.sleep(3200);
+  document.querySelector('.wordmark').scrollIntoView({behavior:'smooth',block:'center'}); await Core.sleep(2200);
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); await Core.sleep(3000);
 })();}
 </script>
 </body>
