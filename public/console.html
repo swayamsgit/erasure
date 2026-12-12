@@ -23,7 +23,8 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Mono',monospace
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;height:74px;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:linear-gradient(180deg,rgba(5,6,10,.98) 0%,rgba(5,6,10,.94) 62%,rgba(5,6,10,0) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,225,255,.07)}
-.brand{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:inline-block}
+.brand:hover,.brand:visited,.brand:focus{text-decoration:none;color:var(--ink)}
 nav{display:flex;gap:34px;align-items:center}
 nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(215,242,250,.72);text-decoration:none;border-bottom:0}
 nav a:link,nav a:visited,nav a:hover,nav a:focus,nav a:active{text-decoration:none;border-bottom:0}
@@ -468,14 +469,14 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
 <div class="cur" id="cur"></div><div class="curdot" id="curdot"></div>
 
 <header>
-  <div class="brand">erasure</div>
+  <a class="brand" href="#top" id="brandTop">erasure</a>
   <nav>
     <a href="#stage">How it works</a><a href="#p1">Systems</a><a href="#p4">The gate</a><a href="#p5">Receipt</a><a href="./v3/verify.html">Verify</a>
     <button class="pill" id="cta">Try erasure</button>
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="slab"></div>
   <div class="panel"></div>
   <div class="etch" id="etch"></div>
@@ -1379,6 +1380,13 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
 })();
 
 
+
+
+// the wordmark belongs to the console: it goes to the top of this page, never home
+(function(){
+  const b=document.getElementById('brandTop'); if(!b) return;
+  b.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+})();
 
 // 01 FIND, fourth block — rule coverage, counted from the recorded plan itself
 (function(){
