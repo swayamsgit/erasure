@@ -789,7 +789,12 @@ h2,h3,.giant{font-family:'Anton',system-ui,sans-serif!important;letter-spacing:.
   <div class="wrap">
     <h2>Run it<br/><b>yourself</b></h2>
     <p>One request. One search. One signature. One receipt.</p>
-    <button class="pill" id="cta2">Run the hunt</button>
+    <form class="intake" id="intake" autocomplete="off">
+      <div class="ifield"><label class="il" for="who">who is asking</label><input id="who" name="who" type="text" value="Anwesha Rath" spellcheck="false" placeholder="name, email or phone on file"/></div>
+      <div class="ifield"><label class="il" for="what">what to erase</label><input id="what" name="what" type="text" value="everything" spellcheck="false" placeholder="everything, or one system"/></div>
+      <button class="pill" id="cta2" type="submit">Open a request</button>
+    </form>
+    <div class="ireceipt" id="ireceipt" hidden></div>
   </div>
 </section>
 
@@ -1465,6 +1470,40 @@ section[id],div[id="stage"]{scroll-margin-top:84px}
   io.observe(box);
 })();
 
+
+// intake: a request opened against the records this run actually found
+(function(){
+  const f=document.getElementById('intake'),box=document.getElementById('ireceipt');
+  if(!f||!box) return;
+  const D=window.__STATIC||{}; const items=(D.plan&&D.plan.items)||[];
+  function hash(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).toUpperCase().padStart(8,'0').slice(0,6);}
+  function open(q,scope){
+    const needle=q.trim().toLowerCase();
+    if(!needle){box.hidden=false;box.innerHTML='<div class="inone">Type a name, email or phone so the search has something to look for.</div>';return;}
+    const toks=needle.split(/\s+/).filter(Boolean);
+    const sc=(scope||'').trim().toLowerCase();
+    const scoped=(sc&&sc!=='everything')?items.filter(it=>((it.system||'')+' '+(it.table||'')).toLowerCase().includes(sc)):items;
+    const hits=scoped.filter(it=>{const hay=((it.summary||'')+' '+(it.ref||'')).toLowerCase();return toks.every(t=>hay.includes(t));});
+    const who=((D.hunt&&D.hunt.identity&&D.hunt.identity.name)||'').toLowerCase();
+    const id=(who&&toks.every(t=>who.includes(t))&&D.hunt.requestId)?D.hunt.requestId:'DSR-2026-'+hash(needle+items.length);
+    if(!hits.length){
+      box.hidden=false;
+      box.innerHTML='<div class="ihd"><span>'+id+'</span><span>0 records</span></div><div class="inone">No record in this run matches “'+Core.esc(q.trim())+'”. The ledger would record a nil return, not a deletion.</div>';
+      return;
+    }
+    const bySys={};hits.forEach(h=>{const k=h.system||'other';bySys[k]=(bySys[k]||0)+1;});
+    const d=hits.filter(h=>h.verdict==='DESTROY').length;
+    const rows=Object.entries(bySys).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>'<div class="ir"><span>'+Core.esc(k)+' · '+Core.esc((hits.find(h=>h.system===k)||{}).table||'')+'</span><b>'+v+' records</b></div>').join('');
+    const sample=hits.slice(0,4).map(h=>'<div class="ir"><span>'+Core.esc(h.summary||h.ref)+'</span><b>'+(h.verdict==='DESTROY'?'destroy':'keep')+' · '+Core.esc(h.ruleId||'')+'</b></div>').join('');
+    box.hidden=false;
+    box.innerHTML='<div class="ihd"><span>'+id+'</span><span>'+hits.length+' records · '+d+' destroy · '+(hits.length-d)+' keep</span></div>'+rows+sample+'<div class="ir" style="border-bottom:0"><span>signed receipt</span><b>'+(d)+' deletions</b></div>';
+  }
+  const run=()=>open(document.getElementById('who').value||'',document.getElementById('what').value||'');
+  f.addEventListener('submit',e=>{e.preventDefault();run();});
+  document.getElementById('what').addEventListener('change',run);
+  open('Anwesha Rath');
+})();
+
 // the clock: counted from the request the ledger recorded, not from today's page view
 (function(){
   const grid=document.getElementById('clockGrid'); if(!grid) return;
@@ -1610,6 +1649,25 @@ section:not(.hero)>.wrap,section:not(.hero)>.stageGrid{position:relative}
   .rl{grid-template-columns:1fr auto;gap:3px 12px;padding:11px 0}
   .rl span:nth-child(2){grid-column:1/-1;order:3;line-height:1.5;color:rgba(215,242,250,.62)}
   .rl span:last-child{text-align:right;white-space:nowrap}
+}
+
+/* intake: the closing block is the front door of the app, not a poster */
+.intake{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;max-width:880px;margin:0 auto;text-align:left}
+.intake .ifield{display:flex;flex-direction:column;gap:7px;min-width:0}
+.intake .il{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(215,242,250,.45)}
+.intake input{background:rgba(10,14,20,.85);border:1px solid rgba(150,225,255,.18);color:#D7F2FA;font-family:var(--mono);font-size:13px;padding:13px 14px;outline:none;width:100%;border-radius:0}
+.intake input:focus{border-color:rgba(88,231,255,.55)}
+.intake .pill{border:0;height:47px;padding:0 22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.ireceipt{max-width:880px;margin:24px auto 0;text-align:left;border:1px solid rgba(150,225,255,.18);background:rgba(10,14,20,.85);padding:20px 22px}
+.ireceipt .ihd{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(215,242,250,.5);border-bottom:1px solid rgba(150,225,255,.12);padding-bottom:12px;margin-bottom:10px}
+.ireceipt .ir{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;font-family:var(--mono);font-size:11.5px;color:rgba(215,242,250,.72);padding:6px 0;border-bottom:1px solid rgba(150,225,255,.05)}
+.ireceipt .ir b{color:#58E7FF;font-weight:400;text-align:right;white-space:nowrap}
+.ireceipt .ir span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ireceipt .inone{font-family:var(--mono);font-size:11.5px;color:#FF8A80;padding-top:10px}
+@media (max-width:760px){
+  .intake{grid-template-columns:1fr;gap:14px}
+  .intake .pill{height:46px;width:100%}
+  .ireceipt .ir{grid-template-columns:minmax(0,1fr) 104px;font-size:10.5px}
 }
 </style></body>
 </html>
