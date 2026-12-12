@@ -467,6 +467,39 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
 #glow.hot:after{width:3px;height:3px}
 @media (hover:none),(pointer:coarse){#glow{display:none}}
 @media (prefers-reduced-motion: reduce){#glow{display:none}}
+</style><style>
+@media(max-width:600px){
+  .bot{flex-direction:column;align-items:stretch;gap:10px;padding:10px 18px 14px}
+  .bot .count{display:flex;align-items:baseline;gap:8px}
+  .bot .count b{font-size:26px}
+  .bot .count span{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+  .bot .ticks{display:none!important}
+  .bot .run{width:100%;text-align:center;padding:13px 10px;white-space:nowrap;font-size:10px}
+  .side{padding:0 16px}
+  .term{left:0;right:0}
+  .tlog{max-height:150px;font-size:9.5px}
+  .tlog .tl:nth-child(-n+4){display:none}
+  .tl.st{font-size:10.5px}
+  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important}
+  .facts{display:none!important}
+  section.band{padding:38px 0 42px}
+  .steps{padding-left:22px}
+  .step{grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"n t" "n p" "n v"!important;gap:2px 12px!important;padding:14px 0 16px}
+  .step .n{font-size:20px}
+  .step .v{text-align:left;font-size:9.5px}
+  .step .v b{font-size:17px;margin-bottom:3px}
+  .step::before{left:-22px;top:20px}
+  .snow{font-size:8.5px}
+  #systems h2,#proof h2{font-size:clamp(26px,8vw,34px)!important}
+  #gate h2,#harness h2{font-size:clamp(22px,6.4vw,28px)!important}
+  .sysgrid{grid-template-columns:1fr}
+  .syspanel{border-right:0;border-bottom:1px solid var(--ink)}
+  .proof{grid-template-columns:1fr 1fr}
+  .hold{flex-wrap:wrap;gap:8px}
+  .hold .hrule{display:none}
+  .cnr{display:none}
+  section.band[data-n]::before{font-size:96px;opacity:.55}
+}
 </style></head><div id="glow" aria-hidden="true"></div>
 <body>
 <div class="field" aria-hidden="true">

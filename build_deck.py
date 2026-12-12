@@ -142,7 +142,7 @@ def team(box_name, role, name, email, phone, year):
 team('TEAM LEAD details', 'TEAM LEAD', 'Swayams Mohanty', 'swayamsdeep444@gmail.com', '+91 76810 01527', '4th year, 2027 batch, B.Tech Mechanical (Robotics & AI), OUTR')
 team('MEMBER 1 details', 'MEMBER 1', 'Anwesha Rath', '', '', '')
 # the template carries three member slots; this team has two, so the spare ones go
-for spare in ('MEMBER 2 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL) details'):
+for spare in ('MEMBER 2 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL) details', 'MEMBER 2 (OPTIONAL) card', 'MEMBER 3 (OPTIONAL) card'):
     box = find(s6, spare)
     box._element.getparent().remove(box._element)
 
@@ -150,6 +150,22 @@ for spare in ('MEMBER 2 (OPTIONAL) details', 'MEMBER 3 (OPTIONAL) details'):
 xml_slides = prs.slides._sldIdLst
 slides = list(xml_slides)
 xml_slides.remove(slides[6])
+
+def rebrand(shapes):
+    for sh in shapes:
+        if not getattr(sh, 'has_text_frame', False):
+            continue
+        for para in sh.text_frame.paragraphs:
+            for run in para.runs:
+                if 'IIT BHUBANESWAR' in run.text.upper():
+                    run.text = run.text.replace('IIT Bhubaneswar', 'OUTR, Bhubaneswar').replace('IIT BHUBANESWAR', 'OUTR, BHUBANESWAR')
+
+for master in prs.slide_masters:
+    rebrand(master.shapes)
+    for layout in master.slide_layouts:
+        rebrand(layout.shapes)
+for slide in prs.slides:
+    rebrand(slide.shapes)
 
 prs.save(OUT)
 print('saved', OUT, 'slides', len(prs.slides._sldIdLst))
