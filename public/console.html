@@ -227,6 +227,24 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(215,242,250,.1);pad
 .detail{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:rgba(215,242,250,.7);flex:1;overflow:auto;max-height:180px}
 .detail .dk{color:rgba(215,242,250,.35);display:inline-block;min-width:74px}
 .detail .dv{color:var(--ink)}
+/* identifier lookup: read-only view of the engine's own hunt for any address */
+.lookup{font-family:var(--mono);font-size:10.5px;line-height:1.7;flex:1;overflow:auto;max-height:250px}
+.lkHead{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.lkWho{color:var(--ink);font-size:12px}
+.lkId{color:rgba(215,242,250,.45)}
+.lkSys{display:grid;grid-template-columns:96px 1fr 58px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(215,242,250,.05)}
+.lkSys .nm{color:rgba(215,242,250,.6);text-transform:uppercase;letter-spacing:.12em;font-size:9.5px}
+.lkBar{display:flex;height:6px;gap:2px;background:rgba(215,242,250,.06)}
+.lkBar i{display:block;height:100%}
+.lkBar .d{background:rgb(var(--r6))}.lkBar .p{background:rgb(var(--r3))}.lkBar .r{background:rgb(var(--r1))}.lkBar .s{background:rgb(var(--r5))}.lkBar .a{background:rgb(var(--r4))}
+.lkSys .ct{text-align:right;color:var(--ink)}
+.lkSys.zero .nm,.lkSys.zero .ct{color:rgba(215,242,250,.3)}
+.lkFoot{color:rgba(215,242,250,.55);margin-top:8px}
+.lkMiss{border:1px solid var(--line);padding:12px 14px;color:rgba(215,242,250,.72)}
+.lkMiss b{color:var(--mint);font-weight:400}
+.lkTry{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lkTry button{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;background:transparent;border:1px solid var(--line);color:rgba(215,242,250,.65);padding:6px 10px;border-radius:999px}
+.lkTry button:hover{border-color:var(--mint);color:var(--mint)}
 .detail .back{color:rgb(var(--accent-rgb));margin-bottom:8px;display:block;background:none;border:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:0}
 .tools{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
 .tbtn{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid rgba(215,242,250,.16);color:rgba(215,242,250,.6);padding:7px 10px}
@@ -491,6 +509,7 @@ h2,h3,.giant,.wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monosp
           </div>
           <div class="rows" id="rows"></div>
           <div class="detail" id="detail" hidden></div>
+          <div class="lookup" id="lk" hidden></div>
           <div class="tools">
             <button class="tbtn" id="btnVerify">check the ledger</button>
             <button class="tbtn" id="btnRestore">what a restore would bring back</button>
@@ -692,7 +711,7 @@ h2,h3,.giant,.wordmark,.in,.sn,.stat,.num,.brand{font-family:'Silkscreen',monosp
 <script src="./core-static.js"></script>
 <script>
 const $=(id)=>document.getElementById(id);
-const S={hunt:null,plan:null,filter:'ALL',records:[],decisions:{},receipt:null};
+const S={hunt:null,plan:null,filter:'ALL',records:[],decisions:{},receipt:null,mode:'hunt'};
 window.onerror=(m,s,l)=>{const st=document.getElementById('status'); if(st) st.textContent='ERR '+m+' @'+l;};
 (function cursor(){const c=$('cur'),d=$('curdot');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;});
@@ -718,6 +737,8 @@ async function buildPlan(){
   toolOut(`${p.items.length} records in the plan · ${p.counts.DESTROY} to delete · ${p.counts.PSEUDONYMIZE} with identifiers replaced · ${p.counts.RETAIN} the law keeps · ${p.counts.SUPPRESS} marked in backups · ${p.counts.ASK} waiting on you`);
 }
 async function runHunt(){
+  S.mode='hunt'; const lk=$('lk'); if(lk) lk.hidden=true; $('rows').hidden=false;
+  $('filters').hidden=false; const cc0=document.querySelector('.counts'); if(cc0) cc0.hidden=false;
   $('run').disabled=true; status('hunting · four systems');
   try{
     const h=await Core.hunt(Core.DEFAULT_SUBJECT); S.hunt=h;
@@ -771,6 +792,7 @@ $('btnReset').addEventListener('click',async()=>{
 
 
 function refreshGate(){
+  if(S.mode==='lookup'){ $('gHash').textContent='lookup only · no plan is signed here'; $('gSign').disabled=true; $('gNote').textContent='run the subject to sign and execute a plan'; return; }
   const p=S.plan;
   if(!p){ $('gHash').textContent='run the hunt to build a plan'; $('gSign').disabled=true; return; }
   $('gHash').textContent=p.hash;
@@ -844,15 +866,83 @@ async function loadRules(){
   }catch(e){ $('rulesTable').innerHTML='<div class="rloading">could not load the rule set</div>'; }
 }
 loadRules();
+/* ---- identifier lookup -------------------------------------------------
+   docs/lookup.json is written by build-lookup.mjs, which runs the real engine's
+   hunt once per person in the estate. Nothing here searches on its own, and a
+   lookup never signs or executes anything. */
+let LK=null;
+async function loadLookup(){
+  if(LK) return LK;
+  const r=await fetch('./lookup.json',{cache:'no-store'});
+  if(!r.ok) throw new Error('lookup index is not deployed');
+  LK=await r.json(); return LK;
+}
+function lkKey(v){
+  const s=String(v||'').trim().toLowerCase();
+  if(/^[+]?[\d][\d\s()-]{8,}$/.test(s)){ const d=s.replace(/[^\d+]/g,''); if(d.replace(/\D/g,'').length===10) return '+91'+d.replace(/\D/g,''); return d; }
+  return s;
+}
+function lkBar(a){
+  const total=a[0]||0; if(!total) return '<div class="lkBar"></div>';
+  const part=(i,c)=>a[i]?'<i class="'+c+'" style="width:'+(a[i]/total*100)+'%"></i>':'';
+  return '<div class="lkBar">'+part(1,'d')+part(2,'p')+part(3,'r')+part(4,'s')+part(5,'a')+'</div>';
+}
+function lkTry(data){
+  const picks=[];
+  const all=data.entries.find(e=>e[2].crm[0]&&e[2].warehouse[0]&&e[2].logs[0]&&e[2].backups[0]);
+  const one=data.entries.find(e=>e[2].warehouse[0]&&!e[2].logs[0]);
+  if(all) picks.push([data.index[all[0][0]]!=null?Object.keys(data.index).find(k=>data.index[k]===data.entries.indexOf(all)):null,'in all four']);
+  if(one) picks.push([Object.keys(data.index).find(k=>data.index[k]===data.entries.indexOf(one)),'warehouse only']);
+  const btns=picks.filter(x=>x[0]).map(([id,label])=>'<button data-try="'+Core.esc(id)+'">'+Core.esc(id)+' · '+label+'</button>').join('');
+  return btns?'<div class="lkTry">'+btns+'</div>':'';
+}
+function wireTry(){
+  document.querySelectorAll('.lkTry button').forEach(b=>b.addEventListener('click',()=>{
+    $('subj').value=b.dataset.try; runWithSubject();
+  }));
+}
+async function lookupIdentifier(v){
+  S.mode='lookup'; S.records=[];
+  $('rows').hidden=true; $('detail').hidden=true;
+  const lk=$('lk'); lk.hidden=false;
+  $('filters').hidden=true; const cc=document.querySelector('.counts'); if(cc) cc.hidden=true;
+  $('termTitle').textContent='lookup · '+v; $('termCount').textContent='';
+  let data;
+  try{ data=await loadLookup(); }
+  catch(e){
+    lk.innerHTML='<div class="lkMiss">The lookup index did not load ('+Core.esc(e.message)+'). Nothing was searched, so this is not an answer about '+Core.esc(v)+'.</div>';
+    status('lookup index missing'); return;
+  }
+  const key=lkKey(v), i=data.index[key];
+  if(i==null){
+    lk.innerHTML='<div class="lkMiss">Not in any of the four systems. The engine hunted <b>'+data.scanned.toLocaleString('en-IN')+'</b> rows for <b>'+Core.esc(v)+'</b> across CRM, warehouse, log store and sealed backups: <b>0</b> records. A miss is the answer, not an error. A name on its own is never enough; Erasure matches on email, phone or customer number.</div>'+lkTry(data);
+    status('0 records for '+v); toolOut('searched '+data.scanned.toLocaleString('en-IN')+' rows for '+v+' · 0 records · nothing to erase');
+    $('termCount').textContent='0 found'; wireTry(); return;
+  }
+  const e=data.entries[i], name=e[0], sys=e[2], rules=e[3];
+  const labels={crm:'crm',warehouse:'warehouse',logs:'log store',backups:'backups'};
+  const rows=['crm','warehouse','logs','backups'].map(k=>{
+    const a=sys[k]||[0,0,0,0,0,0];
+    return '<div class="lkSys'+(a[0]?'':' zero')+'"><span class="nm">'+labels[k]+'</span>'+lkBar(a)+'<span class="ct">'+(a[0]?a[0]+' rec':'none')+'</span></div>';
+  }).join('');
+  const t=['crm','warehouse','logs','backups'].map(k=>sys[k]||[0,0,0,0,0,0]).reduce((x,a)=>x.map((v,j)=>v+a[j]),[0,0,0,0,0,0]);
+  const plain=['records','delete','replace ids','must keep','mark in backups','needs a person'];
+  const bits=[1,2,3,4,5].filter(j=>t[j]).map(j=>t[j]+' '+plain[j]).join(' · ');
+  lk.innerHTML='<div class="lkHead"><span class="lkWho">'+Core.esc(name)+'</span><span class="lkId">'+Core.esc(key)+'</span></div>'+rows+
+    '<div class="lkFoot">'+t[0]+' records in '+['crm','warehouse','logs','backups'].filter(k=>sys[k]&&sys[k][0]).length+' systems · '+(bits||'nothing to decide')+
+    (rules.length?' · rules '+rules.join(', '):'')+' · read-only, nothing is signed from a lookup</div>'+lkTry(data);
+  status(t[0]+' records for '+v+' · '+t[1]+' delete · '+t[2]+' replace ids · '+t[3]+' must keep');
+  toolOut(t[0]+' records across '+['crm','warehouse','logs','backups'].filter(k=>sys[k]&&sys[k][0]).length+' systems for '+key+' · '+bits);
+  $('termCount').textContent=t[0]+' found'; wireTry();
+}
 const subjInput=document.getElementById('subj');
 const runWithSubject=async()=>{
   const v=(subjInput.value||'').trim();
   document.getElementById('stage').scrollIntoView({behavior:'smooth'});
   await Core.sleep(400);
   if(v && v!==Core.DEFAULT_SUBJECT.emails[0] && Core.STATIC){
-    /* the hosted page replays one recorded run; it cannot hunt a subject it never saw */
-    status('this page replays one recorded run');
-    if(window.FX) FX('this page cannot hunt a new subject','The hosted console replays one recorded run of the engine, so the subject stays Anwesha Rath. To hunt anyone else, run the engine itself: npm start, then open /console.html and type a subject. Nothing here pretends to have searched for '+v+'.',{label:'show the recorded run',run:function(){ $('subj').value=Core.DEFAULT_SUBJECT.emails[0]; runHunt(); }});
+    /* the export ships the engine's own hunt for every person in the estate */
+    await lookupIdentifier(v);
     return;
   }
   if(v && v!==Core.DEFAULT_SUBJECT.emails[0]){
