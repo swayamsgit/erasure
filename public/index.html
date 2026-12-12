@@ -383,6 +383,38 @@ section.band{counter-increment:sec}
   .tlog{max-height:150px}
   .word{font-size:clamp(34px,11vw,52px)!important}
 }
+</style><style>
+/* the five steps run: the rail fills, each step opens in turn, and the whole ladder
+   is laid out and legible whether or not anyone touches it */
+.steps{--on:0}
+.sprog{position:absolute;left:3px;top:16px;bottom:16px;width:1px;background:transparent;overflow:hidden}
+.sprog i{position:absolute;left:0;top:0;width:1px;height:0%;background:linear-gradient(180deg,rgba(88,231,255,.9),rgba(88,231,255,.35));transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.step{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.step .n{transition:color .4s ease,opacity .4s ease}
+.step::before{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,background .4s ease;transform:scale(.8);opacity:.5}
+.step h3{transition:color .4s ease}
+.step p{transition:opacity .4s ease}
+.steps[data-state="run"] .step{opacity:.42}
+.steps[data-state="run"] .step.done{opacity:.72}
+.steps[data-state="run"] .step.on{opacity:1}
+.step.on::before{transform:scale(1.35);opacity:1;box-shadow:0 0 16px rgba(88,231,255,.95)}
+.step.on .n{color:var(--acc)}
+.step.on h3{color:#EAFBFF}
+.step.on p{opacity:.92}
+.step.done::before{opacity:.85;background:rgba(88,231,255,.55)}
+.step[data-i]{cursor:pointer}
+.step[data-i]:hover h3{color:var(--acc)}
+.step.on .v b{animation:sv-pop .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sv-pop{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .step,.step::before,.sprog i{transition:none!important}
+  .step.on .v b{animation:none!important}
+}
+</style><style>
+.snow{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.62}
+.snow .sd{width:5px;height:5px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px rgba(88,231,255,.9);animation:sn-pulse 1.9s ease-in-out infinite}
+@keyframes sn-pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion: reduce){.snow .sd{animation:none}}
 </style></head><body>
 <div class="field" aria-hidden="true">
   <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i>
@@ -450,12 +482,14 @@ section.band{counter-increment:sec}
     <div class="eyebrow">01 · What it does</div>
     <h2>One request, five steps, no hand-waving.</h2>
     <p class="lede">A person asks for their data to be erased. Erasure is an agent that finds every copy of them across four systems, decides each record against the retention rules, and cannot destroy anything until a named employee signs for it.</p>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,032</b> rows examined</div></div>
-      <div class="step"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">675</b> records decided</div></div>
-      <div class="step"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
-      <div class="step"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">276</b> destroyed</div></div>
-      <div class="step"><div class="n">05</div><h3>Verify</h3><p>It hunts again and reports what is actually left, then writes a receipt a human can read and act on.</p><div class="v"><b id="s-residual">0</b> live copies left</div></div>
+    <div class="snow" aria-live="polite"><span class="sd" id="snowDot"></span><span id="snowTxt">the run, step by step</span></div>
+    <div class="steps" id="steps" data-state="idle">
+      <div class="sprog" aria-hidden="true"><i id="sprogFill"></i></div>
+      <div class="step" data-i="0"><div class="n">01</div><h3>Hunt</h3><p>Name, emails and phones in. Every record out, across CRM, warehouse, log store and sealed backups. A name on its own is a candidate, never a match.</p><div class="v"><b id="s-scanned">39,032</b> rows examined</div></div>
+      <div class="step" data-i="1"><div class="n">02</div><h3>Classify</h3><p>Each record is weighed against the retention rules, and every decision cites the statute or the hold that forced it.</p><div class="v"><b id="s-records">675</b> records decided</div></div>
+      <div class="step" data-i="2"><div class="n">03</div><h3>Gate</h3><p>The plan is hashed. A named operator signs. That mints one single-use approval, bound to that hash, valid ten minutes.</p><div class="v">0 unsigned runs</div></div>
+      <div class="step" data-i="3"><div class="n">04</div><h3>Execute</h3><p>Refuses if the plan changed, the signature is stale, the rows drifted, or a system stops answering mid-run.</p><div class="v"><b id="s-destroyed">276</b> destroyed</div></div>
+      <div class="step" data-i="4"><div class="n">05</div><h3>Verify</h3><p>It hunts again and reports what is actually left, then writes a receipt a human can read and act on.</p><div class="v"><b id="s-residual">0</b> live copies left</div></div>
     </div>
   </div>
 </section>
@@ -825,5 +859,72 @@ fetch('v3/harness-run.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
   document.getElementById('term').addEventListener('click',function(e){
     if(e.target.tagName!=='A') inp.focus({preventScroll:true});
   });
+})();
+</script><script>
+/* The steps advance on their own once the section is on screen, and a click takes over.
+   Nothing is invented: every figure is the recorded run's own number, already in the DOM. */
+(function(){
+  var box=document.getElementById('steps'); if(!box) return;
+  var fill=document.getElementById('sprogFill');
+  var steps=[].slice.call(box.querySelectorAll('.step[data-i]'));
+  if(!steps.length) return;
+  var i=-1, timer=null, started=false, userTook=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint(){
+    steps.forEach(function(el,n){
+      el.classList.toggle('on', n===i);
+      el.classList.toggle('done', n<i);
+    });
+    if(fill) fill.style.height = ((Math.max(0,i)+1)/steps.length*100)+'%';
+  }
+  function cue(){
+    var t=document.getElementById('snowTxt');
+    if(!t) return;
+    var el=steps[Math.max(0,i)];
+    t.textContent='step '+el.querySelector('.n').textContent+' of 05 · '+el.querySelector('h3').textContent.toLowerCase();
+  }
+  function settle(){
+    box.setAttribute('data-state','done');
+    i=steps.length-1; paint();
+    var t=document.getElementById('snowTxt');
+    if(t) t.textContent='five steps · the run above is the recorded one';
+    clearInterval(timer); timer=null;
+  }
+  function start(){
+    if(started) return; started=true;
+    if(reduce){ box.setAttribute('data-state','run'); settle(); return; }
+    box.setAttribute('data-state','run');
+    i=0; paint(); cue();
+    timer=setInterval(function(){
+      if(userTook){ clearInterval(timer); timer=null; return; }
+      if(i>=steps.length-1){ settle(); return; }
+      i++; paint(); cue();
+    }, 1900);
+  }
+  // a step can be taken by hand; that stops the automatic run where it is
+  steps.forEach(function(el,n){
+    el.addEventListener('click',function(){
+      userTook=true; clearInterval(timer); timer=null;
+      box.setAttribute('data-state','run'); i=n; paint(); cue();
+    });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); } });
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.setAttribute('aria-label','step '+(n+1)+': '+el.querySelector('h3').textContent);
+  });
+  box.addEventListener('mouseenter',function(){ if(timer){ clearInterval(timer); timer=null; box.setAttribute('data-paused',''); } });
+  box.addEventListener('mouseleave',function(){
+    if(userTook||!started||i>=steps.length-1) return;
+    if(!timer){ timer=setInterval(function(){
+      if(i>=steps.length-1){ settle(); return; }
+      i++; paint();
+    },1900); }
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ start(); io.disconnect(); } });
+  },{threshold:.35});
+  io.observe(box);
+  // if scripting is slow or the observer never fires, the ladder is still all there
+  setTimeout(function(){ if(!started){ box.setAttribute('data-state','done'); } },4000);
 })();
 </script></body></html>
