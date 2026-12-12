@@ -383,3 +383,44 @@ test('a third party can check a receipt without the operator key', async (t) => 
     assert.strictEqual(verifyChain(null).ok, false);
   });
 });
+
+
+test('the engine holds under load and failure', async (t) => {
+  await t.test('a request can only be claimed once at a time', () => {
+    const id = gate.createRequest({ subject: { fullName: 'Claim Test', emails: ['claim@example.com'] } });
+    const req = { id };
+    const first = gate.claimRequest(req.id, 'Swayams Mohanty');
+    assert.strictEqual(first.ok, true);
+    const second = gate.claimRequest(req.id, 'Someone Else');
+    assert.strictEqual(second.ok, false);
+    assert.strictEqual(second.code, 'E_BUSY');
+    gate.releaseRequest(req.id, 'planned');
+    assert.strictEqual(gate.claimRequest(req.id, 'Swayams Mohanty').ok, true);
+    gate.releaseRequest(req.id, 'planned');
+  });
+
+  await t.test('a finished request cannot be claimed again', () => {
+    const entries = gate.readLedger(500);
+    const executed = entries.find((e) => e.type === 'erasure.executed');
+    if (!executed) return; // nothing executed in this run yet
+    const again = gate.claimRequest(executed.payload.requestId, 'Swayams Mohanty');
+    assert.strictEqual(again.ok, false);
+    assert.strictEqual(again.code, 'E_ALREADY_EXECUTED');
+  });
+
+  await t.test('a system slower than the budget is retried once, then typed as a timeout', () => {
+    const started = Date.now();
+    let calls = 0;
+    const slow = () => { calls += 1; const until = Date.now() + 40; while (Date.now() < until) {} return 'late'; };
+    assert.throws(() => agent.callSystem(slow, 'warehouse', 10), (err) => err.code === 'SYSTEM_TIMEOUT' && err.system === 'warehouse');
+    assert.strictEqual(calls, 2, 'it must try once more before giving up');
+    assert.ok(Date.now() - started >= 40);
+  });
+
+  await t.test('a system that answers inside the budget is not retried', () => {
+    let calls = 0;
+    const out = agent.callSystem(() => { calls += 1; return 'ok'; }, 'crm');
+    assert.strictEqual(out, 'ok');
+    assert.strictEqual(calls, 1);
+  });
+});

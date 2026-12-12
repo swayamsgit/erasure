@@ -47,6 +47,10 @@
   code{font:11px 'IBM Plex Mono',monospace;word-break:break-all}
   .note{margin-top:22px;border-top:1px solid rgba(215,242,250,.16);padding-top:10px;font-size:11px;color:rgba(215,242,250,.7);max-width:78ch}
   .note b{color:#D7F2FA;font-weight:500}
+  body{border-top:2px solid #58E7FF}
+  h2{counter-increment:vsec;display:flex;align-items:baseline;gap:9px;border-top:1px solid rgba(215,242,250,.22);padding-top:11px}
+  body{counter-reset:vsec}
+  h2:before{content:counter(vsec,decimal-leading-zero);font-family:'Silkscreen',monospace;color:#58E7FF;opacity:.75}
   footer{margin-top:24px;border-top:1px solid rgba(215,242,250,.16);padding-top:9px;font-size:10px;color:rgba(215,242,250,.6);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   @media (max-width:700px){.meta{grid-template-columns:1fr}.stamp{display:none}}
 </style></head><body>

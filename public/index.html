@@ -480,7 +480,11 @@ section.band>.seam i{position:absolute;left:26px;top:-3px;width:7px;height:7px;b
   .tlog{max-height:150px;font-size:9.5px}
   .tlog .tl:nth-child(-n+4){display:none}
   .tl.st{font-size:10.5px}
-  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important}
+  .word{left:16px!important;top:9%!important;font-size:clamp(30px,10vw,44px)!important;
+        text-shadow:0 0 14px #05060A,0 0 26px #05060A,0 0 46px #05060A,0 0 70px rgba(5,6,10,.95)!important}
+  .word:before{content:"";position:absolute;left:-18px;top:-14px;right:-40px;bottom:-14px;z-index:-1;
+        background:radial-gradient(120% 140% at 20% 50%,rgba(5,6,10,.92),rgba(5,6,10,.55) 55%,rgba(5,6,10,0) 78%)}
+  .stage{opacity:.42!important}
   .facts{display:none!important}
   section.band{padding:38px 0 42px}
   .steps{padding-left:22px}
