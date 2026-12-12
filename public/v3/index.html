@@ -557,6 +557,8 @@ footer{position:relative;z-index:3;border-top:1px solid rgba(238,247,242,.1);pad
     clock=new THREE.Clock();
     resize(); animate();
     cv.classList.add('on');
+    const fade=()=>{ const y=window.scrollY||0; const hgt=window.innerHeight; cv.style.opacity = Math.max(0, 0.92*(1 - y/(hgt*0.9))).toFixed(3); };
+    addEventListener('scroll',fade,{passive:true}); fade();
   }
   function resize(){
     const w=cv.clientWidth||window.innerWidth*0.62, h=cv.clientHeight||window.innerHeight;
