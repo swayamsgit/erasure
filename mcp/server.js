@@ -16,6 +16,25 @@ const fs = require('node:fs');
 const path = require('node:path');
 const MEM_FILE = process.env.ERASURE_MEMORY || path.join(__dirname, 'memory.jsonl');
 
+
+const POLICY_FILE = process.env.ERASURE_POLICY || path.join(__dirname, 'policy.jsonl');
+function policyGrant(requestId) {
+  try {
+    const lines = fs.readFileSync(POLICY_FILE, 'utf8').trim().split('\n').filter(Boolean);
+    for (const line of lines.reverse()) {
+      let g;
+      try { g = JSON.parse(line); } catch { continue; }
+      if (g.requestId !== requestId) continue;
+      const { signature, ...body } = g;
+      const expect = gate.sign(body);
+      if (signature && signature.length === expect.length && require('node:crypto').timingSafeEqual(Buffer.from(signature), Buffer.from(expect))) {
+        return body;
+      }
+    }
+  } catch {}
+  return null;
+}
+
 function readMemory(limit) {
   try {
     const lines = fs.readFileSync(MEM_FILE, 'utf8').trim().split('\n').filter(Boolean);
@@ -175,7 +194,16 @@ const handlers = {
     const hunt = hunts.get(args.requestId);
     if (!hunt) throw new Error('unknown requestId; run erasure_hunt first');
     const decisions = Object.assign({}, args.decisions || {});
+    let policySource = null;
     if (args.keepAllAsk) {
+      const grant = policyGrant(args.requestId);
+      if (!grant) {
+        throw new Error(
+          'keepAllAsk requires an operator policy grant for this request. The agent cannot set it: ' +
+          'an operator must run `node mcp/policy.js --requestId ' + args.requestId + ' --operator "<name>"` outside the agent first.'
+        );
+      }
+      policySource = { policy: grant.policy, operator: grant.operator, at: grant.at, signed: true };
       for (const item of agent.buildPlan(hunt, {}).items) if (item.verdict === 'ASK') decisions[item.ref] = 'KEEP';
     }
     const plan = agent.buildPlan(hunt, decisions);
@@ -187,9 +215,10 @@ const handlers = {
       unresolved: plan.unresolved,
       bySystem: plan.bySystem,
       askRefs: plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref),
+      policySource,
       nextStep:
         plan.unresolved > 0
-          ? `Call erasure_plan again with keepAllAsk: true (or decisions for these refs: ${plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref).join(', ')}). Then erasure_sign.`
+          ? `These refs still need a decision: ${plan.items.filter((i) => i.verdict === 'ASK').map((i) => i.ref).join(', ')}. Either the operator issues a policy grant (node mcp/policy.js) and you call erasure_plan with keepAllAsk: true, or pass decisions for those refs explicitly. Then erasure_sign.`
           : 'unresolved is 0: call erasure_sign with this hash and the operator name.',
     };
   },
